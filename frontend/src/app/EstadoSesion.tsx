@@ -19,9 +19,9 @@ export function EstadoSesion() {
     <div className="flex flex-wrap items-center gap-2 text-xs text-suave">
       <span role="status">{TEXTOS_NUBE[estadoNube]}</span>
       {estadoNube === 'error' ? (
-        <button type="button" onClick={reintentar} className="min-h-11 cursor-pointer rounded-md border border-chip bg-transparent px-3 text-acento">Reintentar</button>
+        <button type="button" onClick={reintentar} className="enlace-nav min-h-11 cursor-pointer border border-chip bg-transparent px-4 text-acento">Reintentar</button>
       ) : null}
-      <button type="button" onClick={() => void cerrarSesion()} className="min-h-11 cursor-pointer rounded-md border border-chip bg-transparent px-3 text-texto">
+      <button type="button" onClick={() => void cerrarSesion()} className="enlace-nav min-h-11 cursor-pointer border border-chip bg-transparent px-4 text-texto">
         Salir ({usuario.email})
       </button>
     </div>

@@ -25,7 +25,7 @@ export function EntradaLinea({ aula }: { aula: EstadoAula }) {
 
   return (
     <div className="flex flex-wrap items-stretch gap-2">
-      <div className="flex min-h-14 flex-[1_1_380px] items-center gap-3 rounded-md border border-chip bg-entrada px-4 focus-within:border-acento">
+      <div className="flex min-h-14 flex-[1_1_380px] items-center gap-3 rounded-xl border border-chip bg-entrada px-4 focus-within:border-acento">
         <label htmlFor="entrada-codigo" className="font-codigo text-lg font-bold text-acento" title={etiqueta}>{aula.esTerminal ? '$' : '›'}</label>
         <input
           id="entrada-codigo"

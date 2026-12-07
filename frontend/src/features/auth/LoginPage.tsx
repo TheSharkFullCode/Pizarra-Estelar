@@ -29,11 +29,11 @@ export function LoginPage() {
         <form onSubmit={(e) => void entrar(e)} noValidate className="flex flex-col gap-4">
           <label className="flex flex-col gap-1 text-sm text-texto">
             Email
-            <input type="email" required aria-invalid={error ? true : undefined} aria-describedby={error ? 'error-acceso' : undefined} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="min-h-11 rounded-md border border-chip bg-entrada px-3 text-base text-fuerte" />
+            <input type="email" required aria-invalid={error ? true : undefined} aria-describedby={error ? 'error-acceso' : undefined} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="min-h-11 rounded-xl border border-chip bg-entrada px-3 text-base text-fuerte" />
           </label>
           <label className="flex flex-col gap-1 text-sm text-texto">
             Contraseña
-            <input type="password" required aria-invalid={error ? true : undefined} aria-describedby={error ? 'error-acceso' : undefined} autoComplete="current-password" value={contrasena} onChange={(e) => setContrasena(e.target.value)} className="min-h-11 rounded-md border border-chip bg-entrada px-3 text-base text-fuerte" />
+            <input type="password" required aria-invalid={error ? true : undefined} aria-describedby={error ? 'error-acceso' : undefined} autoComplete="current-password" value={contrasena} onChange={(e) => setContrasena(e.target.value)} className="min-h-11 rounded-xl border border-chip bg-entrada px-3 text-base text-fuerte" />
           </label>
           {error ? <p id="error-acceso" role="alert" className="m-0 text-sm text-mal">{error}</p> : null}
           <Boton type="submit" variante="neon" disabled={entrando}>{entrando ? 'ENTRANDO…' : 'ENTRAR'}</Boton>

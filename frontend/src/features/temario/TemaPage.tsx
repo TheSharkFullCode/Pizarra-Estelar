@@ -28,7 +28,7 @@ function Tema({ tema, seccion }: { tema: TemaDatos; seccion: Seccion }) {
       <section aria-label="Ejercicios" className="flex flex-col gap-3">
         <h2 className="m-0 text-sm tracking-hud-ancho text-acento">3 · A PICO Y PALA</h2>
         <Hud className="p-4"><ListaEjercicios ejercicios={tema.ejercicios} /></Hud>
-        {primero ? <Link to={`/aula/${primero.id}`} className="boton-neon self-start rounded-md px-6 py-3 font-bold no-underline">Empezar ejercicios</Link> : null}
+        {primero ? <Link to={`/aula/${primero.id}`} className="boton-neon self-start rounded-xl px-6 py-3 font-bold no-underline">Empezar ejercicios</Link> : null}
       </section>
     </div>
   )

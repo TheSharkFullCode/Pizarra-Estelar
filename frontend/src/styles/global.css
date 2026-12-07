@@ -1,4 +1,4 @@
-/* Estilos globales: Tailwind, colores de variables.css como utilidades, fondo espacial y marco HUD. */
+/* Estilos globales: Tailwind, colores de variables.css como utilidades, fondo, paneles redondeados, botones y animaciones al pasar el ratón. */
 @import 'tailwindcss';
 @import './variables.css';
 
@@ -37,18 +37,90 @@ body {
   background-attachment: fixed;
   transition: background 0.4s, color 0.4s;
 }
-a { color: var(--acento); }
-a:hover { color: var(--acento-2); }
-/* En la capa base para que las clases de Tailwind (como focus-visible:outline-none) puedan ganarle. */
+/* Todo en la capa base para que las clases de Tailwind de cada componente le ganen. */
 @layer base {
-  :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; line-height: 1.6; }
+  h1, h2, h3 { letter-spacing: -0.01em; }
+  a { color: var(--acento); transition: color var(--transicion); }
+  a:hover { color: var(--acento-2); }
+  :focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+  button { transition: transform var(--transicion), background-color var(--transicion), border-color var(--transicion), color var(--transicion), box-shadow var(--transicion), opacity var(--transicion); }
 }
 
-.hud { clip-path: polygon(var(--esquina-hud) 0, 100% 0, 100% calc(100% - var(--esquina-hud)), calc(100% - var(--esquina-hud)) 100%, 0 100%, 0 var(--esquina-hud)); }
-.hud-borde { padding: 1.5px; background: var(--degradado-borde); }
-.hud-interior { background: var(--panel); box-shadow: var(--sombra-panel); }
+/* Paneles: esquinas redondeadas, borde degradado suave y cristal. */
+.hud { border-radius: var(--radio-panel); }
+.hud-borde {
+  padding: 1px;
+  background: var(--degradado-borde);
+  transition: transform var(--transicion), box-shadow var(--transicion), background var(--transicion);
+}
+.hud-interior {
+  border-radius: calc(var(--radio-panel) - 1px);
+  background: var(--panel);
+  box-shadow: var(--sombra-panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background var(--transicion);
+}
+
+/* Tarjetas que son enlaces: se elevan y brillan al pasar el ratón o con el teclado. */
+a:has(> .hud-borde) { display: block; border-radius: var(--radio-panel); }
+a:hover > .hud-borde, a:focus-visible > .hud-borde {
+  transform: translateY(-4px);
+  background: var(--degradado-borde-hover);
+  box-shadow: var(--brillo-hover);
+}
+a:hover > .hud-borde > .hud-interior, a:focus-visible > .hud-borde > .hud-interior { background: var(--panel-hover); }
+a > .hud-borde [aria-hidden='true'] { display: inline-block; transition: transform var(--transicion); }
+a:hover > .hud-borde [aria-hidden='true'] { transform: scale(1.15) rotate(-6deg); }
+
 .titulo-degradado { background: var(--titulo-degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.boton-neon { background: var(--degradado-boton); color: var(--texto-boton); box-shadow: var(--sombra-boton); }
+
+/* Botón principal: pastilla con degradado, sube y brilla; el texto nunca cambia de color. */
+.boton-neon, a.boton-neon:hover, a.boton-neon:focus-visible {
+  color: var(--texto-boton);
+}
+.boton-neon {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: var(--degradado-boton);
+  background-size: 160% 100%;
+  box-shadow: var(--sombra-boton);
+  transition: transform var(--transicion), box-shadow var(--transicion), background-position 0.5s ease;
+}
+.boton-neon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.boton-neon:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(--sombra-boton-hover); background-position: 100% 0; }
+.boton-neon:not(:disabled):hover::after { transform: translateX(120%); }
+.boton-neon:not(:disabled):active { transform: translateY(0) scale(0.98); }
+.boton-neon .flecha { display: inline-block; transition: transform var(--transicion); }
+.boton-neon:hover .flecha { transform: translateX(4px); }
+
+/* Botón secundario de contorno (enlaces y botones). */
+.boton-contorno {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  transition: transform var(--transicion), background-color var(--transicion), border-color var(--transicion), color var(--transicion);
+}
+.boton-contorno:not(:disabled):hover { transform: translateY(-2px); background-color: var(--fondo-enlace-hover); }
+
+/* Enlaces de la cabecera. */
+.enlace-nav { border-radius: 999px; transition: background-color var(--transicion), border-color var(--transicion), color var(--transicion); }
+.enlace-nav:hover { background-color: var(--fondo-enlace-hover); border-color: var(--acento); color: var(--texto-fuerte); }
 
 @keyframes parpadeo { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 .parpadeo { animation: parpadeo 1.6s ease-in-out infinite; }
@@ -56,4 +128,5 @@ a:hover { color: var(--acento-2); }
 @media (prefers-reduced-motion: reduce) {
   .parpadeo { animation: none; }
   body { transition: none; }
+  .hud-borde, .boton-neon, .boton-contorno, .boton-neon::after, a > .hud-borde [aria-hidden='true'], .flecha { transition: none !important; transform: none !important; }
 }

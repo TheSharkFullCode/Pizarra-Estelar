@@ -1,17 +1,18 @@
 /* Tokens de diseño Holo-Aula: colores, fuentes, espacios y radios para noche y día. */
 :root {
-  --fuente-titulo: 'Orbitron', system-ui, sans-serif;
-  --fuente-texto: 'Inter', system-ui, sans-serif;
+  --fuente-titulo: 'Space Grotesk', system-ui, sans-serif;
+  --fuente-texto: 'Plus Jakarta Sans', system-ui, sans-serif;
   --fuente-codigo: 'JetBrains Mono', ui-monospace, monospace;
-  --radio: 6px;
-  --esquina-hud: 18px;
+  --radio: 12px;
+  --radio-panel: 22px;
+  --transicion: 220ms cubic-bezier(0.22, 1, 0.36, 1);
   --ancho-max: 1360px;
   --tamano-pizarra: 1.0625rem;
   --tamano-mensaje: 0.9375rem;
   --tamano-pequeno: 0.6875rem;
-  --espaciado-letras: 2px;
-  --espaciado-letras-ancho: 3px;
-  --espaciado-letras-max: 4px;
+  --espaciado-letras: 0.04em;
+  --espaciado-letras-ancho: 0.08em;
+  --espaciado-letras-max: 0.12em;
   --grosor-borde-pizarra: 2px;
   --espacio-1: 4px;
   --espacio-2: 8px;
@@ -33,9 +34,11 @@
   --texto-sobre-neon: #050816;
   --texto-boton: #050816;
   --degradado-boton: linear-gradient(90deg, var(--cian), var(--azul) 50%, var(--violeta));
-  --sombra-boton: none;
+  --sombra-boton: 0 10px 28px -10px rgba(56, 225, 255, 0.55);
+  --sombra-boton-hover: 0 16px 36px -10px rgba(139, 92, 246, 0.7);
   --degradado-marca: linear-gradient(90deg, var(--cian), var(--azul) 50%, var(--violeta));
-  --degradado-borde: linear-gradient(160deg, rgba(56, 225, 255, 0.7), rgba(139, 92, 246, 0.5));
+  --degradado-borde: linear-gradient(160deg, rgba(56, 225, 255, 0.35), rgba(139, 92, 246, 0.25));
+  --degradado-borde-hover: linear-gradient(160deg, rgba(56, 225, 255, 0.9), rgba(232, 121, 249, 0.7));
   --degradado-profesor: linear-gradient(90deg, var(--magenta), var(--violeta), var(--cian));
   --pizarra-holo: linear-gradient(160deg, #061226 0%, #0b2447 100%);
   --pizarra-holo-acento: #38e1ff;
@@ -56,7 +59,10 @@
   --texto: #e6f1ff;
   --texto-fuerte: #f8fbff;
   --texto-suave: #9fb3d9;
-  --panel: rgba(8, 16, 38, 0.93);
+  --panel: rgba(12, 20, 46, 0.78);
+  --panel-hover: rgba(18, 28, 62, 0.88);
+  --brillo-hover: 0 18px 40px -12px rgba(56, 225, 255, 0.35), 0 0 0 1px rgba(56, 225, 255, 0.35);
+  --fondo-enlace-hover: rgba(56, 225, 255, 0.1);
   --panel-profesor: rgba(20, 10, 48, 0.94);
   --texto-profesor: #dcd3f7;
   --linea: rgba(56, 225, 255, 0.14);
@@ -67,7 +73,7 @@
   --borde-chip: rgba(56, 225, 255, 0.35);
   --entrada: rgba(8, 16, 38, 0.95);
   --titulo-degradado: linear-gradient(90deg, #38e1ff, #a78bfa, #f0abfc);
-  --sombra-panel: none;
+  --sombra-panel: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
   --fondo-pagina:
     radial-gradient(1px 1px at 12% 18%, #ffffff88, transparent),
     radial-gradient(1px 1px at 72% 9%, #ffffff99, transparent),
@@ -87,7 +93,10 @@
   --texto: #1f2340;
   --texto-fuerte: #1e1b4b;
   --texto-suave: #545a75;
-  --panel: #ffffff;
+  --panel: rgba(255, 255, 255, 0.92);
+  --panel-hover: #ffffff;
+  --brillo-hover: 0 18px 40px -14px rgba(124, 58, 237, 0.35), 0 0 0 1px rgba(124, 58, 237, 0.3);
+  --fondo-enlace-hover: rgba(124, 58, 237, 0.08);
   --panel-profesor: #faf7ff;
   --texto-profesor: #3b2d6b;
   --linea: rgba(109, 40, 217, 0.12);
@@ -103,9 +112,11 @@
   --texto-boton: #ffffff;
   --degradado-boton: linear-gradient(90deg, #7c3aed, #a21caf 60%, #be185d);
   --rojo-intento: #e11d48;
-  --sombra-boton: 0 8px 20px rgba(124, 58, 237, 0.25);
+  --sombra-boton: 0 10px 24px -8px rgba(124, 58, 237, 0.45);
+  --sombra-boton-hover: 0 16px 32px -8px rgba(190, 24, 93, 0.45);
   --degradado-marca: linear-gradient(90deg, #7c3aed, #db2777 55%, #ea580c);
-  --degradado-borde: linear-gradient(160deg, rgba(124, 58, 237, 0.35), rgba(219, 39, 119, 0.25));
+  --degradado-borde: linear-gradient(160deg, rgba(124, 58, 237, 0.22), rgba(219, 39, 119, 0.16));
+  --degradado-borde-hover: linear-gradient(160deg, rgba(124, 58, 237, 0.75), rgba(219, 39, 119, 0.6));
   --degradado-profesor: linear-gradient(90deg, rgba(219, 39, 119, 0.45), rgba(124, 58, 237, 0.45));
   --pizarra-holo: #f4fbff;
   --pizarra-holo-acento: #0e7490;

@@ -1,4 +1,4 @@
-// Panel con marco HUD de esquinas cortadas y borde de neón degradado.
+// Panel con esquinas redondeadas, efecto cristal y borde degradado suave.
 import type { ReactNode } from 'react'
 
 interface HudProps {

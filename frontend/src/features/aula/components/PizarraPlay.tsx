@@ -24,7 +24,7 @@ export function PizarraPlay({ lineas, titulo, extra }: { lineas: string[]; titul
         <Boton onClick={play.repetir}>🔁 Repetir</Boton>
         <label className="flex items-center gap-2 text-sm text-suave">
           Velocidad
-          <select value={play.velocidad} onChange={(e) => play.setVelocidad(e.target.value as Velocidad)} className="min-h-11 rounded-md border border-chip bg-entrada px-2 text-texto">
+          <select value={play.velocidad} onChange={(e) => play.setVelocidad(e.target.value as Velocidad)} className="min-h-11 rounded-xl border border-chip bg-entrada px-2 text-texto">
             {(Object.keys(VELOCIDADES_MS) as Velocidad[]).map((v) => <option key={v} value={v}>{NOMBRES_VELOCIDAD[v]}</option>)}
           </select>
         </label>

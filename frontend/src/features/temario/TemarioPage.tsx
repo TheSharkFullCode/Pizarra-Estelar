@@ -19,7 +19,7 @@ export default function TemarioPage() {
         {secciones.map((s) => {
           const activa = s.id === seccion.id
           return (
-            <Link key={s.id} to={`/temario/${s.id}`} aria-current={activa ? 'page' : undefined} className={`rounded-md border px-4 py-2 text-sm no-underline ${activa ? 'border-acento text-acento' : 'border-chip text-texto'}`}>
+            <Link key={s.id} to={`/temario/${s.id}`} aria-current={activa ? 'page' : undefined} className={`enlace-nav border px-4 py-2 text-sm font-medium no-underline ${activa ? 'border-acento text-acento' : 'border-chip text-texto'}`}>
               {s.emoji} {s.titulo}
             </Link>
           )

@@ -22,7 +22,7 @@ export default function ProyectoPage() {
         <p className="m-0 text-sm text-suave">Practicas: {proyecto.practicas.join(' · ')}</p>
       </Hud>
       <Hud className="p-4"><ListaEjercicios ejercicios={pasos} /></Hud>
-      {primero ? <Link to={`/aula/${primero.id}`} className="boton-neon self-start rounded-md px-6 py-3 font-bold no-underline">Empezar el proyecto</Link> : null}
+      {primero ? <Link to={`/aula/${primero.id}`} className="boton-neon self-start rounded-xl px-6 py-3 font-bold no-underline">Empezar el proyecto</Link> : null}
     </div>
   )
 }

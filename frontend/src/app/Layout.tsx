@@ -31,12 +31,12 @@ export function Layout() {
     <div className="mx-auto flex min-h-screen max-w-[var(--ancho-max)] flex-col gap-6 px-4 py-6 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <Link to="/" className="no-underline">
-          <span className="titulo-degradado font-titulo text-xl font-extrabold tracking-hud">{TEXTOS.marca}</span>
+          <span className="titulo-degradado font-titulo text-2xl font-bold">{TEXTOS.marca}</span>
           <span className="block text-xs tracking-hud-ancho text-suave uppercase">{TEXTOS.lema}</span>
         </Link>
         <nav aria-label="Secciones" className="flex flex-wrap items-center gap-2">
           {ENLACES.map((e) => (
-            <NavLink key={e.a} to={e.a} end={e.a === '/'} className={({ isActive }) => `rounded-md border px-4 py-2 text-sm no-underline ${isActive ? 'border-acento text-acento' : 'border-chip text-texto'}`}>
+            <NavLink key={e.a} to={e.a} end={e.a === '/'} className={({ isActive }) => `enlace-nav border px-4 py-2 text-sm font-medium no-underline ${isActive ? 'border-acento text-acento' : 'border-chip text-texto'}`}>
               {e.texto}
             </NavLink>
           ))}
