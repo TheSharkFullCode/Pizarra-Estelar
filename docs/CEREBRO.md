@@ -15,7 +15,7 @@ Rutas relativas a `frontend/src/`.
 
 | Si Oscar habla de… | Archivo(s) | Lo usan (impacto) |
 |---|---|---|
-| colores, modo noche/día, fuentes | styles/variables.css · styles/global.css | TODA la app |
+| colores, modo noche/día, fuentes, clases de color | styles/variables.css (valores) · styles/global.css (@theme y clases) | TODA la app |
 | botón día/noche | app/BotonModo.tsx · store/ajustesStore.ts | Cabecera (todas las pantallas) |
 | rutas, cabecera, pie | app/App.tsx · app/Layout.tsx | Todas |
 | ejercicios, teoría, proyectos (contenido) | data/<seccion>/*.ts · data/proyectos/*.ts · data/secciones.ts | Temario, Tema, Proyecto, Aula, Inicio |
@@ -40,6 +40,7 @@ Rutas relativas a `frontend/src/`.
 | colores de la pizarra | data/temas-pizarra.ts | Aula |
 
 ## 📏 Reglas propias
+- Estilos: los colores viven en `styles/variables.css` y se usan como clases de Tailwind (`text-profesor`, `bg-intento`…) o clases de `global.css`. `style={{}}` solo para valores que cambian en ejecución (ancho de la barra, tema de la pizarra, colores de sintaxis).
 - Los tests corren en entorno `node`. Un test que use el DOM (render, DOMParser) lleva `// @vitest-environment jsdom` en la primera línea.
 - Solo `lib/ejecutar-codigo.ts` ejecuta código del alumno, y solo dentro del Web Worker con tiempo límite (`ejecutarAislado.ts`). HTML y CSS se leen sin ejecutar scripts.
 - El worker no tiene `fetch`, `XMLHttpRequest` ni `WebSocket`, pero todavía no está aislado del todo de la red (`import()` dinámico); queda pendiente en T-11.
@@ -70,7 +71,6 @@ Rutas relativas a `frontend/src/`.
 | 2026-12-07 | Rutas: `/aula/:ejercicioId` con id único (no módulo/tema/ejercicio) | Más corto y no cambia si se reordena el temario |
 
 ## 🎫 Tickets abiertos
-- T-20 · 🎨 · "estilos repartidos" · centralizar tokens sin cambiar el aspecto · styles/, data/temas-pizarra.ts · TODA la app · 🛠️
 - T-14 · 🔐 · Backend Node con cookies httpOnly para la sesión (opcional, ver ADR-004) · backend/ · 🛠️
 - T-12 · ✨ · Corrector de DOM (iframe con scripts aislado) · features/evaluador · Aula · 🛠️
 - T-11 · 🔐 · Aislar del todo el worker de la red (CSP propia o iframe con origen opaco) · features/evaluador · 🛠️

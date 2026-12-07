@@ -18,7 +18,7 @@ export default function ProyectoPage() {
       <h1 className="m-0 font-titulo text-2xl text-fuerte">{proyecto.emoji} {proyecto.titulo}</h1>
       <Hud fondo="profesor" className="flex flex-col gap-2 p-5">
         <span className="font-titulo text-xs tracking-hud text-acento-2">EL PROFESOR TE PROPONE</span>
-        <p className="m-0 leading-relaxed" style={{ color: 'var(--texto-profesor)' }}>{proyecto.sugerenciaProfesor}</p>
+        <p className="m-0 leading-relaxed text-profesor">{proyecto.sugerenciaProfesor}</p>
         <p className="m-0 text-sm text-suave">Practicas: {proyecto.practicas.join(' · ')}</p>
       </Hud>
       <Hud className="p-4"><ListaEjercicios ejercicios={pasos} /></Hud>

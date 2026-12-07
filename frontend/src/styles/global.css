@@ -17,6 +17,10 @@
   --color-neon: var(--texto-sobre-neon);
   --color-pizarra: var(--texto-pizarra);
   --color-pizarra-suave: var(--texto-pizarra-suave);
+  --color-profesor: var(--texto-profesor);
+  --color-intento: var(--rojo-intento);
+  --color-panel-profesor: var(--panel-profesor);
+  --color-fondo-enlace-hover: var(--fondo-enlace-hover);
   --font-titulo: var(--fuente-titulo);
   --font-texto: var(--fuente-texto);
   --font-codigo: var(--fuente-codigo);
@@ -73,6 +77,17 @@ a:hover > .hud-borde, a:focus-visible > .hud-borde {
 a:hover > .hud-borde > .hud-interior, a:focus-visible > .hud-borde > .hud-interior { background: var(--panel-hover); }
 a > .hud-borde [aria-hidden='true'] { display: inline-block; transition: transform var(--transicion); }
 a:hover > .hud-borde [aria-hidden='true'] { transform: scale(1.15) rotate(-6deg); }
+
+/* Variante del profesor (teoría, propuestas): borde y fondo propios. */
+.hud-borde.hud-profesor { background: var(--degradado-profesor); }
+.hud-interior.hud-profesor { background: var(--panel-profesor); }
+
+/* Bloque de código fijo (teoría): mismo fondo que la pizarra Holo. */
+.bloque-codigo { background: var(--pizarra-holo); border: 1px solid var(--linea); }
+
+/* Barra de progreso. */
+.barra-fondo { background: var(--linea); }
+.barra-relleno { background: var(--degradado-marca); }
 
 .titulo-degradado { background: var(--titulo-degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }
 

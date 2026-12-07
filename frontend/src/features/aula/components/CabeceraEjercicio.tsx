@@ -23,7 +23,7 @@ export function CabeceraEjercicio({ ubicacion, intentos }: { ubicacion: Ubicacio
       {intentos === undefined ? null : <div role="img" aria-label={`Intentos usados: ${intentos} de ${MAX_INTENTOS}`} className="flex items-center gap-2 text-sm text-suave">
         Intentos
         {Array.from({ length: MAX_INTENTOS }, (_, i) => (
-          <span key={i} className="h-3.5 w-3.5 rotate-45" style={{ background: i < intentos ? 'var(--rojo-intento)' : 'var(--acento)' }} />
+          <span key={i} className={`h-3.5 w-3.5 rotate-45 ${i < intentos ? 'bg-intento' : 'bg-acento'}`} />
         ))}
       </div>}
     </div>

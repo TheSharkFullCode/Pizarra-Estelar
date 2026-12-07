@@ -8,11 +8,10 @@ interface HudProps {
 }
 
 export function Hud({ children, className = '', fondo = 'panel' }: HudProps) {
-  const estiloFondo = fondo === 'profesor' ? { background: 'var(--panel-profesor)' } : undefined
-  const borde = fondo === 'profesor' ? { background: 'var(--degradado-profesor)' } : undefined
+  const variante = fondo === 'profesor' ? 'hud-profesor' : ''
   return (
-    <div className="hud hud-borde h-full" style={borde}>
-      <div className={`hud hud-interior h-full ${className}`} style={estiloFondo}>{children}</div>
+    <div className={`hud hud-borde h-full ${variante}`}>
+      <div className={`hud hud-interior h-full ${variante} ${className}`}>{children}</div>
     </div>
   )
 }

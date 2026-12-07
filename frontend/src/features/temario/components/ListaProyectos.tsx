@@ -14,7 +14,7 @@ export function ListaProyectos({ proyectos }: { proyectos: Proyecto[] }) {
           <Link key={p.id} to={`/proyecto/${p.id}`} className="no-underline">
             <Hud fondo="profesor" className="flex flex-col gap-2 p-5">
               <span className="text-lg font-semibold text-fuerte">{p.emoji} {p.titulo}</span>
-              <span className="text-sm leading-normal" style={{ color: 'var(--texto-profesor)' }}>{p.sugerenciaProfesor}</span>
+              <span className="text-sm leading-normal text-profesor">{p.sugerenciaProfesor}</span>
               <span className="text-xs text-suave">{contar(p.pasos.length, 'paso', 'pasos')} · {p.practicas.join(' · ')}</span>
             </Hud>
           </Link>
