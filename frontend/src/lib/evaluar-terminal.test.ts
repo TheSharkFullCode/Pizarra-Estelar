@@ -4,9 +4,13 @@ import { evaluarTerminal } from './evaluar-terminal'
 
 const tras = (lineas: string[], inicial: string[] = []) => {
   let estado = crearTerminal(inicial)
-  let salida: string[] = []
-  for (const l of lineas) ({ estado, salida } = ejecutar(estado, l))
-  return { estado, ultimaSalida: salida }
+  const salidas: string[] = []
+  for (const l of lineas) {
+    const r = ejecutar(estado, l)
+    estado = r.estado
+    salidas.push(...r.salida)
+  }
+  return { estado, salidas }
 }
 
 describe('evaluarTerminal', () => {
@@ -25,6 +29,11 @@ describe('evaluarTerminal', () => {
       { tipo: 'noExiste', ruta: 'basura.txt' },
     ])
     expect(r.map((x) => x.ok)).toEqual([true, true, true, true])
+  })
+  it('salida: vale aunque después se escriban otros comandos', () => {
+    const s = tras(['pwd', 'ls'])
+    expect(evaluarTerminal(s, [{ tipo: 'salida', espera: '/home/oscar' }])[0]?.ok).toBe(true)
+    expect(evaluarTerminal(tras(['ls']), [{ tipo: 'salida', espera: '/home/oscar' }])[0]?.ok).toBe(false)
   })
   it('comando y usa miran el historial', () => {
     const s = tras(['cd Documentos', 'cd ..'])

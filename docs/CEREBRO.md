@@ -69,7 +69,6 @@ Rutas relativas a `frontend/src/`.
 | 2026-12-07 | Rutas: `/aula/:ejercicioId` con id único (no módulo/tema/ejercicio) | Más corto y no cambia si se reordena el temario |
 
 ## 🎫 Tickets abiertos
-- T-17 · 🐞 · "term-01 falla si escribo otro comando" · comprobación `salida` sobre todas las salidas de la sesión · lib/evaluar-terminal.ts, features/aula/hooks/useTerminalAula.ts · Aula (terminal) · 🛠️
 - T-18 · ✨ · "pistas desde el principio" · botón Ver pista desde el intento 0 · features/aula/hooks/useAula.ts y componentes del aula · Aula · 🛠️
 - T-19 · 🎨 · "no se entiende qué hacer" · micro-instrucción bajo el input · EntradaLinea.tsx · Aula · ⚡
 - T-20 · 🎨 · "estilos repartidos" · centralizar tokens sin cambiar el aspecto · styles/, data/temas-pizarra.ts · TODA la app · 🛠️

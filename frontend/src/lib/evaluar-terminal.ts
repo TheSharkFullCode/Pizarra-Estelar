@@ -1,11 +1,12 @@
-// Corrige los ejercicios de terminal mirando el sistema de archivos, el historial y la última salida.
+// Corrige los ejercicios de terminal mirando el sistema de archivos, el historial y todo lo que ha mostrado la terminal en la sesión.
 import type { Comprobacion } from '../types/temario'
 import type { ResultadoComprobacion } from '../types/evaluacion'
 import { revisarNombreProyecto, sugerirNombre } from './nombre-proyecto'
 import type { EstadoTerminal } from './terminal'
 import { HOME, obtener, resolver, rutaTexto } from './vfs'
 
-export interface SesionTerminal { estado: EstadoTerminal; ultimaSalida: string[] }
+/** salidas: todas las líneas que ha mostrado la terminal desde que se abrió o se reinició (clear no las borra). */
+export interface SesionTerminal { estado: EstadoTerminal; salidas: string[] }
 
 const res = (ok: boolean, bien: string, mal: string): ResultadoComprobacion => ({ ok, texto: ok ? bien : mal })
 
@@ -23,7 +24,7 @@ function revisarNombre(estado: EstadoTerminal, relacionadoCon: string[]): Result
 }
 
 export function evaluarTerminal(sesion: SesionTerminal, comprobaciones: Comprobacion[]): ResultadoComprobacion[] {
-  const { estado, ultimaSalida } = sesion
+  const { estado, salidas } = sesion
   return comprobaciones.map((c) => {
     switch (c.tipo) {
       case 'existe': {
@@ -41,7 +42,7 @@ export function evaluarTerminal(sesion: SesionTerminal, comprobaciones: Comproba
         return res(ok, `${c.ruta} tiene el texto correcto`, `${c.ruta} debería contener "${c.espera}"`)
       }
       case 'salida':
-        return res(ultimaSalida.join('\n').includes(c.espera), `La terminal muestra ${c.espera}`, `El último comando debería mostrar ${c.espera}`)
+        return res(salidas.join('\n').includes(c.espera), `La terminal ha mostrado ${c.espera}`, `La terminal todavía no ha mostrado ${c.espera}: escribe el comando que lo enseña`)
       case 'comando': {
         const patron = new RegExp(c.patron)
         return res(estado.historial.some((linea) => patron.test(linea)), c.ok ?? 'Has usado el comando correcto', c.mal ?? 'Te falta un comando: mira el enunciado')

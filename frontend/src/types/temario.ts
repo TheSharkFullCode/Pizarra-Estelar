@@ -36,7 +36,7 @@ export type Comprobacion =
   | { tipo: 'noExiste'; ruta: string }
   | { tipo: 'cwd'; ruta: string }                                     // carpeta en la que acaba el alumno
   | { tipo: 'contenido'; ruta: string; espera: string }
-  | { tipo: 'salida'; espera: string }                                // lo que imprime el último comando (contiene)
+  | { tipo: 'salida'; espera: string }                                // algo que la terminal ha mostrado en la sesión (contiene)
   | { tipo: 'comando'; patron: string; ok?: string; mal?: string }    // regex sobre el historial de comandos
   /**
    * Revisa el nombre usado en `npm create vite@latest <nombre>`:

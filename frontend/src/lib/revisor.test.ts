@@ -11,8 +11,12 @@ import { HOME, obtener } from './vfs'
 const correr = (lineas: string[]) => {
   let estado = crearTerminal()
   let salida: string[] = []
-  for (const l of lineas) ({ estado, salida } = ejecutar(estado, l))
-  return { estado, salida, ultimaSalida: salida }
+  const salidas: string[] = []
+  for (const l of lineas) {
+    ({ estado, salida } = ejecutar(estado, l))
+    salidas.push(...salida)
+  }
+  return { estado, salida, salidas }
 }
 const hoy = new Date('2026-12-07T10:00:00Z')
 
