@@ -13,3 +13,4 @@
 | 2026-12-07 | T-09 | Login cerrado con Supabase, progreso en la nube (`pizarra_progreso` con RLS) sincronizado con el navegador; e2e con Supabase simulado |
 | 2026-12-07 | T-09 (revisión) | Arreglados: estado "Guardando…" atascado, registros corruptos que bloqueaban la subida, progreso de otra cuenta, reintento automático y botón Reintentar, SQL repetible con GRANT, accesibilidad del login |
 | 2026-12-07 | T-15 | Rediseño visual: nueva tipografía, paneles redondeados con cristal, hover y transiciones en tarjetas, botones y menú; arreglado el texto del botón que desaparecía al pasar el ratón |
+| 2026-12-07 | T-16 | Tests en entorno node; jsdom solo en 3 archivos de interfaz. En la máquina de pruebas: 13,5 s → 6,3 s |

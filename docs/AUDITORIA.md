@@ -9,7 +9,7 @@ Estado de partida: 21 archivos de test, 103 tests en verde, pero `npm test` tard
 | Fase | Ticket | Hallazgo | Arreglo | Estado |
 |---|---|---|---|---|
 | 1 | — | `docs/`, `AGENTS.md`, `README.md`, `supabase/` nunca subidos a git | Commit desde la raíz del repo | ✅ |
-| 2 | T-16 | Tests lentos: `jsdom` en los 21 archivos | Entorno `node` por defecto y `jsdom` solo en los tests de interfaz | ⏳ |
+| 2 | T-16 | Tests lentos: `jsdom` en los 21 archivos | Entorno `node` por defecto y `jsdom` solo en los tests de interfaz | ✅ |
 | 3 | T-17 | `term-01`: si tras `pwd` escribes `ls`, el ejercicio falla | La comprobación `salida` mira todas las salidas de la sesión | ⏳ |
 | 4 | T-18 | Sin pistas hasta el primer fallo | Botón "💡 Ver pista" desde el intento 0 (no cuenta como intento) | ⏳ |
 | 5 | T-19 | No queda claro el "Enter → Entregar" | Micro-instrucción bajo el input según el modo (terminal o código) | ⏳ |

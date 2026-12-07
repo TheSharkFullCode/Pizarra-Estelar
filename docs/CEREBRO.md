@@ -40,6 +40,7 @@ Rutas relativas a `frontend/src/`.
 | colores de la pizarra | data/temas-pizarra.ts | Aula |
 
 ## 📏 Reglas propias
+- Los tests corren en entorno `node`. Un test que use el DOM (render, DOMParser) lleva `// @vitest-environment jsdom` en la primera línea.
 - Solo `lib/ejecutar-codigo.ts` ejecuta código del alumno, y solo dentro del Web Worker con tiempo límite (`ejecutarAislado.ts`). HTML y CSS se leen sin ejecutar scripts.
 - El worker no tiene `fetch`, `XMLHttpRequest` ni `WebSocket`, pero todavía no está aislado del todo de la red (`import()` dinámico); queda pendiente en T-11.
 - Un fallo del corrector nunca cuenta como intento del alumno.
@@ -68,7 +69,6 @@ Rutas relativas a `frontend/src/`.
 | 2026-12-07 | Rutas: `/aula/:ejercicioId` con id único (no módulo/tema/ejercicio) | Más corto y no cambia si se reordena el temario |
 
 ## 🎫 Tickets abiertos
-- T-16 · 🧱 · "tests lentos" · Vitest con entorno node y jsdom solo en tests de interfaz · vite.config.ts, *.test.tsx · solo tests · ⚡
 - T-17 · 🐞 · "term-01 falla si escribo otro comando" · comprobación `salida` sobre todas las salidas de la sesión · lib/evaluar-terminal.ts, features/aula/hooks/useTerminalAula.ts · Aula (terminal) · 🛠️
 - T-18 · ✨ · "pistas desde el principio" · botón Ver pista desde el intento 0 · features/aula/hooks/useAula.ts y componentes del aula · Aula · 🛠️
 - T-19 · 🎨 · "no se entiende qué hacer" · micro-instrucción bajo el input · EntradaLinea.tsx · Aula · ⚡

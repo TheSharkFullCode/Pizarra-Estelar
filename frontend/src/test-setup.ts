@@ -1,6 +1,8 @@
-// Prepara los tests de componentes: comprobadores de jest-dom y limpieza entre tests.
+// Prepara los tests: comprobadores de jest-dom y, solo en los tests de interfaz (jsdom), limpieza entre tests.
 import '@testing-library/jest-dom/vitest'
-import { cleanup } from '@testing-library/react'
 import { afterEach } from 'vitest'
 
-afterEach(() => cleanup())
+if (typeof document !== 'undefined') {
+  const { cleanup } = await import('@testing-library/react')
+  afterEach(() => cleanup())
+}
