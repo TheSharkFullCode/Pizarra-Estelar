@@ -13,6 +13,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "acorn": "^8.19.0",
     "motion": "^15.0.1",
     "react": "^19.3.1",

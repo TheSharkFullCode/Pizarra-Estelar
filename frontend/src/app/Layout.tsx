@@ -2,8 +2,14 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet } from 'react-router'
 import { TEXTOS } from '../data/textos'
+import { LoginPage } from '../features/auth/LoginPage'
+import { useEscucharSesion } from '../features/auth/hooks/useEscucharSesion'
+import { hayNube } from '../features/auth/services/clienteSupabase'
+import { useSincronizarProgreso } from '../features/progreso/hooks/useSincronizarProgreso'
 import { useAjustes } from '../store/ajustesStore'
+import { useSesion } from '../store/sesionStore'
 import { BotonModo } from './BotonModo'
+import { EstadoSesion } from './EstadoSesion'
 
 const ENLACES = [
   { a: '/', texto: 'Inicio' },
@@ -13,6 +19,10 @@ const ENLACES = [
 
 export function Layout() {
   const modo = useAjustes((s) => s.modo)
+  const { usuario, comprobando } = useSesion()
+  useEscucharSesion()
+  useSincronizarProgreso()
+  const pideLogin = hayNube && !usuario
   useEffect(() => {
     document.documentElement.dataset.modo = modo
   }, [modo])
@@ -33,8 +43,11 @@ export function Layout() {
           <BotonModo />
         </nav>
       </header>
+      <EstadoSesion />
       <main className="flex-1">
-        <Outlet />
+        {pideLogin && comprobando ? <p role="status" className="text-center text-suave">{TEXTOS.comprobandoSesion}</p> : null}
+        {pideLogin && !comprobando ? <LoginPage /> : null}
+        {pideLogin ? null : <Outlet />}
       </main>
       <footer className="text-center text-xs tracking-hud text-suave uppercase">{TEXTOS.autor}</footer>
     </div>
