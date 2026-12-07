@@ -1,0 +1,15 @@
+# 📓 Historial
+| Fecha | Ticket | Qué se hizo (1 línea) |
+|---|---|---|
+| 2026-12-07 | T-01 | Estructura por features, docs, temario (134 ejercicios) dentro de `src/data`, scripts check y e2e |
+| 2026-12-07 | T-02 | Estilos Holo-Aula con modo noche/día, layout, rutas con carga bajo demanda |
+| 2026-12-07 | T-03 | Terminal simulada: sistema de archivos, comandos y npm/Vite con preguntas |
+| 2026-12-07 | T-04 | Correctores de JS (Web Worker con tiempo límite), terminal, HTML y CSS |
+| 2026-12-07 | T-05 | Aula: pizarra, input, editar líneas, 3 intentos, pistas, Enséñame, Modo Profesor con Play |
+| 2026-12-07 | T-06 | Inicio, Temario, Tema, Proyecto y Repaso con progreso guardado |
+| 2026-12-07 | T-07 | Revisión independiente: 19 hallazgos; arreglados los reales (DOM/React no cuentan intentos, errores del corrector, repaso sin trampas, terminal más segura, consola completa, validación de lo guardado, accesibilidad) con sus tests |
+| 2026-12-07 | T-08 | React en Modo Taller (teoría, ejemplo con Play, pasos marcables, "Lo he hecho") y nuevo módulo useContext |
+| 2026-12-07 | T-13 | Modo día rediseñado: cuadrícula suave, pizarra y bloques de código claros, colores con contraste AA; modo noche sin cambios |
+| 2026-12-07 | T-09 | Login cerrado con Supabase, progreso en la nube (`pizarra_progreso` con RLS) sincronizado con el navegador; e2e con Supabase simulado |
+| 2026-12-07 | T-09 (revisión) | Arreglados: estado "Guardando…" atascado, registros corruptos que bloqueaban la subida, progreso de otra cuenta, reintento automático y botón Reintentar, SQL repetible con GRANT, accesibilidad del login |
+| 2026-12-07 | T-15 | Rediseño visual: nueva tipografía, paneles redondeados con cristal, hover y transiciones en tarjetas, botones y menú; arreglado el texto del botón que desaparecía al pasar el ratón |
