@@ -1,0 +1,59 @@
+/* Estilos globales: Tailwind, colores de variables.css como utilidades, fondo espacial y marco HUD. */
+@import 'tailwindcss';
+@import './variables.css';
+
+@theme inline {
+  --color-texto: var(--texto);
+  --color-fuerte: var(--texto-fuerte);
+  --color-suave: var(--texto-suave);
+  --color-panel: var(--panel);
+  --color-acento: var(--acento);
+  --color-acento-2: var(--acento-2);
+  --color-bien: var(--bien);
+  --color-mal: var(--mal);
+  --color-linea: var(--linea);
+  --color-chip: var(--borde-chip);
+  --color-entrada: var(--entrada);
+  --color-neon: var(--texto-sobre-neon);
+  --color-pizarra: var(--texto-pizarra);
+  --color-pizarra-suave: var(--texto-pizarra-suave);
+  --font-titulo: var(--fuente-titulo);
+  --font-texto: var(--fuente-texto);
+  --font-codigo: var(--fuente-codigo);
+  --text-pizarra-codigo: var(--tamano-pizarra);
+  --text-mensaje: var(--tamano-mensaje);
+  --text-pequeno: var(--tamano-pequeno);
+  --tracking-hud: var(--espaciado-letras);
+  --tracking-hud-ancho: var(--espaciado-letras-ancho);
+  --tracking-hud-max: var(--espaciado-letras-max);
+}
+
+html, body, #root { margin: 0; min-height: 100%; }
+body {
+  font-family: var(--fuente-texto);
+  color: var(--texto);
+  background: var(--fondo-pagina);
+  background-size: var(--fondo-tamano);
+  background-attachment: fixed;
+  transition: background 0.4s, color 0.4s;
+}
+a { color: var(--acento); }
+a:hover { color: var(--acento-2); }
+/* En la capa base para que las clases de Tailwind (como focus-visible:outline-none) puedan ganarle. */
+@layer base {
+  :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+}
+
+.hud { clip-path: polygon(var(--esquina-hud) 0, 100% 0, 100% calc(100% - var(--esquina-hud)), calc(100% - var(--esquina-hud)) 100%, 0 100%, 0 var(--esquina-hud)); }
+.hud-borde { padding: 1.5px; background: var(--degradado-borde); }
+.hud-interior { background: var(--panel); box-shadow: var(--sombra-panel); }
+.titulo-degradado { background: var(--titulo-degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.boton-neon { background: var(--degradado-boton); color: var(--texto-boton); box-shadow: var(--sombra-boton); }
+
+@keyframes parpadeo { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.parpadeo { animation: parpadeo 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .parpadeo { animation: none; }
+  body { transition: none; }
+}

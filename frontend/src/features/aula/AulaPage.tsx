@@ -1,0 +1,60 @@
+// Pantalla del aula: pizarra corregida (terminal, HTML, CSS, JS) o Modo Taller (React).
+import { useParams } from 'react-router'
+import { NoEncontrado } from '../../app/NoEncontrado'
+import { TEXTOS } from '../../data/textos'
+import { esTaller } from '../../lib/taller'
+import { buscarEjercicio, type UbicacionEjercicio } from '../../lib/temario'
+import { CabeceraEjercicio } from './components/CabeceraEjercicio'
+import { EntradaLinea } from './components/EntradaLinea'
+import { ModoProfesor } from './components/ModoProfesor'
+import { NavegacionEjercicios } from './components/NavegacionEjercicios'
+import { PanelProfesor } from './components/PanelProfesor'
+import { Pizarra } from './components/Pizarra'
+import { SelectorPizarra } from './components/SelectorPizarra'
+import { Taller } from './components/Taller'
+import { useAula } from './hooks/useAula'
+import { useTaller } from './hooks/useTaller'
+
+function AulaPizarra({ ubicacion }: { ubicacion: UbicacionEjercicio }) {
+  const { ejercicio } = ubicacion
+  const aula = useAula(ejercicio)
+  return (
+    <div className="flex flex-col gap-5">
+      <CabeceraEjercicio ubicacion={ubicacion} intentos={aula.intentos} />
+      {ejercicio.htmlBase ? <p className="m-0 text-sm text-suave">HTML de partida: <code className="font-codigo text-acento">{ejercicio.htmlBase}</code></p> : null}
+      {aula.modoProfesor ? <ModoProfesor ejercicio={ejercicio} onVolver={aula.volverAIntentar} /> : (
+        <>
+          <SelectorPizarra />
+          <Pizarra
+            titulo={aula.esTerminal ? `TERMINAL · ${aula.carpetaActual}` : `PIZARRA · ${ejercicio.archivo ?? 'TU CÓDIGO'}`}
+            lineas={aula.lineasPizarra}
+            vacia={aula.esTerminal ? TEXTOS.terminalVacia : TEXTOS.pizarraVacia}
+            editando={aula.editando}
+            onEditar={aula.esTerminal ? undefined : aula.editarLinea}
+          />
+          {aula.fase === 'aprobado' ? null : <EntradaLinea aula={aula} />}
+        </>
+      )}
+      <PanelProfesor aula={aula} />
+      <NavegacionEjercicios id={ejercicio.id} aprobado={aula.fase === 'aprobado'} />
+    </div>
+  )
+}
+
+function AulaTaller({ ubicacion }: { ubicacion: UbicacionEjercicio }) {
+  const taller = useTaller(ubicacion.ejercicio)
+  return (
+    <div className="flex flex-col gap-5">
+      <CabeceraEjercicio ubicacion={ubicacion} />
+      <Taller ejercicio={ubicacion.ejercicio} taller={taller} />
+      <NavegacionEjercicios id={ubicacion.ejercicio.id} aprobado={taller.hecho} />
+    </div>
+  )
+}
+
+export default function AulaPage() {
+  const { ejercicioId = '' } = useParams()
+  const ubicacion = buscarEjercicio(ejercicioId)
+  if (!ubicacion) return <NoEncontrado />
+  return esTaller(ubicacion.ejercicio) ? <AulaTaller key={ejercicioId} ubicacion={ubicacion} /> : <AulaPizarra key={ejercicioId} ubicacion={ubicacion} />
+}
