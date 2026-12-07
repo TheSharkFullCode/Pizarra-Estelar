@@ -22,7 +22,7 @@ Rutas relativas a `frontend/src/`.
 | forma de los datos del temario | types/temario.ts | Todo el contenido y los correctores |
 | buscar ejercicio, siguiente/anterior | lib/temario.ts | Aula, Tema, Inicio, Repaso |
 | la pizarra (colores, líneas, editar) | features/aula/components/Pizarra.tsx · components/LineaCodigo.tsx · lib/resaltar.ts | Aula, Tema, Modo Profesor |
-| el input, Enter, Ctrl+Enter, ↑ | features/aula/components/EntradaLinea.tsx | Aula |
+| el input, Enter, Ctrl+Enter, ↑, ayuda de los 2 pasos | features/aula/components/EntradaLinea.tsx · data/textos.ts | Aula |
 | intentos, fallos, Enséñame, volver a intentar, Ver pista | features/aula/hooks/useAula.ts · components/PanelProfesor.tsx | Aula |
 | Modo Profesor, Play, velocidad | features/aula/components/ModoProfesor.tsx · PizarraPlay.tsx · features/aula/hooks/usePlay.ts | Aula, Tema, Taller |
 | Modo Taller (React): pasos, "Lo he hecho" | features/aula/components/Taller.tsx · hooks/useTaller.ts · lib/taller.ts | Aula (React) |
@@ -70,7 +70,6 @@ Rutas relativas a `frontend/src/`.
 | 2026-12-07 | Rutas: `/aula/:ejercicioId` con id único (no módulo/tema/ejercicio) | Más corto y no cambia si se reordena el temario |
 
 ## 🎫 Tickets abiertos
-- T-19 · 🎨 · "no se entiende qué hacer" · micro-instrucción bajo el input · EntradaLinea.tsx · Aula · ⚡
 - T-20 · 🎨 · "estilos repartidos" · centralizar tokens sin cambiar el aspecto · styles/, data/temas-pizarra.ts · TODA la app · 🛠️
 - T-14 · 🔐 · Backend Node con cookies httpOnly para la sesión (opcional, ver ADR-004) · backend/ · 🛠️
 - T-12 · ✨ · Corrector de DOM (iframe con scripts aislado) · features/evaluador · Aula · 🛠️
