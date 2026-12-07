@@ -1,4 +1,5 @@
-// Panel del profesor: mensaje, corrección (OK / FALLO) y la pista del intento.
+// Panel del profesor: mensaje, corrección (OK / FALLO), la pista del intento y el botón para pedir una pista.
+import { Boton } from '../../../components/Boton'
 import { Hud } from '../../../components/Hud'
 import type { EstadoAula } from '../hooks/useAula'
 
@@ -21,6 +22,9 @@ export function PanelProfesor({ aula }: { aula: EstadoAula }) {
         </ul>
       ) : null}
       {aula.pista ? <p className="m-0 text-sm text-acento-2">💡 Pista: {aula.pista}</p> : null}
+      {aula.quedanPistas ? (
+        <Boton variante="profesor" onClick={aula.verPista} className="self-start">{aula.pista ? '💡 Otra pista' : '💡 Ver pista'}</Boton>
+      ) : null}
     </Hud>
   )
 }

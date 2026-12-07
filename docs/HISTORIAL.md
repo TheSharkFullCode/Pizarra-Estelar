@@ -15,3 +15,4 @@
 | 2026-12-07 | T-15 | Rediseño visual: nueva tipografía, paneles redondeados con cristal, hover y transiciones en tarjetas, botones y menú; arreglado el texto del botón que desaparecía al pasar el ratón |
 | 2026-12-07 | T-16 | Tests en entorno node; jsdom solo en 3 archivos de interfaz. En la máquina de pruebas: 13,5 s → 6,3 s |
 | 2026-12-07 | T-17 | La comprobación `salida` de la terminal mira todo lo mostrado en la sesión (pwd y luego ls ya no falla); test nuevo |
+| 2026-12-07 | T-18 | Botón "💡 Ver pista" / "Otra pista" en el panel del profesor desde el intento 0; no gasta intentos; test nuevo |

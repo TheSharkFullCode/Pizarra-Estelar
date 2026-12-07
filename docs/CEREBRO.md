@@ -23,7 +23,7 @@ Rutas relativas a `frontend/src/`.
 | buscar ejercicio, siguiente/anterior | lib/temario.ts | Aula, Tema, Inicio, Repaso |
 | la pizarra (colores, líneas, editar) | features/aula/components/Pizarra.tsx · components/LineaCodigo.tsx · lib/resaltar.ts | Aula, Tema, Modo Profesor |
 | el input, Enter, Ctrl+Enter, ↑ | features/aula/components/EntradaLinea.tsx | Aula |
-| intentos, fallos, Enséñame, volver a intentar | features/aula/hooks/useAula.ts | Aula |
+| intentos, fallos, Enséñame, volver a intentar, Ver pista | features/aula/hooks/useAula.ts · components/PanelProfesor.tsx | Aula |
 | Modo Profesor, Play, velocidad | features/aula/components/ModoProfesor.tsx · PizarraPlay.tsx · features/aula/hooks/usePlay.ts | Aula, Tema, Taller |
 | Modo Taller (React): pasos, "Lo he hecho" | features/aula/components/Taller.tsx · hooks/useTaller.ts · lib/taller.ts | Aula (React) |
 | corrección (qué dice OK / FALLO) | features/evaluador/services/*.ts · lib/evaluar-*.ts | Aula |
@@ -44,6 +44,7 @@ Rutas relativas a `frontend/src/`.
 - Solo `lib/ejecutar-codigo.ts` ejecuta código del alumno, y solo dentro del Web Worker con tiempo límite (`ejecutarAislado.ts`). HTML y CSS se leen sin ejecutar scripts.
 - El worker no tiene `fetch`, `XMLHttpRequest` ni `WebSocket`, pero todavía no está aislado del todo de la red (`import()` dinámico); queda pendiente en T-11.
 - Un fallo del corrector nunca cuenta como intento del alumno.
+- Las pistas salen con cada fallo o con el botón "💡 Ver pista" (desde el intento 0). Pedir una pista no gasta intentos ni manda el ejercicio al repaso.
 - El repaso solo sube de nivel cuando toca (fecha de repaso alcanzada).
 - El ejemplo del profesor se parece al ejercicio, nunca es su solución.
 - Cada comprobación del temario se corrige de forma determinista (sin IA).
@@ -69,7 +70,6 @@ Rutas relativas a `frontend/src/`.
 | 2026-12-07 | Rutas: `/aula/:ejercicioId` con id único (no módulo/tema/ejercicio) | Más corto y no cambia si se reordena el temario |
 
 ## 🎫 Tickets abiertos
-- T-18 · ✨ · "pistas desde el principio" · botón Ver pista desde el intento 0 · features/aula/hooks/useAula.ts y componentes del aula · Aula · 🛠️
 - T-19 · 🎨 · "no se entiende qué hacer" · micro-instrucción bajo el input · EntradaLinea.tsx · Aula · ⚡
 - T-20 · 🎨 · "estilos repartidos" · centralizar tokens sin cambiar el aspecto · styles/, data/temas-pizarra.ts · TODA la app · 🛠️
 - T-14 · 🔐 · Backend Node con cookies httpOnly para la sesión (opcional, ver ADR-004) · backend/ · 🛠️

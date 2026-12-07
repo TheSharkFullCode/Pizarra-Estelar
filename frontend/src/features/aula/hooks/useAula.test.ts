@@ -62,6 +62,19 @@ describe('useAula', () => {
     expect(result.current.lineasPizarra).toEqual([])
   })
 
+  it('Ver pista enseña las pistas desde el intento 0 sin gastar intentos', () => {
+    const ej = ejercicio('term-01')
+    const { result } = renderHook(() => useAula(ej))
+    expect(result.current.pista).toBeUndefined()
+    expect(result.current.quedanPistas).toBe(true)
+    act(() => result.current.verPista())
+    expect(result.current.pista).toBe(ej.pistas[0])
+    expect(result.current.intentos).toBe(0)
+    for (let i = 0; i < ej.pistas.length + 2; i++) act(() => result.current.verPista())
+    expect(result.current.pista).toBe(ej.pistas.at(-1))
+    expect(result.current.quedanPistas).toBe(false)
+  })
+
   it('en la terminal cada comando sube con su salida', () => {
     const { result } = renderHook(() => useAula(ejercicio('term-01')))
     act(() => result.current.setEntrada('pwd'))
