@@ -21,8 +21,9 @@ export function EstadoSesion() {
       {estadoNube === 'error' ? (
         <button type="button" onClick={reintentar} className="enlace-nav min-h-11 cursor-pointer border border-chip bg-transparent px-4 text-acento">Reintentar</button>
       ) : null}
-      <button type="button" onClick={() => void cerrarSesion()} className="enlace-nav min-h-11 cursor-pointer border border-chip bg-transparent px-4 text-texto">
-        Salir ({usuario.email})
+      <button type="button" onClick={() => void cerrarSesion()} className="boton-salir" title={`Cerrar la sesión de ${usuario.email}`}>
+        <span className="boton-salir-texto">🚪 Salir</span>
+        <span className="boton-salir-correo">{usuario.email}</span>
       </button>
     </div>
   )

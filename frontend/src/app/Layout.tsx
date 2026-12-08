@@ -10,6 +10,7 @@ import { useAjustes } from '../store/ajustesStore'
 import { useSesion } from '../store/sesionStore'
 import { BotonModo } from './BotonModo'
 import { EstadoSesion } from './EstadoSesion'
+import { Logo } from './Logo'
 
 const ENLACES = [
   { a: '/', texto: 'Inicio' },
@@ -30,9 +31,8 @@ export function Layout() {
   return (
     <div className="mx-auto flex min-h-screen max-w-[var(--ancho-max)] flex-col gap-6 px-4 py-6 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <Link to="/" className="no-underline">
-          <span className="titulo-degradado font-titulo text-2xl font-bold">{TEXTOS.marca}</span>
-          <span className="block text-xs tracking-hud-ancho text-suave uppercase">{TEXTOS.lema}</span>
+        <Link to="/" className="no-underline" aria-label={`${TEXTOS.marca}: ir al inicio`}>
+          <Logo />
         </Link>
         <nav aria-label="Secciones" className="flex flex-wrap items-center gap-2">
           {ENLACES.map((e) => (

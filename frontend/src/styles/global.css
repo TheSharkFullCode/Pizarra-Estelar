@@ -241,3 +241,27 @@ a:hover .tarjeta-lenguaje .logo-marca-agua { opacity: 0.24; transform: rotate(-8
 /* Tarjeta de teoría: ancha y baja. En pantallas medianas, explicación a la izquierda y código a la derecha. */
 .tarjeta-teoria { display: grid; gap: 0.6rem 1.25rem; align-items: center; }
 @media (min-width: 768px) { .tarjeta-teoria { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+
+/* Logo de la cabecera: cielo de estrellas detrás, nombre grande con degradado que se mueve y una chispa que gira. */
+.logo-app { position: relative; display: inline-flex; flex-direction: column; padding: 0.55rem 1.1rem 0.6rem; border-radius: 18px; overflow: hidden; isolation: isolate; }
+.logo-cielo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; background: radial-gradient(ellipse at 20% 0%, rgba(139, 92, 246, 0.35), transparent 60%), radial-gradient(ellipse at 90% 100%, rgba(56, 225, 255, 0.25), transparent 60%), #0b1026; }
+[data-modo='dia'] .logo-cielo { background: radial-gradient(ellipse at 20% 0%, rgba(167, 139, 250, 0.35), transparent 60%), radial-gradient(ellipse at 90% 100%, rgba(244, 114, 182, 0.25), transparent 60%), #1e1b4b; }
+.logo-estrella { fill: #fff; animation: titilar-logo 2.6s ease-in-out infinite; }
+.logo-fugaz { position: absolute; top: 18%; left: 110%; width: 70px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, transparent); transform: rotate(-20deg); animation: fugaz-logo 6s ease-in infinite; }
+.logo-nombre { display: inline-flex; align-items: center; gap: 0.45rem; }
+.logo-texto { font-size: clamp(1.8rem, 3.8vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: 0.01em; background: linear-gradient(90deg, #38e1ff, #a78bfa, #f0abfc, #fbbf24, #38e1ff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: degradado-logo 8s linear infinite; }
+.logo-chispa { color: #fde68a; font-size: 1.2rem; text-shadow: 0 0 10px #fbbf24; animation: girar-chispa 5s linear infinite; }
+.logo-lema { font-size: 0.68rem; letter-spacing: var(--espaciado-letras-ancho); text-transform: uppercase; color: rgba(226, 232, 255, 0.8); }
+a:hover .logo-texto { animation-duration: 2.5s; }
+@keyframes titilar-logo { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes fugaz-logo { 0%, 75% { left: 110%; opacity: 0; } 80% { opacity: 1; } 100% { left: -40%; opacity: 0; } }
+@keyframes degradado-logo { to { background-position: 300% 0; } }
+@keyframes girar-chispa { to { transform: rotate(360deg); } }
+
+/* Botón Salir: pequeño y discreto; lo que destaca es la palabra Salir. */
+.boton-salir { display: inline-flex; align-items: baseline; gap: 0.45rem; min-height: 2.1rem; padding: 0.2rem 0.85rem; border-radius: 999px; cursor: pointer; background: transparent; border: 1px solid var(--borde-chip); transition: background-color var(--transicion), border-color var(--transicion); }
+.boton-salir:hover { background: var(--fondo-enlace-hover); border-color: var(--mal); }
+.boton-salir-texto { font-size: 0.82rem; font-weight: 700; color: var(--mal); }
+.boton-salir-correo { font-size: 0.7rem; color: var(--texto-suave); }
+
+@media (prefers-reduced-motion: reduce) { .logo-estrella, .logo-fugaz, .logo-texto, .logo-chispa { animation: none; } }
