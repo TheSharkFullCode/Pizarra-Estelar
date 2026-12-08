@@ -28,6 +28,14 @@
   --violeta: #8b5cf6;
   --magenta: #e879f9;
   --rojo-intento: #fb7185;
+
+  /* Temas de pizarra fijos (iguales en los dos modos): uno oscuro sin llegar a negro y dos suaves. */
+  --pizarra-medianoche: linear-gradient(160deg, #1e2433 0%, #2a3247 100%);
+  --pizarra-medianoche-acento: #a5b4fc;
+  --pizarra-lavanda: linear-gradient(160deg, #f7f4fd 0%, #ece5f8 100%);
+  --pizarra-lavanda-acento: #8b5cf6;
+  --pizarra-salvia: linear-gradient(160deg, #f2f7f2 0%, #e2ede3 100%);
+  --pizarra-salvia-acento: #5f8f6b;
 }
 
 [data-modo='noche'] {
@@ -42,12 +50,6 @@
   --degradado-profesor: linear-gradient(90deg, var(--magenta), var(--violeta), var(--cian));
   --pizarra-holo: linear-gradient(160deg, #061226 0%, #0b2447 100%);
   --pizarra-holo-acento: #38e1ff;
-  --pizarra-nebulosa: linear-gradient(150deg, #1e0b3a 0%, #4c1d95 60%, #701a75 100%);
-  --pizarra-nebulosa-acento: #f0abfc;
-  --pizarra-aurora: linear-gradient(160deg, #03211f 0%, #064e3b 100%);
-  --pizarra-aurora-acento: #6ee7b7;
-  --pizarra-grafito: linear-gradient(160deg, #0b0f1a 0%, #1f2937 100%);
-  --pizarra-grafito-acento: #93c5fd;
   --texto-pizarra: #f8fbff;
   --texto-pizarra-suave: rgba(230, 241, 255, 0.6);
   --sintaxis-clave: #c4b5fd;
@@ -126,12 +128,6 @@
   --degradado-profesor: linear-gradient(90deg, rgba(219, 39, 119, 0.45), rgba(124, 58, 237, 0.45));
   --pizarra-holo: #f4fbff;
   --pizarra-holo-acento: #0e7490;
-  --pizarra-nebulosa: #faf5ff;
-  --pizarra-nebulosa-acento: #7e22ce;
-  --pizarra-aurora: #f0fdf8;
-  --pizarra-aurora-acento: #047857;
-  --pizarra-grafito: #f6f7f9;
-  --pizarra-grafito-acento: #374151;
   --texto-pizarra: #1e1b4b;
   --texto-pizarra-suave: #5b6178;
   --sintaxis-clave: #7c3aed;

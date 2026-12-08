@@ -37,7 +37,8 @@ Rutas relativas a `frontend/src/`.
 | progreso en la nube, sincronizar | features/progreso/** · lib/sincronizar.ts · supabase/migrations/*.sql | Todas las cifras de progreso |
 | claves de Supabase | frontend/.env.local (no se sube a git) · .env.example | Login y nube |
 | textos de la interfaz, singular/plural | data/textos.ts · lib/texto.ts | Todas |
-| colores de la pizarra | data/temas-pizarra.ts | Aula |
+| colores de la pizarra (Holo cian, Medianoche, Lavanda, Salvia) | data/temas-pizarra.ts · styles/variables.css · clases `pizarra-*` de global.css | Aula |
+| migas de pan del ejercicio, etiqueta de nivel, ✅ del enunciado | features/aula/components/CabeceraEjercicio.tsx · clases `miga`, `nivel-*`, `check-cumplido` de global.css | Aula (pizarra y Taller) |
 
 ## 📏 Reglas propias
 - Estilos: los colores viven en `styles/variables.css` y se usan como clases de Tailwind (`text-profesor`, `bg-intento`…) o clases de `global.css`. `style={{}}` solo para valores que cambian en ejecución (ancho de la barra, tema de la pizarra, colores de sintaxis).
@@ -68,6 +69,8 @@ Rutas relativas a `frontend/src/`.
 | 2026-12-07 | Sesión en sessionStorage; copia del progreso en el navegador para trabajar sin conexión; de cada ejercicio gana el cambio más reciente | ADR-004 |
 | 2026-12-07 | Modo día "cuaderno": fondo casi blanco con cuadrícula muy suave, pizarras claras, violeta/rosa/naranja como Cuaderno React y contraste AA | Lo pidió Oscar para descansar la vista al leer |
 | 2026-12-07 | Tipografía Space Grotesk (títulos) + Plus Jakarta Sans (texto); paneles con esquinas redondeadas (22px) en vez de recortadas; botones en forma de pastilla; tarjetas que se elevan y brillan al pasar el ratón; el texto de los botones no cambia de color en hover | Lo pidió Oscar: Orbitron se leía mal y el diseño era estático |
+| 2026-12-08 | En el aula, los botones de color van encima del enunciado; las migas de pan son cápsulas con hover, el nivel una etiqueta de color y el enunciado lleva ✅ al cumplirlo | Lo pidió Oscar: parecían texto plano |
+| 2026-12-08 | Temas de pizarra: Holo cian (sigue el modo) + Medianoche (oscuro, no negro), Lavanda y Salvia (suaves), fijos en los dos modos | Lo pidió Oscar: los otros no aportaban; un valor guardado antiguo vuelve a Holo cian |
 | 2026-12-07 | Rutas: `/aula/:ejercicioId` con id único (no módulo/tema/ejercicio) | Más corto y no cambia si se reordena el temario |
 
 ## 🎫 Tickets abiertos
@@ -89,7 +92,7 @@ Rutas relativas a `frontend/src/`.
 
 ## 💾 Datos
 - Progreso (`pizarra-estelar:progreso`, versión 1): `{ ejercicios: { [id]: { estado: 'completado'|'repaso', nivelRepaso, proximoRepaso, actualizado } } }`
-- Ajustes (`pizarra-estelar:ajustes`, versión 1): `{ modo: 'noche'|'dia', temaPizarra }`
+- Ajustes (`pizarra-estelar:ajustes`, versión 1): `{ modo: 'noche'|'dia', temaPizarra: 'holo'|'medianoche'|'lavanda'|'salvia' }`
 - Nube: tabla `pizarra_progreso (user_id, ejercicio_id, estado, nivel_repaso, proximo_repaso, actualizado)`, clave (user_id, ejercicio_id), RLS solo para el dueño
 
 ## 🍳 Recetas

@@ -5,7 +5,7 @@ import type { Modo, TemaPizarra } from '../types/ajustes'
 import { almacenNavegador, CLAVES } from './persistencia'
 
 const MODOS: Modo[] = ['noche', 'dia']
-const TEMAS: TemaPizarra[] = ['holo', 'nebulosa', 'aurora', 'grafito']
+const TEMAS: TemaPizarra[] = ['holo', 'medianoche', 'lavanda', 'salvia']
 
 interface AjustesStore {
   modo: Modo

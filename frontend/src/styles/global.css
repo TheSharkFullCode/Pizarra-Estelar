@@ -137,6 +137,38 @@ a:hover > .hud-borde [aria-hidden='true'] { transform: scale(1.15) rotate(-6deg)
 .enlace-nav { border-radius: 999px; transition: background-color var(--transicion), border-color var(--transicion), color var(--transicion); }
 .enlace-nav:hover { background-color: var(--fondo-enlace-hover); border-color: var(--acento); color: var(--texto-fuerte); }
 
+/* Colores de texto y sintaxis de cada tema de pizarra fijo (contraste AA sobre su fondo). */
+.pizarra-medianoche {
+  --texto-pizarra: #e6e9f0;
+  --texto-pizarra-suave: #a3abc2;
+  --sintaxis-clave: #c4b5fd;
+  --sintaxis-texto: #86efac;
+  --sintaxis-numero: #fcd34d;
+  --sintaxis-comentario: #8f98b0;
+  --sintaxis-funcion: #67e8f9;
+  --sintaxis-etiqueta: #f9a8d4;
+}
+.pizarra-lavanda {
+  --texto-pizarra: #2d2640;
+  --texto-pizarra-suave: #5e5675;
+  --sintaxis-clave: #6d28d9;
+  --sintaxis-texto: #047857;
+  --sintaxis-numero: #92400e;
+  --sintaxis-comentario: #5f5a70;
+  --sintaxis-funcion: #075985;
+  --sintaxis-etiqueta: #9d174d;
+}
+.pizarra-salvia {
+  --texto-pizarra: #24342a;
+  --texto-pizarra-suave: #4c5f51;
+  --sintaxis-clave: #6d28d9;
+  --sintaxis-texto: #166534;
+  --sintaxis-numero: #92400e;
+  --sintaxis-comentario: #56635a;
+  --sintaxis-funcion: #075985;
+  --sintaxis-etiqueta: #9d174d;
+}
+
 /* Migas de pan del ejercicio: cápsulas que se iluminan y suben al pasar el ratón, para que se note que son enlaces. */
 .miga {
   display: inline-flex;

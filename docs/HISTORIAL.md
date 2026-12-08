@@ -18,3 +18,5 @@
 | 2026-12-07 | T-18 | Botón "💡 Ver pista" / "Otra pista" en el panel del profesor desde el intento 0; no gasta intentos; test nuevo |
 | 2026-12-07 | T-19 | Ayuda bajo el input con los 2 pasos (1 Enter → 2 ENTREGAR), distinta en terminal y en código |
 | 2026-12-07 | T-20 | Estilos fijos en línea pasados a clases (`text-profesor`, `bg-intento`, `hud-profesor`, `bloque-codigo`, `barra-*`); 14 capturas antes/después idénticas píxel a píxel |
+| 2026-12-08 | T-21 | Aula: botones de color encima del enunciado; migas de pan en cápsulas con hover, nivel como etiqueta de color y ✅ al final del enunciado al cumplirlo |
+| 2026-12-08 | T-22 | Temas de pizarra nuevos: Medianoche, Lavanda y Salvia (sustituyen a Nebulosa, Aurora y Grafito) con texto y sintaxis legibles en cada uno |
