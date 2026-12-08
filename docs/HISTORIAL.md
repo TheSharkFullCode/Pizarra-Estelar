@@ -32,3 +32,4 @@
 | 2026-12-08 | V2-J4 | 📏 Cajas más bajas: tarjetas de teoría anchas (explicación a la izquierda, código a la derecha, una por fila), pizarra y panel del profesor con menos alto, escena con menos relleno; la caja de controles del Play, más alta |
 | 2026-12-08 | V2-J5 | ✨ Logo de la cabecera con cielo de estrellas en SVG que titilan, estrella fugaz, chispa que gira y nombre más grande con degradado en movimiento (`app/Logo.tsx`). Botón Salir pequeño y discreto, con la palabra Salir destacada y el correo en pequeño |
 | 2026-12-08 | V2-J6 | 🎨 Botón Salir sin rojo (texto fuerte) y "Guardado en la nube" en negro y seminegrita |
+| 2026-12-08 | V2 | 🚀 v2 Modo Juego fusionada en main |

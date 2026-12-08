@@ -2,8 +2,7 @@
 <p align="center">🚀   🎓   🐸👑   🪝   🏆   ✨</p>
 
 ## 📍 Estado
-v0.3: Terminal, HTML, CSS y JS se corrigen en la pizarra; React en Modo Taller. Login cerrado y progreso en Supabase (tabla `pizarra_progreso`, mismo proyecto que Finanzas Pro). DOM aún no se corrige.
-Tabla `pizarra_progreso` creada en Supabase. Diseño renovado: paneles redondeados, tipografía Space Grotesk + Plus Jakarta Sans, animaciones al pasar el ratón.
+v0.4 (08/12/2026): v2 Modo Juego fusionada en main. Terminal, HTML, CSS y JS se corrigen en la pizarra (el profesor señala la línea del fallo en terminal y errores de escritura JS); React en Modo Taller. Modo Juego: XP, rangos, racha, combos, corazones, celebraciones, 6 escenas animadas y reto relámpago (/reto). Login cerrado y progreso en Supabase; la XP del juego aún solo en el navegador. DOM aún no se corrige.
 
 ## ✨ Qué es
 Web para aprender a escribir código escribiéndolo: un profesor pone ejercicios, el alumno escribe línea a línea en una pizarra y el profesor corrige. Al 3.er fallo (o con "Enséñame") enseña teoría y un ejemplo parecido.
@@ -79,6 +78,7 @@ Rutas relativas a `frontend/src/`.
 | 2026-12-08 | Temas de pizarra: Holo cian (sigue el modo) + Medianoche (oscuro, no negro), Lavanda y Salvia (suaves), fijos en los dos modos | Lo pidió Oscar: los otros no aportaban; un valor guardado antiguo vuelve a Holo cian |
 | 2026-12-08 | Modo Juego en la rama `v2-juego`: XP (x2 a la primera, menos con fallos/pistas), rangos, racha, combos, corazones y celebraciones; repetir sin mejorar no da XP; el Modo Taller da XP base sin combo | Lo pidió Oscar: que aprender sea adictivo; la revisión independiente encontró el farmeo y el x2 del Taller |
 | 2026-12-08 | Escenas animadas propias (CSS/SVG/emoji) que envuelven la pizarra; en Auto cambian por tema y cada 6 ejercicios completados; el alumno puede fijar una | Lo pidió Oscar: fondos que cambien por tema/progreso y que él pueda elegir |
+| 2026-12-08 | v2 Modo Juego pasa a main (fusión directa desde `v2-juego`) | Lo decidió Oscar tras probarla; 147 tests, 18 e2e y todas las pantallas sin errores |
 | 2026-12-07 | Rutas: `/aula/:ejercicioId` con id único (no módulo/tema/ejercicio) | Más corto y no cambia si se reordena el temario |
 
 ## 🎫 Tickets abiertos
