@@ -21,3 +21,4 @@
 | 2026-12-08 | T-21 | Aula: botones de color encima del enunciado; migas de pan en cápsulas con hover, nivel como etiqueta de color y ✅ al final del enunciado al cumplirlo |
 | 2026-12-08 | T-22 | Temas de pizarra nuevos: Medianoche, Lavanda y Salvia (sustituyen a Nebulosa, Aurora y Grafito) con texto y sintaxis legibles en cada uno |
 | 2026-12-08 | T-23 | 🐞 Crear el proyecto con Vite eligiendo React en las preguntas daba "Te falta elegir la plantilla de React": el corrector solo miraba `--template react`. Comprobación nueva `plantillaReact` que acepta las dos formas; test nuevo |
+| 2026-12-08 | V2-F1 | 🎮 Rama `v2-juego`. Motor del juego (solo lógica): XP por nivel con bonus a la primera y penalización por fallos/pistas, rangos, racha de días, combos y fondo según ejercicios hechos; repetir peor no suma XP. 18 tests |
