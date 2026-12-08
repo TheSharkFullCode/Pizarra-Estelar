@@ -14,13 +14,20 @@ const tras = (lineas: string[], inicial: string[] = []) => {
 }
 
 describe('evaluarTerminal', () => {
-  it('plantillaReact: vale con --template react y también eligiendo React en las preguntas de Vite', () => {
-    const conFlag = tras(['npm create vite@latest peluqueria-carlos -- --template react'])
-    const conPreguntas = tras(['npm create vite@latest peluqueria-carlos', 'React', 'Typescript'])
-    const sinProyecto = tras(['npm create vite@latest peluqueria-carlos'])
-    expect(evaluarTerminal(conFlag, [{ tipo: 'plantillaReact' }])[0]?.ok).toBe(true)
-    expect(evaluarTerminal(conPreguntas, [{ tipo: 'plantillaReact' }])[0]?.ok).toBe(true)
-    expect(evaluarTerminal(sinProyecto, [{ tipo: 'plantillaReact' }])[0]?.ok).toBe(false)
+  it('señala el comando que escribió mal el archivo y avisa de las mayúsculas', () => {
+    const s = tras(['touch saludo.txt', 'echo "hola mundo"> saludo.txt', 'cat saludo.txt'])
+    const [r] = evaluarTerminal(s, [{ tipo: 'contenido', ruta: 'saludo.txt', espera: 'Hola mundo' }])
+    expect(r).toMatchObject({ ok: false, comando: 'echo "hola mundo"> saludo.txt' })
+    expect(r?.texto).toMatch(/mayúsculas/)
+  })
+  it('señala el npm create cuando el nombre del proyecto no vale', () => {
+    const s = tras(['npm create vite@latest mi-app -- --template react'])
+    const [r] = evaluarTerminal(s, [{ tipo: 'nombreProyecto', relacionadoCon: ['pelu'], formato: 'kebab' }])
+    expect(r).toMatchObject({ ok: false, comando: 'npm create vite@latest mi-app -- --template react' })
+  })
+  it('si falta un comando no hay nada que señalar', () => {
+    const [r] = evaluarTerminal(tras(['ls']), [{ tipo: 'usa', que: 'mkdir' }])
+    expect(r?.comando).toBeUndefined()
   })
   it('existe: busca desde la carpeta personal o desde la actual', () => {
     const s = tras(['mkdir mi-web', 'cd mi-web', 'touch index.html'])

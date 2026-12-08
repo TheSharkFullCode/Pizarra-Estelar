@@ -16,7 +16,10 @@ export function PanelProfesor({ aula }: { aula: EstadoAula }) {
           {aula.resultados.map((r, i) => (
             <li key={i} className={`flex items-start gap-3 text-sm ${r.ok ? 'text-bien' : 'text-mal'}`}>
               <span className="shrink-0 rounded border px-1.5 font-codigo text-xs font-bold">{r.ok ? 'OK' : 'FALLO'}</span>
-              <span className="leading-normal">{r.texto}</span>
+              <span className="leading-normal">
+                {aula.lineaDeFallo[i] !== undefined && !/línea \d/.test(r.texto) ? <strong>Línea {(aula.lineaDeFallo[i] ?? 0) + 1}: </strong> : null}
+                {r.texto}
+              </span>
             </li>
           ))}
         </ul>

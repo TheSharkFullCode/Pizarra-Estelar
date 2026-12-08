@@ -28,6 +28,7 @@ function AulaPizarra({ ubicacion }: { ubicacion: UbicacionEjercicio }) {
           <Pizarra
             titulo={aula.esTerminal ? `TERMINAL · ${aula.carpetaActual}` : `PIZARRA · ${ejercicio.archivo ?? 'TU CÓDIGO'}`}
             lineas={aula.lineasPizarra}
+            conFallo={aula.lineasConFallo}
             vacia={aula.esTerminal ? TEXTOS.terminalVacia : TEXTOS.pizarraVacia}
             editando={aula.editando}
             onEditar={aula.esTerminal ? undefined : aula.editarLinea}

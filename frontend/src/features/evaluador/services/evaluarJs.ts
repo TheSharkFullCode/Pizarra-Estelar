@@ -47,7 +47,7 @@ function juzgar(c: Comprobacion, r: ResultadoPedido | undefined, consola: string
 
 export async function evaluarJs(codigo: string, comprobaciones: Comprobacion[]): Promise<ResultadoComprobacion[]> {
   const sintaxis = analizarJs(codigo).error
-  if (sintaxis) return [{ ok: false, texto: `Error de escritura${sintaxis.linea ? ` en la línea ${sintaxis.linea}` : ''}: ${sintaxis.mensaje}` }]
+  if (sintaxis) return [{ ok: false, texto: `Error de escritura${sintaxis.linea ? ` en la línea ${sintaxis.linea}` : ''}: ${sintaxis.mensaje}`, ...(sintaxis.linea ? { linea: sintaxis.linea } : {}) }]
   const estaticos = evaluarEstatico(codigo, comprobaciones)
   const pedidos = comprobaciones.map(pedidoDe)
   const ejecucion = await ejecutarAislado(codigo, pedidos.filter((p): p is Pedido => p !== null))

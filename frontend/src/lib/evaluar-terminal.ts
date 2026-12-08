@@ -23,6 +23,25 @@ function revisarNombre(estado: EstadoTerminal, relacionadoCon: string[]): Result
   return res(relacionado, `Buen nombre: "${nombre}" dice de qué va el proyecto`, `"${nombre}" no recuerda al encargo. Piensa un nombre que diga de qué va`)
 }
 
+/** Último comando que escribió en el archivo con > o >> (para señalarlo en la pizarra). */
+function comandoQueEscribio(historial: string[], ruta: string): string | undefined {
+  const archivo = ruta.split('/').at(-1) ?? ruta
+  return historial.findLast((l) => new RegExp(`>>?\\s*\\S*${archivo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`).test(l))
+}
+
+/** Último npm create vite (para señalarlo si el nombre no vale). */
+const comandoCrearVite = (historial: string[]) => historial.findLast((l) => l.startsWith('npm create vite'))
+
+function revisarContenido(estado: EstadoTerminal, ruta: string, espera: string): ResultadoComprobacion {
+  const nodo = buscar(estado, ruta)
+  if (nodo?.tipo === 'archivo' && nodo.contenido === espera) return { ok: true, texto: `${ruta} tiene el texto correcto` }
+  const comando = comandoQueEscribio(estado.historial, ruta)
+  const donde = comando ? { comando } : {}
+  if (nodo?.tipo !== 'archivo') return { ok: false, texto: `${ruta} debería contener "${espera}"`, ...donde }
+  if (nodo.contenido.toLowerCase() === espera.toLowerCase()) return { ok: false, texto: `${ruta} contiene "${nodo.contenido}": casi, fíjate en las mayúsculas`, ...donde }
+  return { ok: false, texto: `${ruta} contiene "${nodo.contenido}" y debería contener "${espera}"`, ...donde }
+}
+
 export function evaluarTerminal(sesion: SesionTerminal, comprobaciones: Comprobacion[]): ResultadoComprobacion[] {
   const { estado, salidas } = sesion
   return comprobaciones.map((c) => {
@@ -36,11 +55,8 @@ export function evaluarTerminal(sesion: SesionTerminal, comprobaciones: Comproba
         return res(!buscar(estado, c.ruta), `${c.ruta} ya no está`, `${c.ruta} sigue ahí`)
       case 'cwd':
         return res(rutaTexto(estado.vfs.cwd) === c.ruta, `Estás en ${c.ruta}`, `Estás en ${rutaTexto(estado.vfs.cwd)} y tienes que acabar en ${c.ruta}`)
-      case 'contenido': {
-        const nodo = buscar(estado, c.ruta)
-        const ok = nodo?.tipo === 'archivo' && nodo.contenido === c.espera
-        return res(ok, `${c.ruta} tiene el texto correcto`, `${c.ruta} debería contener "${c.espera}"`)
-      }
+      case 'contenido':
+        return revisarContenido(estado, c.ruta, c.espera)
       case 'salida':
         return res(salidas.join('\n').includes(c.espera), `La terminal ha mostrado ${c.espera}`, `La terminal todavía no ha mostrado ${c.espera}: escribe el comando que lo enseña`)
       case 'comando': {
@@ -52,8 +68,11 @@ export function evaluarTerminal(sesion: SesionTerminal, comprobaciones: Comproba
       case 'plantillaReact':
         // La terminal solo crea proyectos de React, así que basta con que se haya creado uno (con --template o con las preguntas).
         return res(estado.proyectosCreados.length > 0, 'Has elegido la plantilla de React', 'Te falta elegir la plantilla de React: con --template react o escribiendo React cuando Vite pregunte')
-      case 'nombreProyecto':
-        return revisarNombre(estado, c.relacionadoCon)
+      case 'nombreProyecto': {
+        const r = revisarNombre(estado, c.relacionadoCon)
+        const comando = r.ok ? undefined : comandoCrearVite(estado.historial)
+        return comando ? { ...r, comando } : r
+      }
       default:
         return { ok: false, texto: `Comprobación ${c.tipo} no disponible en la terminal` }
     }

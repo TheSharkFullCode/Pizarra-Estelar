@@ -24,6 +24,8 @@ Rutas relativas a `frontend/src/`.
 | la pizarra (colores, líneas, editar) | features/aula/components/Pizarra.tsx · components/LineaCodigo.tsx · lib/resaltar.ts | Aula, Tema, Modo Profesor |
 | el input, Enter, Ctrl+Enter, ↑, ayuda de los 2 pasos | features/aula/components/EntradaLinea.tsx · data/textos.ts | Aula |
 | intentos, fallos, Enséñame, volver a intentar, Ver pista | features/aula/hooks/useAula.ts · components/PanelProfesor.tsx | Aula |
+| señalar la línea del fallo en la pizarra | `linea`/`comando` en types/evaluacion.ts · lib/evaluar-terminal.ts · features/evaluador/services/evaluarJs.ts · `lineasDelFallo` en useAula.ts · Pizarra.tsx (`conFallo`) · clase `linea-fallo` | Aula |
+| Modo Juego (rama `v2-juego`): XP, rangos, rachas, combos | types/juego.ts · data/juego.ts · lib/juego.ts | (aún sin pantalla) |
 | Modo Profesor, Play, velocidad | features/aula/components/ModoProfesor.tsx · PizarraPlay.tsx · features/aula/hooks/usePlay.ts | Aula, Tema, Taller |
 | Modo Taller (React): pasos, "Lo he hecho" | features/aula/components/Taller.tsx · hooks/useTaller.ts · lib/taller.ts | Aula (React) |
 | corrección (qué dice OK / FALLO) | features/evaluador/services/*.ts · lib/evaluar-*.ts | Aula |
@@ -50,6 +52,7 @@ Rutas relativas a `frontend/src/`.
 - El repaso solo sube de nivel cuando toca (fecha de repaso alcanzada).
 - El ejemplo del profesor se parece al ejercicio, nunca es su solución.
 - Cada comprobación del temario se corrige de forma determinista (sin IA).
+- Un fallo se señala en la pizarra solo si el corrector sabe la línea (`linea`) o el comando (`comando`); si lo que falta es algo que no se ha escrito, se dice qué falta sin dar la solución.
 - Si la terminal permite hacer algo de dos formas (p. ej. `--template react` o elegir React en las preguntas de Vite), el corrector acepta las dos: se comprueba el resultado, no un comando concreto.
 - Los ids de ejercicios y de tarjetas de teoría son únicos en todo el temario (lo vigila `lib/temario.test.ts`).
 

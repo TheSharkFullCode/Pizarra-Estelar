@@ -17,6 +17,7 @@ describe('evaluarJs con ejercicios reales del temario', () => {
   it('error de sintaxis con su línea', async () => {
     const r = await evaluarJs('function doble(n) {\n  return n *\n', comprobacionesDe('js-23'))
     expect(r[0]?.texto).toContain('línea')
+    expect(r[0]?.linea).toBeGreaterThan(0)
   })
   it('js-26 arrays: compara en profundidad', async () => {
     const r = await evaluarJs('const mayorYMenor = (a, b) => [Math.min(a, b), Math.max(a, b)]', comprobacionesDe('js-26'))

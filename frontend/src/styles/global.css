@@ -169,6 +169,17 @@ a:hover > .hud-borde [aria-hidden='true'] { transform: scale(1.15) rotate(-6deg)
   --sintaxis-etiqueta: #9d174d;
 }
 
+/* Línea de la pizarra donde el profesor señala un fallo. */
+.linea-fallo {
+  margin-inline: -0.6rem;
+  padding-inline: 0.6rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rojo-intento) 16%, transparent);
+  box-shadow: inset 3px 0 0 var(--rojo-intento);
+}
+@keyframes latido-fallo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+.aviso-fallo { display: inline-block; animation: latido-fallo 1.2s ease-in-out 2; }
+
 /* Migas de pan del ejercicio: cápsulas que se iluminan y suben al pasar el ratón, para que se note que son enlaces. */
 .miga {
   display: inline-flex;
@@ -212,7 +223,7 @@ a:hover > .hud-borde [aria-hidden='true'] { transform: scale(1.15) rotate(-6deg)
 .parpadeo { animation: parpadeo 1.6s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .parpadeo, .check-cumplido { animation: none; }
+  .parpadeo, .check-cumplido, .aviso-fallo { animation: none; }
   body { transition: none; }
   .hud-borde, .boton-neon, .boton-contorno, .boton-neon::after, a > .hud-borde [aria-hidden='true'], .flecha, .miga, .miga > [aria-hidden='true'] { transition: none !important; transform: none !important; }
 }
