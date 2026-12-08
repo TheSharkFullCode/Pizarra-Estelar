@@ -9,7 +9,7 @@ export const jsFundamentos: Modulo = {
       titulo: 'Variables: const y let',
       ejemploInicial: ['const ciudad = "Madrid"', 'let puntos = 10', 'puntos += 5', 'console.log(puntos) // 15'],
       teoria: [
-        { id: 'const-let', titulo: '¿Qué son const y let?', que: '`const` guarda un valor que no se reasigna (úsala casi siempre). `let` es para valores que cambian, como un contador.', sintaxis: 'const nombre = "Oscar"\nlet saldo = 100\nsaldo += 50 // 150', errorTipico: 'Reasignar una const da error: `nombre = "Ana"` ❌' },
+        { id: 'const-let', titulo: '¿Qué son const y let?', que: '`const` guarda un valor que no se reasigna (úsala casi siempre). `let` es para valores que cambian, como un contador.', sintaxis: 'const ciudad = "Madrid"\nlet saldo = 100\nsaldo += 50 // 150', errorTipico: 'Reasignar una const da error: `ciudad = "Lima"` ❌' },
         { id: 'var-no', titulo: '¿Y var?', que: '`var` es la forma antigua. Tiene fallos de alcance (hoisting), así que hoy no se usa.', sintaxis: '// ❌ var edad = 30\n// ✅ const edad = 30' },
         { id: 'nombres', titulo: '¿Cómo nombro una variable?', que: 'Empieza por letra, _ o $. Distingue mayúsculas. Se escribe en camelCase.', sintaxis: 'const miSaldo = 0\nconst totalGastos = 0' },
       ],

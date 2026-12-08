@@ -10,7 +10,7 @@ export const htmlBasico: Modulo = {
       ejemploInicial: ['<!DOCTYPE html>', '<html lang="es">', '  <head>', '    <meta charset="UTF-8">', '    <title>Mi página</title>', '  </head>', '  <body>', '    <h1>Hola</h1>', '  </body>', '</html>'],
       teoria: [
         { id: 'html-estructura', titulo: '¿Qué partes tiene una página?', que: '`<head>` guarda la información para el navegador (título, idioma, estilos). `<body>` es lo que se ve.', sintaxis: '<html lang="es">\n  <head>…</head>\n  <body>…</body>\n</html>' },
-        { id: 'html-script-module', titulo: '¿Cómo se enlaza JavaScript hoy?', que: 'Con `type="module"` y el archivo aparte. El antiguo `language="JavaScript"` ya no se usa.', sintaxis: '<script type="module" src="app.js"></script>' },
+        { id: 'html-script-module', titulo: '¿Cómo se enlaza JavaScript hoy?', que: 'Con `type="module"` y el archivo aparte. El antiguo `language="JavaScript"` ya no se usa.', sintaxis: '<script type="module" src="archivo.js"></script>' },
       ],
       ejercicios: [
         { id: 'html-01', nivel: 1, lenguaje: 'html', enunciado: 'Escribe una página con el título "Mi primera web" y un h1 que diga "Hola".', pistas: ['El título va en <title>, dentro de <head>.'],

@@ -19,7 +19,7 @@ export const terminalBasico: Modulo = {
         { id: 'term-02', nivel: 1, lenguaje: 'terminal', enunciado: 'Entra en la carpeta Documentos.', pistas: ['El comando es de 2 letras y va seguido del nombre.'],
           comprobaciones: [{ tipo: 'cwd', ruta: '/home/oscar/Documentos' }], ejemploProfesor: ['cd Escritorio', 'pwd', '# /home/oscar/Escritorio'], teoriaIds: ['cd'] },
         { id: 'term-03', nivel: 2, lenguaje: 'terminal', enunciado: 'Entra en Documentos y luego vuelve a la carpeta de antes.', pistas: ['Los dos puntos significan "la carpeta de arriba".'],
-          comprobaciones: [{ tipo: 'cwd', ruta: '/home/oscar' }, { tipo: 'usa', que: 'cd ..' }], ejemploProfesor: ['cd proyectos', 'cd ..', 'pwd'], teoriaIds: ['cd'] },
+          comprobaciones: [{ tipo: 'comando', patron: '^cd (\\./)?Documentos/?$', mal: 'Primero tienes que entrar en Documentos.' }, { tipo: 'cwd', ruta: '/home/oscar' }, { tipo: 'usa', que: 'cd ..' }], ejemploProfesor: ['cd proyectos', 'cd ..', 'pwd'], teoriaIds: ['cd'] },
       ],
     },
     {

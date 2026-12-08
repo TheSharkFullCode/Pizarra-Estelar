@@ -51,7 +51,7 @@ export const jsArraysObjetos: Modulo = {
       titulo: 'Objetos, desestructuración y spread',
       ejemploInicial: ['const ordenador = { marca: "HP", ram: 64 }', 'ordenador.marca          // "HP"', 'const { ram } = ordenador // 64', 'const copia = { ...ordenador, disco: "1TB" }'],
       teoria: [
-        { id: 'objeto', titulo: '¿Qué es un objeto?', que: 'Una ficha con datos guardados por nombre (clave: valor). Se lee con un punto.', sintaxis: 'const coche = { marca: "Toyota", km: 120000 }\ncoche.marca // "Toyota"' },
+        { id: 'objeto', titulo: '¿Qué es un objeto?', que: 'Una ficha con datos guardados por nombre (clave: valor). Se lee con un punto.', sintaxis: 'const perro = { nombre: "Toby", edad: 3 }\nperro.nombre // "Toby"' },
         { id: 'desestructurar', titulo: '¿Qué es desestructurar?', que: 'Sacar varias propiedades a variables en una sola línea.', sintaxis: 'const { marca, km } = coche\nconst [primero, segundo] = lista' },
         { id: 'spread', titulo: '¿Qué es el spread (...)?', que: 'Copia todo el contenido de un objeto o array en otro nuevo. Sirve para copiar y añadir sin tocar el original.', sintaxis: 'const nuevo = { ...coche, color: "rojo" }\nconst todos = [...a, ...b]' },
       ],

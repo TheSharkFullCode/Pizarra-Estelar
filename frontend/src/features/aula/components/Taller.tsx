@@ -39,7 +39,7 @@ export function Taller({ ejercicio, taller }: { ejercicio: Ejercicio; taller: Es
   const partida = ejercicio.codigoInicial?.replace(/\n$/, '').split('\n') ?? []
   return (
     <div className="flex flex-col gap-5">
-      <p className="m-0 font-titulo text-xs tracking-hud-ancho text-acento-2">🛠️ MODO TALLER · hazlo en tu archivo <code className="font-codigo tracking-normal normal-case">{ejercicio.archivo ?? 'src/App.jsx'}</code></p>
+      <p className="titulo-taller m-0 font-titulo text-xs tracking-hud-ancho text-acento-2">🛠️ MODO TALLER · hazlo en tu archivo <code className="font-codigo tracking-normal normal-case">{ejercicio.archivo ?? 'src/App.jsx'}</code></p>
       <div className="grid gap-4 md:grid-cols-2">{tarjetasDe(ejercicio.teoriaIds).map((t) => <TarjetaTeoria key={t.id} tarjeta={t} />)}</div>
       <PizarraPlay titulo="PIZARRA · EL PROFESOR TE ENSEÑA" lineas={ejercicio.ejemploProfesor} />
       {partida.length ? <Pizarra titulo="TU PUNTO DE PARTIDA" lineas={partida.map((texto) => ({ texto, tipo: 'codigo' }))} vacia="" /> : null}

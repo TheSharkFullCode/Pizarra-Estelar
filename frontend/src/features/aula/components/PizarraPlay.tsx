@@ -17,7 +17,7 @@ export function PizarraPlay({ lineas, titulo, extra }: { lineas: string[]; titul
           {play.terminado ? null : <span className="parpadeo text-pizarra">▌</span>}
         </pre>
       </Pizarra>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="controles-play flex flex-wrap items-center gap-2">
         {play.reproduciendo
           ? <Boton variante="neon" onClick={play.pausa}>⏸ Pausa</Boton>
           : <Boton variante="neon" onClick={play.play}>▶ Play</Boton>}

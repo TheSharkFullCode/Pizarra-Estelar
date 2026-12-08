@@ -52,7 +52,7 @@ Rutas relativas a `frontend/src/`.
 - Un fallo del corrector nunca cuenta como intento del alumno.
 - Las pistas salen con cada fallo o con el botón "💡 Ver pista" (desde el intento 0). Pedir una pista no gasta intentos ni manda el ejercicio al repaso.
 - El repaso solo sube de nivel cuando toca (fecha de repaso alcanzada).
-- El ejemplo del profesor se parece al ejercicio, nunca es su solución.
+- El ejemplo del profesor y las tarjetas de teoría se parecen al ejercicio, nunca son su solución (lo vigila `lib/temario-sin-soluciones.test.ts`; excepciones: term-01 `pwd` y vite-01 `node -v`, donde el ejercicio es el propio comando).
 - Cada comprobación del temario se corrige de forma determinista (sin IA).
 - Un fallo se señala en la pizarra solo si el corrector sabe la línea (`linea`) o el comando (`comando`); si lo que falta es algo que no se ha escrito, se dice qué falta sin dar la solución.
 - Si la terminal permite hacer algo de dos formas (p. ej. `--template react` o elegir React en las preguntas de Vite), el corrector acepta las dos: se comprueba el resultado, no un comando concreto.
