@@ -8,7 +8,7 @@ import { PizarraPlay } from './PizarraPlay'
 export function ModoProfesor({ ejercicio, onVolver }: { ejercicio: Ejercicio; onVolver: () => void }) {
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="flex flex-col gap-3">
         {tarjetasDe(ejercicio.teoriaIds).map((t) => <TarjetaTeoria key={t.id} tarjeta={t} />)}
       </div>
       <PizarraPlay

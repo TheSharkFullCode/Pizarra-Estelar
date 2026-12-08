@@ -13,7 +13,7 @@ type EstadoTaller = ReturnType<typeof useTaller>
 
 function ListaPasos({ taller }: { taller: EstadoTaller }) {
   return (
-    <Hud className="flex flex-col gap-3 px-6 py-5">
+    <Hud className="flex flex-col gap-3 px-6 py-4">
       <h2 className="m-0 font-titulo text-xs tracking-hud text-acento">TUS PASOS (márcalos cuando los tengas)</h2>
       <ul className="m-0 flex list-none flex-col gap-2 p-0">
         {taller.pasos.map((paso, i) => (
@@ -40,7 +40,7 @@ export function Taller({ ejercicio, taller }: { ejercicio: Ejercicio; taller: Es
   return (
     <div className="flex flex-col gap-5">
       <p className="titulo-taller m-0 font-titulo text-xs tracking-hud-ancho text-acento-2">🛠️ MODO TALLER · hazlo en tu archivo <code className="font-codigo tracking-normal normal-case">{ejercicio.archivo ?? 'src/App.jsx'}</code></p>
-      <div className="grid gap-4 md:grid-cols-2">{tarjetasDe(ejercicio.teoriaIds).map((t) => <TarjetaTeoria key={t.id} tarjeta={t} />)}</div>
+      <div className="flex flex-col gap-3">{tarjetasDe(ejercicio.teoriaIds).map((t) => <TarjetaTeoria key={t.id} tarjeta={t} />)}</div>
       <PizarraPlay titulo="PIZARRA · EL PROFESOR TE ENSEÑA" lineas={ejercicio.ejemploProfesor} />
       {partida.length ? <Pizarra titulo="TU PUNTO DE PARTIDA" lineas={partida.map((texto) => ({ texto, tipo: 'codigo' }))} vacia="" /> : null}
       <ListaPasos taller={taller} />

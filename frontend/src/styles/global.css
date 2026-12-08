@@ -237,3 +237,7 @@ a:hover > .hud-borde [aria-hidden='true'] { transform: scale(1.15) rotate(-6deg)
 a:hover .tarjeta-lenguaje .logo-tarjeta { transform: translateY(-3px) rotate(-6deg) scale(1.06); }
 a:hover .tarjeta-lenguaje .logo-marca-agua { opacity: 0.24; transform: rotate(-8deg) scale(1.06); }
 @media (prefers-reduced-motion: reduce) { .logo-tarjeta, .logo-marca-agua { transition: none !important; } }
+
+/* Tarjeta de teoría: ancha y baja. En pantallas medianas, explicación a la izquierda y código a la derecha. */
+.tarjeta-teoria { display: grid; gap: 0.6rem 1.25rem; align-items: center; }
+@media (min-width: 768px) { .tarjeta-teoria { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }

@@ -1,19 +1,21 @@
-// Tarjeta de teoría a bocados: qué es, cómo se escribe y el error típico.
+// Tarjeta de teoría a bocados: qué es y el error típico a la izquierda, cómo se escribe a la derecha (ancha y baja).
 import type { TarjetaTeoria as Tarjeta } from '../types/temario'
 import { Hud } from './Hud'
 import { LineaCodigo } from './LineaCodigo'
 
 export function TarjetaTeoria({ tarjeta }: { tarjeta: Tarjeta }) {
   return (
-    <Hud fondo="profesor" className="flex flex-col gap-2 p-5">
-      <h3 className="m-0 text-lg font-semibold text-fuerte">💡 {tarjeta.titulo}</h3>
-      <p className="m-0 leading-relaxed text-profesor">{tarjeta.que}</p>
-      <pre className="bloque-codigo m-0 overflow-x-auto rounded-xl p-3 font-codigo text-sm">
+    <Hud fondo="profesor" className="tarjeta-teoria px-5 py-3.5">
+      <div className="flex flex-col gap-1.5">
+        <h3 className="m-0 text-base font-semibold text-fuerte">💡 {tarjeta.titulo}</h3>
+        <p className="m-0 text-sm leading-relaxed text-profesor">{tarjeta.que}</p>
+        {tarjeta.errorTipico ? <p className="m-0 text-sm text-mal">⚠️ {tarjeta.errorTipico}</p> : null}
+      </div>
+      <pre className="bloque-codigo m-0 overflow-x-auto rounded-xl px-3 py-2.5 font-codigo text-sm">
         {tarjeta.sintaxis.split('\n').map((linea, i) => (
           <LineaCodigo key={i} texto={linea} />
         ))}
       </pre>
-      {tarjeta.errorTipico ? <p className="m-0 text-sm text-mal">⚠️ {tarjeta.errorTipico}</p> : null}
     </Hud>
   )
 }

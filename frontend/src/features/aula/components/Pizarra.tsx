@@ -22,7 +22,7 @@ export function Pizarra({ titulo, lineas, vacia, editando = null, onEditar, conF
   const tema = TEMAS_PIZARRA.find((t) => t.id === temaId) ?? TEMAS_PIZARRA[0]
   return (
     <div className="hud" style={{ padding: 'var(--grosor-borde-pizarra)', background: tema?.acento }}>
-      <section aria-label={titulo} className={`hud ${tema?.clase ?? ''} flex min-h-72 flex-col gap-2 px-6 py-5 font-codigo text-pizarra-codigo leading-[1.8]`} style={{ background: tema?.fondo }}>
+      <section aria-label={titulo} className={`hud ${tema?.clase ?? ''} flex min-h-44 flex-col gap-2 px-6 py-4 font-codigo text-pizarra-codigo leading-[1.8]`} style={{ background: tema?.fondo }}>
         <div className="flex items-center justify-between font-titulo text-pequeno tracking-hud-ancho text-pizarra-suave">
           <span>{titulo}</span>
           <span className="parpadeo" style={{ color: tema?.acento }}>● EN DIRECTO</span>

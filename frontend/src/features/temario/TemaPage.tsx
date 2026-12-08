@@ -24,7 +24,7 @@ function Tema({ tema, seccion }: { tema: TemaDatos; seccion: Seccion }) {
       </section>
       <section aria-label="Teoría" className="flex flex-col gap-3">
         <h2 className="m-0 text-sm tracking-hud-ancho text-acento">2 · LA TEORÍA, A BOCADOS</h2>
-        <div className="grid gap-4 md:grid-cols-2">{tema.teoria.map((t) => <TarjetaTeoria key={t.id} tarjeta={t} />)}</div>
+        <div className="flex flex-col gap-3">{tema.teoria.map((t) => <TarjetaTeoria key={t.id} tarjeta={t} />)}</div>
       </section>
       <section aria-label="Ejercicios" className="flex flex-col gap-3">
         <h2 className="m-0 text-sm tracking-hud-ancho text-acento">3 · A PICO Y PALA</h2>

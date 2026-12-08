@@ -88,7 +88,7 @@
 /* ───────── Contenedor de la escena ───────── */
 .escena {
   position: relative; isolation: isolate; overflow: hidden;
-  border-radius: 30px; padding: clamp(3.5rem, 7vw, 5rem) clamp(1rem, 6vw, 5.5rem) clamp(3rem, 6vw, 4.5rem);
+  border-radius: 30px; padding: clamp(2.75rem, 5.5vw, 3.75rem) clamp(1rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem);
   box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   transition: transform 0.3s;
 }
@@ -101,6 +101,9 @@
 /* Lo que va suelto dentro de la escena (controles del Play, título del Taller) lleva fondo de panel para leerse en cualquier escena. */
 .escena .controles-play, .escena .titulo-taller { padding: 0.75rem 1rem; border-radius: 22px; background: var(--panel); border: 1px solid var(--borde-chip); }
 .escena .titulo-taller { align-self: flex-start; padding: 0.5rem 1rem; }
+/* Caja de los controles del Play: más alta y cómoda de pulsar. */
+.controles-play { min-height: 4.75rem; padding: 1rem 1.25rem; gap: 0.75rem; }
+.escena .controles-play { padding: 1rem 1.25rem; }
 
 /* 🌌 Estrellas */
 .escena-estrellas { background: radial-gradient(ellipse at 20% 0%, #2a1b5e 0%, transparent 55%), radial-gradient(ellipse at 90% 100%, #0f3b62 0%, transparent 60%), #070b1f; }
