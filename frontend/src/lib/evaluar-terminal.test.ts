@@ -25,6 +25,16 @@ describe('evaluarTerminal', () => {
     const [r] = evaluarTerminal(s, [{ tipo: 'nombreProyecto', relacionadoCon: ['pelu'], formato: 'kebab' }])
     expect(r).toMatchObject({ ok: false, comando: 'npm create vite@latest mi-app -- --template react' })
   })
+  it('busca los archivos dentro del proyecto aunque no hayas entrado con cd (vite-06)', () => {
+    const s = tras(['npm create vite@latest fruteria', 'React', 'javascript'])
+    expect(evaluarTerminal(s, [{ tipo: 'existe', ruta: 'src/App.jsx', es: 'archivo' }])[0]?.ok).toBe(true)
+  })
+  it('si eliges TypeScript cuando se pide JavaScript, lo dice y señala la respuesta', () => {
+    const s = tras(['npm create vite@latest fruteria', 'React', 'TypeScript'])
+    const [r] = evaluarTerminal(s, [{ tipo: 'existe', ruta: 'src/App.jsx', es: 'archivo' }])
+    expect(r).toMatchObject({ ok: false, comando: 'TypeScript' })
+    expect(r?.texto).toMatch(/TypeScript/)
+  })
   it('no confunde a.txt con data.txt al señalar', () => {
     const s = tras(['echo x > data.txt'])
     const [r] = evaluarTerminal(s, [{ tipo: 'contenido', ruta: 'a.txt', espera: 'hola' }])

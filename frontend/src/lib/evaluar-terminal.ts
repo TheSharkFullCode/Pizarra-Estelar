@@ -3,16 +3,42 @@ import type { Comprobacion } from '../types/temario'
 import type { ResultadoComprobacion } from '../types/evaluacion'
 import { revisarNombreProyecto, sugerirNombre } from './nombre-proyecto'
 import type { EstadoTerminal } from './terminal'
-import { HOME, obtener, resolver, rutaTexto } from './vfs'
+import { HOME, obtener, obtenerCarpeta, resolver, rutaTexto } from './vfs'
 
 /** salidas: todas las líneas que ha mostrado la terminal desde que se abrió o se reinició (clear no las borra). */
 export interface SesionTerminal { estado: EstadoTerminal; salidas: string[] }
 
 const res = (ok: boolean, bien: string, mal: string): ResultadoComprobacion => ({ ok, texto: ok ? bien : mal })
 
-/** Busca la ruta desde la carpeta personal y, si no está, desde la carpeta actual. */
+/** Carpetas de proyecto (con package.json) que hay en la carpeta personal o en la actual. */
+function carpetasDeProyecto(estado: EstadoTerminal): string[][] {
+  const bases = [HOME, estado.vfs.cwd]
+  return bases.flatMap((base) => Object.keys(obtenerCarpeta(estado.vfs, base)?.hijos ?? {})
+    .map((nombre) => [...base, nombre])
+    .filter((carpeta) => obtener(estado.vfs, [...carpeta, 'package.json'])?.tipo === 'archivo'))
+}
+
+/** Busca la ruta desde la carpeta personal, desde la actual y, si no está, dentro de cada proyecto
+ *  (así "src/App.jsx" vale aunque el alumno no haya entrado con cd en el proyecto que acaba de crear). */
 function buscar(estado: EstadoTerminal, ruta: string) {
-  return obtener(estado.vfs, resolver(HOME, ruta)) ?? obtener(estado.vfs, resolver(estado.vfs.cwd, ruta))
+  for (const base of [HOME, estado.vfs.cwd, ...carpetasDeProyecto(estado)]) {
+    const nodo = obtener(estado.vfs, resolver(base, ruta))
+    if (nodo) return nodo
+  }
+  return null
+}
+
+/** Si se pedía un .jsx/.js y solo hay su versión TypeScript, se eligió la variante equivocada. */
+function revisarExiste(estado: EstadoTerminal, ruta: string, es: 'archivo' | 'carpeta'): ResultadoComprobacion {
+  const nodo = buscar(estado, ruta)
+  if (nodo?.tipo === es) return { ok: true, texto: `Existe ${es === 'carpeta' ? 'la carpeta' : 'el archivo'} ${ruta}` }
+  if (nodo) return { ok: false, texto: `${ruta} existe, pero no es ${es === 'carpeta' ? 'una carpeta' : 'un archivo'}` }
+  const versionTs = /\.jsx?$/.test(ruta) ? ruta.replace(/\.js(x?)$/, '.ts$1') : null
+  if (versionTs && buscar(estado, versionTs)) {
+    const comando = estado.historial.findLast((l) => l.trim().toLowerCase() === 'typescript')
+    return { ok: false, texto: `El proyecto tiene ${versionTs}: elegiste TypeScript y aquí se pide JavaScript`, ...(comando ? { comando } : {}) }
+  }
+  return { ok: false, texto: `No encuentro ${ruta}` }
 }
 
 function revisarNombre(estado: EstadoTerminal, relacionadoCon: string[]): ResultadoComprobacion {
@@ -46,13 +72,11 @@ export function evaluarTerminal(sesion: SesionTerminal, comprobaciones: Comproba
   const { estado, salidas } = sesion
   return comprobaciones.map((c) => {
     switch (c.tipo) {
-      case 'existe': {
-        const nodo = buscar(estado, c.ruta)
-        const ok = nodo?.tipo === c.es
-        return res(ok, `Existe ${c.es === 'carpeta' ? 'la carpeta' : 'el archivo'} ${c.ruta}`, nodo ? `${c.ruta} existe, pero no es ${c.es === 'carpeta' ? 'una carpeta' : 'un archivo'}` : `No encuentro ${c.ruta}`)
-      }
+      case 'existe':
+        return revisarExiste(estado, c.ruta, c.es)
       case 'noExiste':
-        return res(!buscar(estado, c.ruta), `${c.ruta} ya no está`, `${c.ruta} sigue ahí`)
+        // Aquí no se mira dentro de otros proyectos: solo donde el alumno pudo borrar.
+        return res(!(obtener(estado.vfs, resolver(HOME, c.ruta)) ?? obtener(estado.vfs, resolver(estado.vfs.cwd, c.ruta))), `${c.ruta} ya no está`, `${c.ruta} sigue ahí`)
       case 'cwd':
         return res(rutaTexto(estado.vfs.cwd) === c.ruta, `Estás en ${c.ruta}`, `Estás en ${rutaTexto(estado.vfs.cwd)} y tienes que acabar en ${c.ruta}`)
       case 'contenido':
