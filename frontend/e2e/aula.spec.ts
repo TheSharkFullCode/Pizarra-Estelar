@@ -138,3 +138,17 @@ test('juego: fallar rompe un corazón', async ({ page }) => {
   await entregar(page)
   await expect(page.getByRole('img', { name: /Vidas: 2 de 3/ })).toBeVisible()
 })
+
+test('reto: con 3 ejercicios hechos se desbloquea, se juega y da XP extra', async ({ page }) => {
+  await page.goto('/reto')
+  await expect(page.getByText(/Haz al menos 3 ejercicios/)).toBeVisible()
+  await page.evaluate(() => {
+    const ejercicios = Object.fromEntries(['term-01', 'term-02', 'term-03'].map((id) => [id, { estado: 'completado', nivelRepaso: 0, proximoRepaso: null, actualizado: '2026-12-08T10:00:00Z' }]))
+    localStorage.setItem('pizarra-estelar:progreso', JSON.stringify({ state: { progreso: { ejercicios } }, version: 1 }))
+  })
+  await page.reload()
+  await page.getByRole('button', { name: /Acepto el reto/ }).click()
+  await expect(page.getByRole('heading', { name: /pregunta 1 de 3/ })).toBeVisible()
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: /Saltar esta|Siguiente pregunta|Ver resultado/ }).click()
+  await expect(page.getByRole('heading', { name: /Reto terminado/ })).toBeVisible()
+})

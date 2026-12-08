@@ -10,6 +10,7 @@ const TemaPage = lazy(() => import('../features/temario/TemaPage'))
 const ProyectoPage = lazy(() => import('../features/temario/ProyectoPage'))
 const AulaPage = lazy(() => import('../features/aula/AulaPage'))
 const RepasoPage = lazy(() => import('../features/repaso/RepasoPage'))
+const RetoPage = lazy(() => import('../features/reto/RetoPage'))
 
 export function App() {
   return (
@@ -24,6 +25,7 @@ export function App() {
             <Route path="proyecto/:proyectoId" element={<ProyectoPage />} />
             <Route path="aula/:ejercicioId" element={<AulaPage />} />
             <Route path="repaso" element={<RepasoPage />} />
+            <Route path="reto" element={<RetoPage />} />
             <Route path="*" element={<NoEncontrado />} />
           </Route>
         </Routes>

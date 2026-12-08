@@ -21,7 +21,9 @@ export default function InicioPage() {
         <p className="m-0 max-w-2xl text-lg leading-relaxed text-suave">{TEXTOS.heroTexto}</p>
         <div className="flex flex-wrap gap-3">
           {continuar ? <Link to={`/aula/${continuar}`} className="boton-neon px-7 py-3.5 text-base font-bold no-underline"><span aria-hidden="true">▶</span> Continuar donde lo dejé <span className="flecha" aria-hidden="true">→</span></Link> : null}
-          <Link to="/repaso" className="boton-contorno border border-acento-2 px-6 py-3.5 font-semibold text-acento-2 no-underline hover:text-acento-2">Repaso del día · {repasos}</Link>
+          <Link to={repasos ? '/repaso' : '/reto'} className="boton-contorno border border-acento-2 px-6 py-3.5 font-semibold text-acento-2 no-underline hover:text-acento-2">
+            {repasos ? `🔁 Repaso del día · ${repasos}` : '⚔️ Reto: pon a prueba lo que sabes'}
+          </Link>
         </div>
       </Hud>
 

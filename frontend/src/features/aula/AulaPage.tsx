@@ -1,6 +1,7 @@
 // Pantalla del aula: pizarra corregida (terminal, HTML, CSS, JS) o Modo Taller (React).
 import { useParams } from 'react-router'
 import { NoEncontrado } from '../../app/NoEncontrado'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { TEXTOS } from '../../data/textos'
 import { esTaller } from '../../lib/taller'
 import { buscarEjercicio, type UbicacionEjercicio } from '../../lib/temario'
@@ -21,9 +22,24 @@ import { SelectorEscena } from '../juego/components/SelectorEscena'
 
 const claveTema = (u: UbicacionEjercicio) => u.temaId ?? u.proyectoId ?? u.seccion.id
 
-function AulaPizarra({ ubicacion }: { ubicacion: UbicacionEjercicio }) {
+interface AulaPizarraProps {
+  ubicacion: UbicacionEjercicio
+  /** Sustituye a la navegación anterior/siguiente (lo usa el reto). */
+  pie?: (aprobado: boolean) => ReactNode
+  /** Se llama una vez al aprobar: aLaPrimera = sin fallos ni Modo Profesor. */
+  alAprobar?: (aLaPrimera: boolean) => void
+}
+
+export function AulaPizarra({ ubicacion, pie, alAprobar }: AulaPizarraProps) {
   const { ejercicio } = ubicacion
   const aula = useAula(ejercicio)
+  const aprobado = aula.fase === 'aprobado'
+  const avisado = useRef(false)
+  useEffect(() => {
+    if (!aprobado || avisado.current) return
+    avisado.current = true
+    alAprobar?.(aula.intentos === 0 && !aula.usoAyuda)
+  }, [aprobado, alAprobar, aula.intentos, aula.usoAyuda])
   return (
     <div className="flex flex-col gap-5">
       <BarraJugador />
@@ -49,7 +65,7 @@ function AulaPizarra({ ubicacion }: { ubicacion: UbicacionEjercicio }) {
         )}
       </EscenaAula>
       <PanelProfesor aula={aula} />
-      <NavegacionEjercicios id={ejercicio.id} aprobado={aula.fase === 'aprobado'} />
+      {pie ? pie(aprobado) : <NavegacionEjercicios id={ejercicio.id} aprobado={aprobado} />}
       <Celebraciones />
     </div>
   )

@@ -17,7 +17,7 @@ export const TEXTOS = {
   mensajeAprobado: '¡Perfecto! Ejercicio superado.',
   mensajeProfesor: 'Te enseño yo: lee la teoría y pulsa Play. El ejemplo se parece, pero no es la solución.',
   mensajeVuelta: 'Tienes 3 intentos nuevos. ¡Tú puedes!',
-  repasoVacio: 'No tienes nada que repasar hoy. Lo que necesite ayuda del profesor aparecerá aquí.',
+  repasoVacio: '✅ Hoy no tienes nada pendiente de repasar. Lo que necesite ayuda del profesor aparecerá aquí.',
   noEncontrado: 'Esta página no está en el mapa estelar.',
   loginTitulo: 'Entra en tu aula',
   loginTexto: 'Con tu email y contraseña, tu progreso se guarda en la nube y lo ves en cualquier dispositivo.',

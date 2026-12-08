@@ -1,7 +1,7 @@
 // Estado global del juego (XP, combos, racha) y la cola de cosas que celebrar. Único sitio donde cambia.
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { registrarResultado, romperCombo } from '../lib/juego'
+import { registrarResultado, romperCombo, sumarXpExtra } from '../lib/juego'
 import { esEstadoJuego, JUEGO_VACIO, type EstadoJuego, type EventoJuego, type ResultadoEjercicio } from '../types/juego'
 import { almacenNavegador, CLAVES } from './persistencia'
 
@@ -11,6 +11,8 @@ interface JuegoStore {
   celebrar: { id: number; e: EventoJuego }[]
   registrar: (r: ResultadoEjercicio) => void
   fallar: () => void
+  /** XP que no viene de un ejercicio (p. ej. el reto). */
+  sumarExtra: (xp: number, motivo: string) => void
   sacarCelebracion: () => void
   vaciarCelebraciones: () => void
 }
@@ -28,6 +30,11 @@ export const useJuego = create<JuegoStore>()(
         return { juego: estado, celebrar: [...s.celebrar, ...conId(eventos)] }
       }),
       fallar: () => set((s) => ({ juego: romperCombo(s.juego) })),
+      sumarExtra: (xp, motivo) => set((s) => {
+        const { estado, eventos } = sumarXpExtra(s.juego, xp)
+        const cantidad = Math.max(0, Math.round(xp))
+        return { juego: estado, celebrar: [...s.celebrar, ...conId([{ tipo: 'xp', cantidad, multiplicador: 1, motivo }, ...eventos])] }
+      }),
       sacarCelebracion: () => set((s) => ({ celebrar: s.celebrar.slice(1) })),
       vaciarCelebraciones: () => set({ celebrar: [] }),
     }),

@@ -209,3 +209,14 @@
   .barra-jugador *, .corazon, .celebraciones *, .escena, .escena * { animation: none !important; transition: none !important; }
   .confeti { display: none; }
 }
+
+/* ───────── Reto relámpago ───────── */
+.reto-icono { font-size: 4rem; line-height: 1; animation: flotar 3s ease-in-out infinite; filter: drop-shadow(0 8px 20px rgba(251, 191, 36, 0.45)); }
+.reto-icono-pequeno { font-size: 2.4rem; line-height: 1; animation: latir 1.8s ease-in-out infinite; }
+.reto-tarjeta { border: 1px solid var(--oro); box-shadow: 0 0 30px -14px var(--oro); }
+.reto-marcador { display: flex; align-items: center; gap: 0.45rem; }
+.reto-punto { width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--linea); border: 1px solid var(--borde-chip); }
+.reto-punto-hecho { background: var(--oro); border-color: var(--oro); }
+.reto-punto-actual { background: var(--acento); border-color: var(--acento); animation: latir 1.2s ease-in-out infinite; }
+.reto-marcador-texto { margin-left: 0.4rem; font-size: 0.85rem; font-weight: 700; color: var(--texto-suave); }
+@media (prefers-reduced-motion: reduce) { .reto-icono, .reto-icono-pequeno, .reto-punto-actual { animation: none; } }
