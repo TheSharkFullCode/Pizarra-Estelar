@@ -2,6 +2,7 @@
 import { Link } from 'react-router'
 import { BarraProgreso } from '../../components/BarraProgreso'
 import { Hud } from '../../components/Hud'
+import { LogoSeccion } from '../../components/LogoSeccion'
 import { secciones } from '../../data/secciones'
 import { TEXTOS } from '../../data/textos'
 import { porcentaje, primerPendiente } from '../../lib/progreso'
@@ -34,8 +35,9 @@ export default function InicioPage() {
             const valor = porcentaje(idsDeSeccion(s.id), progreso)
             return (
               <Link key={s.id} to={`/temario/${s.id}`} className="no-underline">
-                <Hud className="flex h-full flex-col gap-3 p-5">
-                  <span className="text-3xl" aria-hidden="true">{s.emoji}</span>
+                <Hud className="tarjeta-lenguaje relative flex h-full flex-col gap-3 overflow-hidden p-5">
+                  <LogoSeccion id={s.id} tamano={170} className="logo-marca-agua" />
+                  <LogoSeccion id={s.id} tamano={58} className="logo-tarjeta" />
                   <span className="font-titulo text-lg font-semibold text-fuerte">{s.titulo}</span>
                   <span className="flex-1 text-sm leading-normal text-suave">{s.descripcion}</span>
                   <BarraProgreso valor={valor} etiqueta={`Progreso de ${s.titulo}`} />

@@ -1,4 +1,5 @@
 // Tema: primero el ejemplo animado, luego la teoría a bocados y después los ejercicios.
+import { IconoSeccion } from '../../components/LogoSeccion'
 import { Link, useParams } from 'react-router'
 import { NoEncontrado } from '../../app/NoEncontrado'
 import { Hud } from '../../components/Hud'
@@ -14,7 +15,7 @@ function Tema({ tema, seccion }: { tema: TemaDatos; seccion: Seccion }) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <Link to={`/temario/${seccion.id}`} className="text-xs tracking-hud uppercase no-underline">{seccion.emoji} {seccion.titulo}</Link>
+        <Link to={`/temario/${seccion.id}`} className="text-xs tracking-hud uppercase no-underline"><IconoSeccion id={seccion.id} emoji={seccion.emoji} tamano={16} /> {seccion.titulo}</Link>
         <h1 className="m-0 font-titulo text-2xl text-fuerte">{tema.titulo}</h1>
       </div>
       <section aria-label="Ejemplo" className="flex flex-col gap-3">

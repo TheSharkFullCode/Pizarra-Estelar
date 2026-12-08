@@ -1,4 +1,5 @@
 // Temario: pestañas por lenguaje, módulos con sus temas y los proyectos guiados.
+import { IconoSeccion } from '../../components/LogoSeccion'
 import { Link, useParams } from 'react-router'
 import { NoEncontrado } from '../../app/NoEncontrado'
 import { secciones } from '../../data/secciones'
@@ -20,12 +21,12 @@ export default function TemarioPage() {
           const activa = s.id === seccion.id
           return (
             <Link key={s.id} to={`/temario/${s.id}`} aria-current={activa ? 'page' : undefined} className={`enlace-nav border px-4 py-2 text-sm font-medium no-underline ${activa ? 'border-acento text-acento' : 'border-chip text-texto'}`}>
-              {s.emoji} {s.titulo}
+              <IconoSeccion id={s.id} emoji={s.emoji} tamano={18} /> {s.titulo}
             </Link>
           )
         })}
       </nav>
-      <h1 className="m-0 font-titulo text-2xl text-fuerte">{seccion.emoji} {seccion.titulo}</h1>
+      <h1 className="m-0 flex items-center gap-3 font-titulo text-2xl text-fuerte"><IconoSeccion id={seccion.id} emoji={seccion.emoji} tamano={40} /> {seccion.titulo}</h1>
       <p className="m-0 text-suave">{seccion.descripcion}</p>
       {seccion.modulos.map((m) => (
         <section key={m.id} aria-labelledby={`mod-${m.id}`} className="flex flex-col gap-3">

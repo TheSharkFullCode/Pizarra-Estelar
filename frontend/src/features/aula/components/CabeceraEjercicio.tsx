@@ -1,5 +1,6 @@
 // Cabecera del ejercicio: migas de pan (lenguaje › tema) con su nivel, enunciado con ✅ al cumplirlo y vidas.
 import { Link } from 'react-router'
+import { IconoSeccion } from '../../../components/LogoSeccion'
 import { Corazones } from '../../juego/components/Corazones'
 import type { UbicacionEjercicio } from '../../../lib/temario'
 
@@ -15,7 +16,7 @@ export function CabeceraEjercicio({ ubicacion, intentos, cumplido = false }: Cab
       <div className="flex flex-col gap-2">
         <nav aria-label="Estás en" className="flex flex-wrap items-center gap-2 text-xs">
           <Link to={`/temario/${seccion.id}`} className="miga">
-            <span aria-hidden="true">{seccion.emoji}</span>{seccion.titulo}
+            <IconoSeccion id={seccion.id} emoji={seccion.emoji} tamano={18} />{seccion.titulo}
           </Link>
           <span aria-hidden="true" className="text-suave">›</span>
           <Link to={enlace} className="miga">
