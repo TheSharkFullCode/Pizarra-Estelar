@@ -68,6 +68,9 @@
   --linea: rgba(56, 225, 255, 0.14);
   --acento: #38e1ff;
   --acento-2: #f0abfc;
+  --nivel-basico: #6ee7b7;
+  --nivel-medio: #fcd34d;
+  --nivel-reto: #fda4af;
   --bien: #6ee7b7;
   --mal: #fda4af;
   --borde-chip: rgba(56, 225, 255, 0.35);
@@ -102,6 +105,9 @@
   --linea: rgba(109, 40, 217, 0.12);
   --acento: #6d28d9;
   --acento-2: #be185d;
+  --nivel-basico: #047857;
+  --nivel-medio: #b45309;
+  --nivel-reto: #be123c;
   --bien: #047857;
   --mal: #be123c;
   --borde-chip: #8b5cf6;

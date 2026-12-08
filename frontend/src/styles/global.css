@@ -137,11 +137,50 @@ a:hover > .hud-borde [aria-hidden='true'] { transform: scale(1.15) rotate(-6deg)
 .enlace-nav { border-radius: 999px; transition: background-color var(--transicion), border-color var(--transicion), color var(--transicion); }
 .enlace-nav:hover { background-color: var(--fondo-enlace-hover); border-color: var(--acento); color: var(--texto-fuerte); }
 
+/* Migas de pan del ejercicio: cápsulas que se iluminan y suben al pasar el ratón, para que se note que son enlaces. */
+.miga {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--borde-chip);
+  border-radius: 999px;
+  background: var(--fondo-enlace-hover);
+  color: var(--acento);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--transicion), background-color var(--transicion), border-color var(--transicion), color var(--transicion), box-shadow var(--transicion);
+}
+.miga:hover, .miga:focus-visible { transform: translateY(-2px); border-color: var(--acento); background: var(--panel-hover); color: var(--texto-fuerte); box-shadow: var(--brillo-hover); }
+.miga > [aria-hidden='true'] { display: inline-block; transition: transform var(--transicion); }
+.miga:hover > [aria-hidden='true'] { transform: scale(1.15) rotate(-6deg); }
+
+/* Etiqueta de nivel: no es un enlace, va en el color de su dificultad. */
+.nivel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--color-nivel);
+  background: color-mix(in srgb, var(--color-nivel) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-nivel) 45%, transparent);
+}
+.nivel-1 { --color-nivel: var(--nivel-basico); }
+.nivel-2 { --color-nivel: var(--nivel-medio); }
+.nivel-3 { --color-nivel: var(--nivel-reto); }
+
+/* ✅ del enunciado al cumplir el ejercicio. */
+@keyframes aparecer-check { 0% { transform: scale(0.3); opacity: 0; } 70% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(1); } }
+.check-cumplido { display: inline-block; animation: aparecer-check 0.45s ease-out; }
+
 @keyframes parpadeo { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 .parpadeo { animation: parpadeo 1.6s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .parpadeo { animation: none; }
+  .parpadeo, .check-cumplido { animation: none; }
   body { transition: none; }
-  .hud-borde, .boton-neon, .boton-contorno, .boton-neon::after, a > .hud-borde [aria-hidden='true'], .flecha { transition: none !important; transform: none !important; }
+  .hud-borde, .boton-neon, .boton-contorno, .boton-neon::after, a > .hud-borde [aria-hidden='true'], .flecha, .miga, .miga > [aria-hidden='true'] { transition: none !important; transform: none !important; }
 }

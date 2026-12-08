@@ -20,11 +20,11 @@ function AulaPizarra({ ubicacion }: { ubicacion: UbicacionEjercicio }) {
   const aula = useAula(ejercicio)
   return (
     <div className="flex flex-col gap-5">
-      <CabeceraEjercicio ubicacion={ubicacion} intentos={aula.intentos} />
+      {aula.modoProfesor ? null : <SelectorPizarra />}
+      <CabeceraEjercicio ubicacion={ubicacion} intentos={aula.intentos} cumplido={aula.fase === 'aprobado'} />
       {ejercicio.htmlBase ? <p className="m-0 text-sm text-suave">HTML de partida: <code className="font-codigo text-acento">{ejercicio.htmlBase}</code></p> : null}
       {aula.modoProfesor ? <ModoProfesor ejercicio={ejercicio} onVolver={aula.volverAIntentar} /> : (
         <>
-          <SelectorPizarra />
           <Pizarra
             titulo={aula.esTerminal ? `TERMINAL · ${aula.carpetaActual}` : `PIZARRA · ${ejercicio.archivo ?? 'TU CÓDIGO'}`}
             lineas={aula.lineasPizarra}
@@ -45,7 +45,7 @@ function AulaTaller({ ubicacion }: { ubicacion: UbicacionEjercicio }) {
   const taller = useTaller(ubicacion.ejercicio)
   return (
     <div className="flex flex-col gap-5">
-      <CabeceraEjercicio ubicacion={ubicacion} />
+      <CabeceraEjercicio ubicacion={ubicacion} cumplido={taller.hecho} />
       <Taller ejercicio={ubicacion.ejercicio} taller={taller} />
       <NavegacionEjercicios id={ubicacion.ejercicio.id} aprobado={taller.hecho} />
     </div>
