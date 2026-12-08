@@ -260,8 +260,8 @@ a:hover .logo-texto { animation-duration: 2.5s; }
 
 /* Botón Salir: pequeño y discreto; lo que destaca es la palabra Salir. */
 .boton-salir { display: inline-flex; align-items: baseline; gap: 0.45rem; min-height: 2.1rem; padding: 0.2rem 0.85rem; border-radius: 999px; cursor: pointer; background: transparent; border: 1px solid var(--borde-chip); transition: background-color var(--transicion), border-color var(--transicion); }
-.boton-salir:hover { background: var(--fondo-enlace-hover); border-color: var(--mal); }
-.boton-salir-texto { font-size: 0.82rem; font-weight: 700; color: var(--mal); }
+.boton-salir:hover { background: var(--fondo-enlace-hover); border-color: var(--acento); }
+.boton-salir-texto { font-size: 0.82rem; font-weight: 700; color: var(--texto-fuerte); }
 .boton-salir-correo { font-size: 0.7rem; color: var(--texto-suave); }
 
 @media (prefers-reduced-motion: reduce) { .logo-estrella, .logo-fugaz, .logo-texto, .logo-chispa { animation: none; } }

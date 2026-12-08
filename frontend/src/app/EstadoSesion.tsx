@@ -17,7 +17,7 @@ export function EstadoSesion() {
   if (!usuario) return null
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs text-suave">
-      <span role="status">{TEXTOS_NUBE[estadoNube]}</span>
+      <span role="status" className="text-sm font-semibold text-fuerte">{TEXTOS_NUBE[estadoNube]}</span>
       {estadoNube === 'error' ? (
         <button type="button" onClick={reintentar} className="enlace-nav min-h-11 cursor-pointer border border-chip bg-transparent px-4 text-acento">Reintentar</button>
       ) : null}
