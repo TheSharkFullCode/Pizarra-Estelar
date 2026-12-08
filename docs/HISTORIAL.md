@@ -20,3 +20,4 @@
 | 2026-12-07 | T-20 | Estilos fijos en línea pasados a clases (`text-profesor`, `bg-intento`, `hud-profesor`, `bloque-codigo`, `barra-*`); 14 capturas antes/después idénticas píxel a píxel |
 | 2026-12-08 | T-21 | Aula: botones de color encima del enunciado; migas de pan en cápsulas con hover, nivel como etiqueta de color y ✅ al final del enunciado al cumplirlo |
 | 2026-12-08 | T-22 | Temas de pizarra nuevos: Medianoche, Lavanda y Salvia (sustituyen a Nebulosa, Aurora y Grafito) con texto y sintaxis legibles en cada uno |
+| 2026-12-08 | T-23 | 🐞 Crear el proyecto con Vite eligiendo React en las preguntas daba "Te falta elegir la plantilla de React": el corrector solo miraba `--template react`. Comprobación nueva `plantillaReact` que acepta las dos formas; test nuevo |

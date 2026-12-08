@@ -108,7 +108,7 @@ export const proyectoPeluqueria: Proyecto = {
   pasos: [
     { id: 'pelu-01', titulo: 'Paso 1 · Crear el proyecto', objetivo: 'El proyecto de la peluquería creado con React.', nivel: 1, lenguaje: 'terminal',
       enunciado: 'Crea el proyecto con Vite y React. El nombre lo eliges tú, pero que se note que es de la peluquería de Carlos.', pistas: ['Minúsculas y guiones.', '--template react'],
-      comprobaciones: [{ tipo: 'nombreProyecto', relacionadoCon: ['pelu', 'barber', 'carlos', 'corte'], formato: 'kebab' }, { tipo: 'comando', patron: '--template react\\b', mal: 'Te falta --template react.' }],
+      comprobaciones: [{ tipo: 'nombreProyecto', relacionadoCon: ['pelu', 'barber', 'carlos', 'corte'], formato: 'kebab' }, { tipo: 'plantillaReact' }],
       ejemploProfesor: ['npm create vite@latest taller-paco -- --template react'], teoriaIds: ['create-vite', 'nombre-proyecto'] },
 
     { id: 'pelu-02', titulo: 'Paso 2 · Los datos', objetivo: 'Un archivo con los servicios de la peluquería.', nivel: 1, lenguaje: 'js', archivo: 'src/data/servicios.js',

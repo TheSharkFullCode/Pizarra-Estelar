@@ -49,6 +49,9 @@ export function evaluarTerminal(sesion: SesionTerminal, comprobaciones: Comproba
       }
       case 'usa':
         return res(estado.historial.some((l) => l.includes(c.que)), c.ok ?? `Usas ${c.que}`, c.mal ?? `Te falta usar ${c.que}`)
+      case 'plantillaReact':
+        // La terminal solo crea proyectos de React, así que basta con que se haya creado uno (con --template o con las preguntas).
+        return res(estado.proyectosCreados.length > 0, 'Has elegido la plantilla de React', 'Te falta elegir la plantilla de React: con --template react o escribiendo React cuando Vite pregunte')
       case 'nombreProyecto':
         return revisarNombre(estado, c.relacionadoCon)
       default:

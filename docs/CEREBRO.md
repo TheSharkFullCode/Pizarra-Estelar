@@ -50,6 +50,7 @@ Rutas relativas a `frontend/src/`.
 - El repaso solo sube de nivel cuando toca (fecha de repaso alcanzada).
 - El ejemplo del profesor se parece al ejercicio, nunca es su solución.
 - Cada comprobación del temario se corrige de forma determinista (sin IA).
+- Si la terminal permite hacer algo de dos formas (p. ej. `--template react` o elegir React en las preguntas de Vite), el corrector acepta las dos: se comprueba el resultado, no un comando concreto.
 - Los ids de ejercicios y de tarjetas de teoría son únicos en todo el temario (lo vigila `lib/temario.test.ts`).
 
 ## 📜 Decisiones

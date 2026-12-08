@@ -14,6 +14,14 @@ const tras = (lineas: string[], inicial: string[] = []) => {
 }
 
 describe('evaluarTerminal', () => {
+  it('plantillaReact: vale con --template react y también eligiendo React en las preguntas de Vite', () => {
+    const conFlag = tras(['npm create vite@latest peluqueria-carlos -- --template react'])
+    const conPreguntas = tras(['npm create vite@latest peluqueria-carlos', 'React', 'Typescript'])
+    const sinProyecto = tras(['npm create vite@latest peluqueria-carlos'])
+    expect(evaluarTerminal(conFlag, [{ tipo: 'plantillaReact' }])[0]?.ok).toBe(true)
+    expect(evaluarTerminal(conPreguntas, [{ tipo: 'plantillaReact' }])[0]?.ok).toBe(true)
+    expect(evaluarTerminal(sinProyecto, [{ tipo: 'plantillaReact' }])[0]?.ok).toBe(false)
+  })
   it('existe: busca desde la carpeta personal o desde la actual', () => {
     const s = tras(['mkdir mi-web', 'cd mi-web', 'touch index.html'])
     expect(evaluarTerminal(s, [{ tipo: 'existe', ruta: 'mi-web/index.html', es: 'archivo' }])[0]?.ok).toBe(true)

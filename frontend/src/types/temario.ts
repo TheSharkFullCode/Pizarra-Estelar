@@ -44,6 +44,7 @@ export type Comprobacion =
    *  - `formato: 'kebab'`: solo minúsculas, números y guiones (es lo que acepta npm).
    */
   | { tipo: 'nombreProyecto'; relacionadoCon: string[]; formato: 'kebab' }
+  | { tipo: 'plantillaReact' }                                         // proyecto creado con React: con --template react o eligiendo React en las preguntas
   // ---- HTML / CSS (se pinta en un iframe sandbox) ----
   | { tipo: 'html'; selector: string; cantidad?: number; atributo?: string; valor?: string; texto?: string; ok?: string; mal?: string }
   | { tipo: 'css'; selector: string; propiedad: string; espera: string; ok?: string; mal?: string }

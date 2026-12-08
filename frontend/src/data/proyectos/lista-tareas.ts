@@ -280,7 +280,7 @@ export const proyectoListaTareas: Proyecto = {
   pasos: [
     { id: 'todo-01', titulo: 'Paso 1 · Crear el proyecto', objetivo: 'La carpeta del proyecto creada con la plantilla de React.', nivel: 1, lenguaje: 'terminal',
       enunciado: 'Piensa un nombre para tu app de tareas y crea el proyecto con Vite y React.', pistas: ['Que el nombre diga que es una lista de tareas.', 'Minúsculas y guiones.'],
-      comprobaciones: [{ tipo: 'nombreProyecto', relacionadoCon: ['tarea', 'todo', 'to-do', 'lista', 'pendiente'], formato: 'kebab' }, { tipo: 'comando', patron: '--template react\\b', mal: 'Te falta --template react.' }],
+      comprobaciones: [{ tipo: 'nombreProyecto', relacionadoCon: ['tarea', 'todo', 'to-do', 'lista', 'pendiente'], formato: 'kebab' }, { tipo: 'plantillaReact' }],
       ejemploProfesor: ['npm create vite@latest agenda-citas -- --template react'], teoriaIds: ['create-vite', 'nombre-proyecto', 'template-react'] },
 
     { id: 'todo-02', titulo: 'Paso 2 · Limpiar App', objetivo: 'Una página en blanco con el título "Mis tareas".', nivel: 1, lenguaje: 'react', archivo: 'src/App.jsx',
