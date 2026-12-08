@@ -1,6 +1,6 @@
-// Cabecera del ejercicio: migas de pan (lenguaje › tema) con su nivel, enunciado con ✅ al cumplirlo e intentos.
+// Cabecera del ejercicio: migas de pan (lenguaje › tema) con su nivel, enunciado con ✅ al cumplirlo y vidas.
 import { Link } from 'react-router'
-import { MAX_INTENTOS } from '../../../data/textos'
+import { Corazones } from '../../juego/components/Corazones'
 import type { UbicacionEjercicio } from '../../../lib/temario'
 
 const NIVELES = { 1: 'básico', 2: 'medio', 3: 'reto' } as const
@@ -29,12 +29,7 @@ export function CabeceraEjercicio({ ubicacion, intentos, cumplido = false }: Cab
           {cumplido ? <span role="img" aria-label="Ejercicio cumplido" className="check-cumplido ml-2">✅</span> : null}
         </h1>
       </div>
-      {intentos === undefined ? null : <div role="img" aria-label={`Intentos usados: ${intentos} de ${MAX_INTENTOS}`} className="flex items-center gap-2 text-sm text-suave">
-        Intentos
-        {Array.from({ length: MAX_INTENTOS }, (_, i) => (
-          <span key={i} className={`h-3.5 w-3.5 rotate-45 ${i < intentos ? 'bg-intento' : 'bg-acento'}`} />
-        ))}
-      </div>}
+      {intentos === undefined ? null : <Corazones fallos={intentos} />}
     </div>
   )
 }

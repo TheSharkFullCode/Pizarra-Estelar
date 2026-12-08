@@ -25,6 +25,11 @@ describe('evaluarTerminal', () => {
     const [r] = evaluarTerminal(s, [{ tipo: 'nombreProyecto', relacionadoCon: ['pelu'], formato: 'kebab' }])
     expect(r).toMatchObject({ ok: false, comando: 'npm create vite@latest mi-app -- --template react' })
   })
+  it('no confunde a.txt con data.txt al señalar', () => {
+    const s = tras(['echo x > data.txt'])
+    const [r] = evaluarTerminal(s, [{ tipo: 'contenido', ruta: 'a.txt', espera: 'hola' }])
+    expect(r?.comando).toBeUndefined()
+  })
   it('si falta un comando no hay nada que señalar', () => {
     const [r] = evaluarTerminal(tras(['ls']), [{ tipo: 'usa', que: 'mkdir' }])
     expect(r?.comando).toBeUndefined()

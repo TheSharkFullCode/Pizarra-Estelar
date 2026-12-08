@@ -39,11 +39,18 @@ export function useAula(ejercicio: Ejercicio) {
   const correccion = useCorreccion(ejercicio)
   const [entrada, setEntrada] = useState('')
   const [pistasPedidas, setPistasPedidas] = useState(0)
+  /** Pistas pedidas con el botón (las que salen solas al fallar no cuentan dos veces). */
+  const [pistasBoton, setPistasBoton] = useState(0)
+  /** Cambios en la pizarra: las marcas de fallo solo valen para la pizarra que se entregó. */
+  const [cambios, setCambios] = useState(0)
+  const [cambiosEntregados, setCambiosEntregados] = useState(0)
+  const cambiar = () => setCambios((n) => n + 1)
 
   const enviarLinea = () => {
     if (esTerminal) terminal.ejecutarLinea(entrada)
     else codigo.guardar(entrada)
     setEntrada('')
+    cambiar()
   }
 
   const editarLinea = (indice: number) => {
@@ -56,6 +63,8 @@ export function useAula(ejercicio: Ejercicio) {
   const volverAIntentar = () => {
     correccion.volverAIntentar()
     setPistasPedidas(0)
+    setPistasBoton(0)
+    cambiar()
     codigo.reiniciar()
     terminal.reiniciar()
   }
@@ -65,7 +74,7 @@ export function useAula(ejercicio: Ejercicio) {
   const totalPistas = ejercicio.pistas.length
   const nivelPista = Math.min(Math.max(intentos, pistasPedidas), totalPistas)
   const lineasPizarra = esTerminal ? terminal.pantalla : codigo.lineas.map((texto): LineaPizarra => ({ texto, tipo: 'codigo' }))
-  const lineaDeFallo = lineasDelFallo(correccion.resultados, lineasPizarra, esTerminal)
+  const lineaDeFallo = cambios === cambiosEntregados ? lineasDelFallo(correccion.resultados, lineasPizarra, esTerminal) : correccion.resultados.map(() => undefined)
   return {
     ...correccion,
     esTerminal,
@@ -78,12 +87,19 @@ export function useAula(ejercicio: Ejercicio) {
     mensaje: elegirMensaje(fase, modoProfesor, intentos, usoAyuda, esTerminal, corregible),
     pista: nivelPista > 0 && fase !== 'aprobado' ? ejercicio.pistas[nivelPista - 1] : undefined,
     quedanPistas: fase !== 'aprobado' && !modoProfesor && nivelPista < totalPistas,
-    verPista: () => setPistasPedidas(Math.min(nivelPista + 1, totalPistas)),
+    verPista: () => {
+      if (nivelPista >= totalPistas) return
+      setPistasPedidas(nivelPista + 1)
+      setPistasBoton((n) => n + 1)
+    },
     enviarLinea, editarLinea,
     editarUltima: () => editarLinea(codigo.lineas.length - 1),
-    borrarUltima: codigo.borrarUltima,
-    reiniciarTerminal: terminal.reiniciar,
-    entregar: () => correccion.entregar({ codigo: codigo.lineas.join('\n'), terminal: terminal.sesion }),
+    borrarUltima: () => { codigo.borrarUltima(); cambiar() },
+    reiniciarTerminal: () => { terminal.reiniciar(); cambiar() },
+    entregar: () => {
+      setCambiosEntregados(cambios)
+      return correccion.entregar({ codigo: codigo.lineas.join('\n'), terminal: terminal.sesion }, pistasBoton)
+    },
     volverAIntentar,
   }
 }

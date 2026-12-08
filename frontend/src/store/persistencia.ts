@@ -1,8 +1,8 @@
-// Único sitio que lee y escribe en el almacenamiento del navegador (progreso y ajustes).
+// Único sitio que lee y escribe en el almacenamiento del navegador (progreso, ajustes y juego).
 // El progreso pasará a Supabase cuando esté el login; esta capa es la que se cambiará.
 import type { StateStorage } from 'zustand/middleware'
 
-export const CLAVES = { progreso: 'pizarra-estelar:progreso', ajustes: 'pizarra-estelar:ajustes' } as const
+export const CLAVES = { progreso: 'pizarra-estelar:progreso', ajustes: 'pizarra-estelar:ajustes', juego: 'pizarra-estelar:juego' } as const
 
 export const almacenNavegador: StateStorage = {
   getItem: (clave) => {

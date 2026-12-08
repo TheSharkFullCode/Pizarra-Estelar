@@ -13,9 +13,9 @@ const desdeDia = (dia: string): Date => {
   return new Date(a ?? 1970, (m ?? 1) - 1, d ?? 1)
 }
 
-export function calcularXp(r: Pick<ResultadoEjercicio, 'nivel' | 'intentos' | 'pistas' | 'ayuda'>) {
+export function calcularXp(r: Pick<ResultadoEjercicio, 'nivel' | 'intentos' | 'pistas' | 'ayuda' | 'autoevaluado'>) {
   const base = XP_POR_NIVEL[r.nivel]
-  const aLaPrimera = r.intentos === 0 && r.pistas === 0 && !r.ayuda
+  const aLaPrimera = !r.autoevaluado && r.intentos === 0 && r.pistas === 0 && !r.ayuda
   const multiplicador = r.ayuda
     ? MULT_CON_PROFESOR
     : aLaPrimera ? MULT_A_LA_PRIMERA : Math.max(MULT_MINIMO, 1 - PENALIZA_FALLO * r.intentos - PENALIZA_PISTA * r.pistas)
@@ -57,8 +57,11 @@ export function registrarResultado(e: EstadoJuego, r: ResultadoEjercicio, ahora:
   const xpAntes = xpTotal(e)
   const rachaAntes = rachaDias(e.diasActivos, ahora)
   const calc = calcularXp(r)
-  const combo = calc.aLaPrimera ? e.combo + 1 : 0
-  const bonusCombo = combo >= 2 ? Math.min(combo, COMBO_TOPE) * XP_COMBO_POR_PASO : 0
+  const previoLogro = e.logros[r.id]
+  // Repetir un ejercicio ya hecho sin mejorarlo no da XP, ni bonus, ni alarga el combo (no se farmea).
+  const sinMejora = !r.esRepaso && !!previoLogro && calc.xp <= previoLogro.xp && !(calc.aLaPrimera && !previoLogro.aLaPrimera)
+  const combo = r.autoevaluado || sinMejora ? (calc.aLaPrimera || r.autoevaluado ? e.combo : 0) : calc.aLaPrimera ? e.combo + 1 : 0
+  const bonusCombo = combo > e.combo && combo >= 2 ? Math.min(combo, COMBO_TOPE) * XP_COMBO_POR_PASO : 0
 
   let logros = e.logros
   let xpExtra = e.xpExtra + bonusCombo
@@ -71,14 +74,15 @@ export function registrarResultado(e: EstadoJuego, r: ResultadoEjercicio, ahora:
     if (!previo || mejora > 0 || (calc.aLaPrimera && !previo.aLaPrimera)) {
       logros = { ...e.logros, [r.id]: { xp: Math.max(calc.xp, previo?.xp ?? 0), aLaPrimera: calc.aLaPrimera || !!previo?.aLaPrimera, fecha: ahora.toISOString() } }
     }
-    eventos.push({ tipo: 'xp', cantidad: mejora + bonusCombo, multiplicador: calc.multiplicador, motivo: calc.aLaPrimera ? '🎯 ¡A la primera!' : '✅ Ejercicio superado' })
+    const motivo = sinMejora ? '✅ Ya lo tenías: repásalo sin prisa' : calc.aLaPrimera ? '🎯 ¡A la primera!' : '✅ Ejercicio superado'
+    eventos.push({ tipo: 'xp', cantidad: mejora + bonusCombo, multiplicador: calc.multiplicador, motivo })
   }
 
   const hoy = diaLocal(ahora)
   const diasActivos = e.diasActivos.includes(hoy) ? e.diasActivos : [...e.diasActivos, hoy].slice(-MAX_DIAS_GUARDADOS)
   const estado: EstadoJuego = { ...e, logros, xpExtra, diasActivos, combo, mejorCombo: Math.max(e.mejorCombo, combo) }
 
-  if (HITOS_COMBO.includes(combo)) eventos.push({ tipo: 'combo', valor: combo })
+  if (combo > e.combo && HITOS_COMBO.includes(combo)) eventos.push({ tipo: 'combo', valor: combo })
   const rachaDespues = rachaDias(diasActivos, ahora)
   if (rachaDespues > rachaAntes && HITOS_RACHA.includes(rachaDespues)) eventos.push({ tipo: 'racha', dias: rachaDespues })
   const rangoAntes = rangoDe(xpAntes).actual.id

@@ -1,6 +1,7 @@
 // Estado del Modo Taller: pasos marcados, pistas vistas y marcar el ejercicio como hecho.
 import { useState } from 'react'
 import { pasosDeTaller } from '../../../lib/taller'
+import { useJuego } from '../../../store/juegoStore'
 import { useProgreso } from '../../../store/progresoStore'
 import type { Ejercicio } from '../../../types/temario'
 
@@ -19,6 +20,7 @@ export function useTaller(ejercicio: Ejercicio) {
     if (!todosMarcados || hecho) return
     setHecho(true)
     acertar(ejercicio.id, true)
+    useJuego.getState().registrar({ id: ejercicio.id, nivel: ejercicio.nivel, intentos: 0, pistas: pistasVistas, ayuda: false, esRepaso: false, autoevaluado: true })
   }
 
   return {

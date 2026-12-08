@@ -53,6 +53,26 @@ describe('registrarResultado', () => {
   })
 })
 
+describe('arreglos de la revisión', () => {
+  it('repetir ejercicios ya hechos a la primera no da bonus ni alarga el combo (no se farmea)', () => {
+    let e = JUEGO_VACIO
+    for (const id of ['a', 'b']) e = registrarResultado(e, res({ id }), AHORA).estado
+    const antes = xpTotal(e)
+    for (let i = 0; i < 6; i++) e = registrarResultado(e, res({ id: i % 2 ? 'a' : 'b' }), AHORA).estado
+    expect(xpTotal(e)).toBe(antes)
+    expect(e.combo).toBe(2)
+  })
+  it('el Modo Taller (autoevaluado) da la XP base, sin x2 ni combo', () => {
+    const { estado } = registrarResultado({ ...JUEGO_VACIO, combo: 3 }, res({ nivel: 3, autoevaluado: true }), AHORA)
+    expect(xpTotal(estado)).toBe(40)
+    expect(estado.combo).toBe(3)
+  })
+  it('esEstadoJuego rechaza logros sin XP numérica', () => {
+    expect(esEstadoJuego({ ...JUEGO_VACIO, logros: { x: {} } })).toBe(false)
+    expect(esEstadoJuego({ ...JUEGO_VACIO, combo: 'mucho' })).toBe(false)
+  })
+})
+
 describe('rachaDias', () => {
   it('hoy, ayer y anteayer: 3', () => expect(rachaDias(['2026-12-05', '2026-12-06', '2026-12-07'], AHORA)).toBe(3))
   it('sin hoy pero con ayer y anteayer: la racha sigue viva (2)', () => expect(rachaDias(['2026-12-05', '2026-12-06'], AHORA)).toBe(2))

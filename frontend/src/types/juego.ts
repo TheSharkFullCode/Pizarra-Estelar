@@ -30,6 +30,7 @@ export interface ResultadoEjercicio {
   pistas: number     // pistas pedidas con el botón "Ver pista"
   ayuda: boolean     // usó el Modo Profesor
   esRepaso: boolean  // el ejercicio estaba en el repaso
+  autoevaluado?: boolean // Modo Taller: lo marca el alumno, sin corrector (sin bonus ni combo)
 }
 
 /** Lo que pasa en el juego y la interfaz celebra. */
@@ -44,6 +45,10 @@ export type EventoJuego =
 export function esEstadoJuego(v: unknown): v is EstadoJuego {
   if (typeof v !== 'object' || v === null) return false
   const e = v as Partial<EstadoJuego>
+  const numero = (n: unknown) => typeof n === 'number' && Number.isFinite(n)
+  const textos = (a: unknown) => Array.isArray(a) && a.every((x) => typeof x === 'string')
   return typeof e.logros === 'object' && e.logros !== null && !Array.isArray(e.logros)
-    && typeof e.xpExtra === 'number' && Array.isArray(e.diasActivos) && Array.isArray(e.medallas)
+    && Object.values(e.logros).every((l) => typeof l === 'object' && l !== null && numero((l as Partial<LogroEjercicio>).xp))
+    && numero(e.xpExtra) && numero(e.combo ?? 0) && numero(e.mejorCombo ?? 0)
+    && textos(e.diasActivos) && textos(e.medallas)
 }

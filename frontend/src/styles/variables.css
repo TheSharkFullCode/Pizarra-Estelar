@@ -28,6 +28,8 @@
   --violeta: #8b5cf6;
   --magenta: #e879f9;
   --rojo-intento: #fb7185;
+  --oro: #fbbf24;
+  --verde-juego: #4ade80;
 
   /* Temas de pizarra fijos (iguales en los dos modos): uno oscuro sin llegar a negro y dos suaves. */
   --pizarra-medianoche: linear-gradient(160deg, #1e2433 0%, #2a3247 100%);

@@ -25,7 +25,9 @@ Rutas relativas a `frontend/src/`.
 | el input, Enter, Ctrl+Enter, ↑, ayuda de los 2 pasos | features/aula/components/EntradaLinea.tsx · data/textos.ts | Aula |
 | intentos, fallos, Enséñame, volver a intentar, Ver pista | features/aula/hooks/useAula.ts · components/PanelProfesor.tsx | Aula |
 | señalar la línea del fallo en la pizarra | `linea`/`comando` en types/evaluacion.ts · lib/evaluar-terminal.ts · features/evaluador/services/evaluarJs.ts · `lineasDelFallo` en useAula.ts · Pizarra.tsx (`conFallo`) · clase `linea-fallo` | Aula |
-| Modo Juego (rama `v2-juego`): XP, rangos, rachas, combos | types/juego.ts · data/juego.ts · lib/juego.ts | (aún sin pantalla) |
+| Modo Juego (rama `v2-juego`): XP, rangos, rachas, combos | types/juego.ts · data/juego.ts · lib/juego.ts · store/juegoStore.ts (se registra desde useCorreccion y useTaller) | Aula |
+| HUD del jugador, vidas (corazones), celebraciones y confeti | features/juego/components/BarraJugador.tsx · Corazones.tsx · Celebraciones.tsx · Confeti.tsx · styles/juego.css | Aula |
+| escenas animadas del aula (estrellas, playa, ojos, manos, océano, bosque) y su selector | data/escenas.ts · lib/escenas.ts · features/juego/escenas/*.tsx · components/EscenaAula.tsx · SelectorEscena.tsx · styles/juego.css | Aula |
 | Modo Profesor, Play, velocidad | features/aula/components/ModoProfesor.tsx · PizarraPlay.tsx · features/aula/hooks/usePlay.ts | Aula, Tema, Taller |
 | Modo Taller (React): pasos, "Lo he hecho" | features/aula/components/Taller.tsx · hooks/useTaller.ts · lib/taller.ts | Aula (React) |
 | corrección (qué dice OK / FALLO) | features/evaluador/services/*.ts · lib/evaluar-*.ts | Aula |
@@ -75,6 +77,8 @@ Rutas relativas a `frontend/src/`.
 | 2026-12-07 | Tipografía Space Grotesk (títulos) + Plus Jakarta Sans (texto); paneles con esquinas redondeadas (22px) en vez de recortadas; botones en forma de pastilla; tarjetas que se elevan y brillan al pasar el ratón; el texto de los botones no cambia de color en hover | Lo pidió Oscar: Orbitron se leía mal y el diseño era estático |
 | 2026-12-08 | En el aula, los botones de color van encima del enunciado; las migas de pan son cápsulas con hover, el nivel una etiqueta de color y el enunciado lleva ✅ al cumplirlo | Lo pidió Oscar: parecían texto plano |
 | 2026-12-08 | Temas de pizarra: Holo cian (sigue el modo) + Medianoche (oscuro, no negro), Lavanda y Salvia (suaves), fijos en los dos modos | Lo pidió Oscar: los otros no aportaban; un valor guardado antiguo vuelve a Holo cian |
+| 2026-12-08 | Modo Juego en la rama `v2-juego`: XP (x2 a la primera, menos con fallos/pistas), rangos, racha, combos, corazones y celebraciones; repetir sin mejorar no da XP; el Modo Taller da XP base sin combo | Lo pidió Oscar: que aprender sea adictivo; la revisión independiente encontró el farmeo y el x2 del Taller |
+| 2026-12-08 | Escenas animadas propias (CSS/SVG/emoji) que envuelven la pizarra; en Auto cambian por tema y cada 6 ejercicios completados; el alumno puede fijar una | Lo pidió Oscar: fondos que cambien por tema/progreso y que él pueda elegir |
 | 2026-12-07 | Rutas: `/aula/:ejercicioId` con id único (no módulo/tema/ejercicio) | Más corto y no cambia si se reordena el temario |
 
 ## 🎫 Tickets abiertos
@@ -96,7 +100,8 @@ Rutas relativas a `frontend/src/`.
 
 ## 💾 Datos
 - Progreso (`pizarra-estelar:progreso`, versión 1): `{ ejercicios: { [id]: { estado: 'completado'|'repaso', nivelRepaso, proximoRepaso, actualizado } } }`
-- Ajustes (`pizarra-estelar:ajustes`, versión 1): `{ modo: 'noche'|'dia', temaPizarra: 'holo'|'medianoche'|'lavanda'|'salvia' }`
+- Ajustes (`pizarra-estelar:ajustes`, versión 1): `{ modo: 'noche'|'dia', temaPizarra: 'holo'|'medianoche'|'lavanda'|'salvia', escena: 'auto'|'estrellas'|'playa'|'ojos'|'manos'|'oceano'|'bosque' }`
+- Juego (`pizarra-estelar:juego`, versión 1, solo en el navegador): `{ juego: { logros: { [id]: { xp, aLaPrimera, fecha } }, xpExtra, diasActivos, combo, mejorCombo, medallas, relampagosHechos, ultimoCofre } }`
 - Nube: tabla `pizarra_progreso (user_id, ejercicio_id, estado, nivel_repaso, proximo_repaso, actualizado)`, clave (user_id, ejercicio_id), RLS solo para el dueño
 
 ## 🍳 Recetas

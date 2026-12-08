@@ -26,7 +26,7 @@ function revisarNombre(estado: EstadoTerminal, relacionadoCon: string[]): Result
 /** Último comando que escribió en el archivo con > o >> (para señalarlo en la pizarra). */
 function comandoQueEscribio(historial: string[], ruta: string): string | undefined {
   const archivo = ruta.split('/').at(-1) ?? ruta
-  return historial.findLast((l) => new RegExp(`>>?\\s*\\S*${archivo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`).test(l))
+  return historial.findLast((l) => new RegExp(`>>?\\s*(?:\\S*/)?${archivo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`).test(l))
 }
 
 /** Último npm create vite (para señalarlo si el nombre no vale). */

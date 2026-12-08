@@ -1,6 +1,7 @@
 /* Estilos globales: Tailwind, colores de variables.css como utilidades, fondo, paneles redondeados, botones y animaciones al pasar el ratón. */
 @import 'tailwindcss';
 @import './variables.css';
+@import './juego.css';
 
 @theme inline {
   --color-texto: var(--texto);
