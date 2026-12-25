@@ -2,11 +2,9 @@
 
 <p align="center">🚀 &nbsp; 🛰️ &nbsp; 🌌 &nbsp; 🏆</p>
 
-| Fase | Qué incluye | Estado |
+| Versión | Qué incluye | Estado |
 |---|---|---|
-| v0.1 | Aula con Terminal, HTML, CSS y JS; Modo Profesor; Inicio, Temario, Tema, Proyecto, Repaso | ✅ |
-| v0.2 | React en Modo Taller (proyectos To-Do y Peluquería, useContext) | ✅ |
-| v0.2b | Corrector de DOM | ⏳ |
-| v0.3 | Login cerrado y progreso en Supabase | ✅ |
-| v0.4 | Racha, XP y sonidos opcionales | ⏳ |
-| v1.0 | Pulido, PWA instalable, despliegue | ⏳ |
+| v0.1 a v0.4 | Terminal, HTML, CSS y JS, login, nube y Modo Juego | ✅ |
+| v3.0 | Mapa de mundos, aula tipo VS Code, PowerShell, React y DOM corregidos, jefes y partida única en la nube | ✅ |
+| v3.1 | 78 ilustraciones (`IMAGENES_PIZARRA_ESTELAR.md`) | ⏳ |
+| v3.2 | Fuente oficial en todas las tarjetas de teoría | ⏳ |

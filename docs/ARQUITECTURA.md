@@ -4,33 +4,36 @@
 
 ## 📁 Carpetas (`frontend/src`)
 ```
-app/        → arranque, rutas, cabecera y pie
+app/        → arranque, rutas, cabecera, jugador y ajustes
 features/
-  aula/       → la pantalla del ejercicio (pizarra, input, profesor)
-  evaluador/  → corrige: elige el corrector según el lenguaje
-  inicio/ · temario/ · repaso/
-components/ → piezas visuales compartidas (Hud, Boton, TarjetaTeoria…)
-lib/        → funciones puras: terminal, vfs, correctores, progreso, resaltado
-store/      → estado global (progreso y ajustes) y único acceso al navegador
-data/       → el temario (ejercicios, teoría, proyectos) y los textos
-types/      → tipos del temario, del progreso y de la corrección
-styles/     → variables.css (todos los colores) y global.css
+  aula/       → el aula: panel de la misión, editor, terminal, consola y vista previa
+  evaluador/  → corrige según el lenguaje
+  juego/      → escenas de fondo, celebraciones y vidas
+  reto/       → reto relámpago y jefes
+  progreso/   → une y sube la partida a Supabase
+  inicio/ · temario/ · repaso/ · auth/
+marco/      → lo que corre dentro del iframe aislado (se compila aparte, en public/marco.js)
+components/ → piezas compartidas (Nova, Planeta, Ilustracion, EstrellasLogro…)
+lib/        → funciones puras: partida, terminal, correctores, objetivos
+store/      → partida, ajustes, borradores y sesión
+data/       → teoría, misiones, calentamientos, jefes y textos
+types/ · styles/
 ```
-## 🔐 Login y nube
-Supabase (mismo proyecto que Finanzas Pro). `features/auth` inicia sesión; `features/progreso` une el progreso del navegador con la tabla `pizarra_progreso` y sube cada cambio. Las reglas RLS hacen que cada usuario solo vea lo suyo. Un `backend/` Node propio queda como opción (T-14).
 
-## 🔁 Cómo se corrige un ejercicio
-1. El alumno escribe líneas (o comandos) → `useAula`.
-2. ENTREGAR → `evaluarEjercicio()` mira el lenguaje:
-   - 💻 terminal → `lib/evaluar-terminal.ts` (sistema de archivos, historial, última salida)
-   - 🧱 html → `lib/evaluar-html.ts` (DOMParser, sin scripts)
-   - 🎨 css → `evaluarCss.ts` (iframe sin scripts + estilos calculados)
-   - ⚙️ js → `evaluarJs.ts`: primero lectura (acorn), luego ejecución en un **Web Worker** con 1,5 s de límite
-3. Cada comprobación devuelve OK o FALLO con su mensaje. Nunca la solución.
+## 🔁 Cómo se corrige
+| Lenguaje | Cómo |
+|---|---|
+| 💻 Terminal | PowerShell simulada (`lib/comandos-powershell.ts`) y `lib/evaluar-terminal.ts` |
+| 🧱 HTML | Se lee el documento sin ejecutar scripts (`lib/evaluar-html.ts`) |
+| 🎨 CSS | Se pinta en un iframe sin scripts y se miden los estilos |
+| ⚙️ JavaScript | Web Worker con límite de tiempo |
+| 🖱️ DOM y ⚛️ React | Se ejecuta de verdad en un iframe aislado: sin red, sin acceso a la web y con freno para bucles infinitos |
 
-## 🛠️ Modo Taller (React)
-Los ejercicios de React no se corrigen: `lib/taller.ts` convierte sus comprobaciones (o `pasosTaller`) en pasos que el alumno marca. Al marcarlos todos, «Lo he hecho» lo completa.
+`lib/estructura-js.ts` mira la estructura del código, no el texto: da igual cómo se pongan los espacios.
+
+## 💾 La partida
+Un solo documento (`types/partida.ts`): estrellas, XP, repasos, racha, combo y jefes. Se guarda en el navegador y en la tabla `pizarra_partida` de Supabase, una fila por usuario con RLS. `lib/fusionar-partida.ts` une dos partidas quedándose con lo mejor de cada una.
 
 ## 🧪 Calidad
-- `npm run check`: TypeScript estricto, ESLint, Vitest y build.
-- `npm run e2e`: Playwright usa la versión compilada.
+- `npm run check`: reglas, tests, tipos y compilación.
+- `npm run e2e`: un robot hace **todas las misiones** en la web. La solución tiene que aprobar y el código de partida, no.

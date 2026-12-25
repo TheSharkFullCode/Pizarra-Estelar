@@ -33,3 +33,5 @@
 | 2026-12-08 | V2-J5 | ✨ Logo de la cabecera con cielo de estrellas en SVG que titilan, estrella fugaz, chispa que gira y nombre más grande con degradado en movimiento (`app/Logo.tsx`). Botón Salir pequeño y discreto, con la palabra Salir destacada y el correo en pequeño |
 | 2026-12-08 | V2-J6 | 🎨 Botón Salir sin rojo (texto fuerte) y "Guardado en la nube" en negro y seminegrita |
 | 2026-12-08 | V2 | 🚀 v2 Modo Juego fusionada en main |
+| 2026-12-25 | T-27 | 🚀 v3: mapa de cinco mundos, aula tipo VS Code (editor, terminal PowerShell, consola y página en vivo), 138 enunciados reescritos como misiones y 69 nuevas, DOM y React corregidos de verdad, estrellas, jefes y una sola partida en Supabase. Corregido: term-05, term-06 y js-29 no se podían aprobar; respuestas buenas que suspendían y malas que aprobaban; el código se borraba al tercer fallo; la XP no subía a la nube |
+| 2026-12-25 | T-10, T-11, T-12 | ✅ Cerrados con la v3: racha y XP a la vista, código aislado de la red y corrector de DOM |

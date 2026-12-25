@@ -3,33 +3,37 @@
 <p align="center">🚀 &nbsp; 🎓 &nbsp; 🐸👑 &nbsp; 🪝 &nbsp; 🏆 &nbsp; ✨</p>
 
 ## ✨ Qué es
-Un aula holográfica para **escribir código desde el primer minuto**. El profesor pone un ejercicio corto, tú escribes línea a línea y cada línea sube a la pizarra. Al entregar, te dice qué está bien y qué está mal.
+Un juego para **aprender a programar escribiendo código**. Las misiones son cortas y van de menos a más.
 
-## 💡 La idea que la hace distinta
-- ✍️ Se escribe más de lo que se lee.
-- 🧑‍🏫 Al 3.er fallo (o con **Enséñame**) el profesor enseña: teoría justa arriba y un **ejemplo parecido** que se escribe solo con ▶ Play. Nunca la solución.
-- 🔂 Lo que te costó vuelve en el repaso: 1, 3, 7 y 14 días.
-- 🛠️ **Modo Taller** para React: el profesor te enseña la teoría y el ejemplo, tú lo construyes en tu proyecto y marcas los pasos.
+## 💡 La idea
+- 🧩 Cada tema empieza fácil: un hueco, un código que falla y, después, misiones desde cero.
+- 📋 Cada misión dice qué hacer paso a paso, con un ejemplo y objetivos que se marcan solos.
+- ⭐ 3 estrellas a la primera, 2 con un tropiezo y 1 con más ayuda. Siempre se puede mejorar.
+- 🤖 Tras 3 fallos, Nova da una clase corta. Tu código no se borra.
+- 🔁 Lo que necesitó a Nova vuelve a los 1, 3, 7 y 14 días.
 
 ## 🗺️ Pantallas
 | Ruta | Pantalla |
 |---|---|
-| `/` | 🚀 Inicio: continuar, repaso del día y qué practicar hoy |
-| `/temario/:seccion` | 🗺️ Temario por lenguaje |
-| `/tema/:id` | 📚 Ejemplo animado → teoría → ejercicios |
-| `/proyecto/:id` | 🏗️ Proyecto guiado por pasos |
+| `/` | 🗺️ Mapa: la siguiente misión y los cinco mundos |
+| `/temario/:mundo` | 🪐 Un mundo: camino de temas, proyectos y jefe |
+| `/tema/:id` | 📚 Teoría en tarjetas y misiones del tema |
+| `/proyecto/:id` | 🏗️ Proyecto por pasos |
 | `/aula/:id` | 🎓 El aula |
-| `/repaso` | 🔂 Repaso del día |
+| `/repaso` | 🔁 Repaso de hoy |
+| `/reto` | ⚔️ 5 misiones al azar de las ya hechas |
+| `/jefe/:mundo` | 👾 El jefe de un mundo |
 
 ## 🛠️ Cómo está construida
-Lee [`ARQUITECTURA.md`](ARQUITECTURA.md). Lo que viene: [`HOJA_DE_RUTA.md`](HOJA_DE_RUTA.md). La memoria del proyecto: [`CEREBRO.md`](CEREBRO.md).
+[`ARQUITECTURA.md`](ARQUITECTURA.md) · Lo que viene: [`HOJA_DE_RUTA.md`](HOJA_DE_RUTA.md) · Memoria del proyecto: [`CEREBRO.md`](CEREBRO.md)
 
 ## ▶️ Arrancar
 ```bash
 cd frontend
 npm install
 npm run dev        # http://localhost:5173
-npm run check      # tipos, reglas, tests y compilación
+npm run check      # reglas, tests y compilación
+npm run e2e        # un robot hace todas las misiones
 ```
 
 <p align="center">Hecho por <b>Oscar Rodríguez</b></p>
