@@ -1,55 +1,51 @@
-// Marco común: cabecera con navegación y modo día/noche, contenido y pie.
+// Marco común: cabecera de una línea con el jugador, y debajo cada pantalla. En el aula no hay pie: ocupa toda la ventana.
 import { useEffect } from 'react'
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { TEXTOS } from '../data/textos'
 import { LoginPage } from '../features/auth/LoginPage'
 import { useEscucharSesion } from '../features/auth/hooks/useEscucharSesion'
 import { hayNube } from '../features/auth/services/clienteSupabase'
-import { useSincronizarProgreso } from '../features/progreso/hooks/useSincronizarProgreso'
+import { useSincronizarPartida } from '../features/progreso/useSincronizarPartida'
+import { repasosDeHoy } from '../lib/temario'
 import { useAjustes } from '../store/ajustesStore'
+import { usePartida } from '../store/partidaStore'
 import { useSesion } from '../store/sesionStore'
-import { BotonModo } from './BotonModo'
-import { EstadoSesion } from './EstadoSesion'
+import { Jugador } from './Jugador'
 import { Logo } from './Logo'
+import { MenuAjustes } from './MenuAjustes'
 
-const ENLACES = [
-  { a: '/', texto: 'Inicio' },
-  { a: '/temario', texto: 'Temario' },
-  { a: '/repaso', texto: 'Repaso' },
-]
+function Cabecera() {
+  const partida = usePartida((s) => s.partida)
+  const repasos = repasosDeHoy(partida, new Date()).length
+  const enlaces = [{ a: '/', texto: 'Mapa' }, { a: '/repaso', texto: repasos ? `Repaso (${repasos})` : 'Repaso' }, { a: '/reto', texto: 'Reto' }]
+  return (
+    <header className="cabecera">
+      <Link to="/" className="no-underline" aria-label={`${TEXTOS.marca}: ir al mapa`}><Logo /></Link>
+      <nav aria-label="Secciones">
+        {enlaces.map((e) => <NavLink key={e.a} to={e.a} end={e.a === '/'} className={({ isActive }) => `enlace-nav ${isActive ? 'enlace-activo' : ''}`}>{e.texto}</NavLink>)}
+      </nav>
+      <Jugador />
+      <MenuAjustes />
+    </header>
+  )
+}
 
 export function Layout() {
   const modo = useAjustes((s) => s.modo)
   const { usuario, comprobando } = useSesion()
+  const enAula = /^\/(aula|reto|jefe)(\/|$)/.test(useLocation().pathname)
   useEscucharSesion()
-  useSincronizarProgreso()
+  useSincronizarPartida()
   const pideLogin = hayNube && !usuario
-  useEffect(() => {
-    document.documentElement.dataset.modo = modo
-  }, [modo])
+  useEffect(() => { document.documentElement.dataset.modo = modo }, [modo])
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-[var(--ancho-max)] flex-col gap-6 px-4 py-6 sm:px-6">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <Link to="/" className="no-underline" aria-label={`${TEXTOS.marca}: ir al inicio`}>
-          <Logo />
-        </Link>
-        <nav aria-label="Secciones" className="flex flex-wrap items-center gap-2">
-          {ENLACES.map((e) => (
-            <NavLink key={e.a} to={e.a} end={e.a === '/'} className={({ isActive }) => `enlace-nav border px-4 py-2 text-sm font-medium no-underline ${isActive ? 'border-acento text-acento' : 'border-chip text-texto'}`}>
-              {e.texto}
-            </NavLink>
-          ))}
-          <BotonModo />
-        </nav>
-      </header>
-      <EstadoSesion />
-      <main className="flex-1">
-        {pideLogin && comprobando ? <p role="status" className="text-center text-suave">{TEXTOS.comprobandoSesion}</p> : null}
-        {pideLogin && !comprobando ? <LoginPage /> : null}
-        {pideLogin ? null : <Outlet />}
+    <div className={`app ${enAula ? 'app-aula' : ''}`}>
+      {pideLogin ? <header className="cabecera"><Logo /></header> : <Cabecera />}
+      <main>
+        {!pideLogin ? <Outlet /> : comprobando ? <p role="status" className="text-center text-suave">{TEXTOS.comprobandoSesion}</p> : <LoginPage />}
       </main>
-      <footer className="text-center text-xs tracking-hud text-suave uppercase">{TEXTOS.autor}</footer>
+      {enAula ? null : <footer>{TEXTOS.autor}</footer>}
     </div>
   )
 }

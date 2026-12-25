@@ -23,7 +23,7 @@ const sesion = (lineas: string[], inicial?: string[]) => {
 const entregar = (id: string, lineas: string[]) => {
   const e = buscarEjercicio(id)!.ejercicio
   const sinComentarios = lineas.map((l) => l.replace(/\s+#.*$/, ''))
-  return evaluarEjercicio(e, { codigo: [e.codigoInicial ?? '', ...lineas].filter(Boolean).join('\n'), terminal: sesion(e.lenguaje === 'terminal' ? sinComentarios : [], e.vfsInicial) })
+  return evaluarEjercicio(e, { codigo: lineas.join('\n'), terminal: sesion(e.lenguaje === 'terminal' ? sinComentarios : [], e.vfsInicial) })
 }
 
 describe('el profesor nunca da la solución', () => {

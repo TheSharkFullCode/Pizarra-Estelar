@@ -2,14 +2,17 @@
 
 <p align="center">🚀 &nbsp; 🎓 &nbsp; 🐸👑 &nbsp; 🪝 &nbsp; 🏆 &nbsp; ✨</p>
 
-**Aprende a escribir código escribiéndolo.** Un profesor te pone ejercicios cortos, tú escribes línea a línea en una pizarra de colores y él te corrige al momento. Si fallas tres veces, te enseña con un ejemplo parecido (nunca con la solución) y la teoría justa del tema.
+**Aprende a escribir código jugando.** Cada misión es pequeña: rellenar un hueco, arreglar un fallo o escribir unas líneas. Ganas estrellas, subes de rango y avanzas por cinco mundos.
 
 ## ✨ Qué tiene
-- 💻 **Terminal** simulada: carpetas, archivos y crear proyectos con Vite.
-- 🧱 **HTML**, 🎨 **CSS**, ⚙️ **JavaScript** y ⚛️ **React**: 138 ejercicios, 110 tarjetas de teoría y 2 proyectos guiados; React en Modo Taller.
-- 🧑‍🏫 **Modo Profesor**: teoría a bocados y un ejemplo que se escribe solo al pulsar ▶ Play.
-- 🔂 **Repaso diario** de lo que te costó.
-- 🌙 / ☀️ **Modo noche** (espacio) y **modo día** (cuaderno).
+- 🗺️ **Un mapa con cinco mundos:** Terminal, HTML, CSS, JavaScript y React.
+- 🎯 **237 misiones**, de menos a más, y dos proyectos completos.
+- 🧑‍💻 **Un aula como VS Code:** editor de verdad, terminal PowerShell y la página en vivo.
+- ⭐ **Estrellas, XP, rangos, racha y combos.**
+- 👾 **Un jefe al final de cada mundo** y un reto relámpago.
+- 🤖 **Nova, el robot profesor:** da pistas y clases cortas, nunca la solución.
+- 🔁 **Repaso** de lo que te costó.
+- 🌙 / ☀️ **Modo noche y modo día.**
 
 ## ▶️ Cómo arrancar
 ```bash

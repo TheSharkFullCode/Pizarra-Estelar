@@ -1,7 +1,7 @@
 import type { Modulo } from '../../types/temario'
 
 export const jsNativos: Modulo = {
-  id: 'js-nativos', numero: '05', titulo: 'JS: String, Math, Date e Intl', emoji: '🧰',
+  id: 'js-nativos', numero: '05', titulo: 'String, Math, Date e Intl', emoji: '🧰',
   descripcion: 'Las herramientas que JavaScript trae de serie para textos, números y fechas.',
   temas: [
     {
@@ -33,7 +33,7 @@ export const jsNativos: Modulo = {
         { id: 'math', titulo: '¿Qué hace cada método de Math?', que: 'round redondea, floor redondea hacia abajo, ceil hacia arriba. max y min dan el mayor y el menor. abs quita el signo.', sintaxis: 'Math.floor(4.9) // 4\nMath.ceil(4.1)  // 5\nMath.abs(-7)    // 7' },
       ],
       ejercicios: [
-        { id: 'js-46', nivel: 1, lenguaje: 'js', enunciado: 'Crea maximo(lista) que devuelva el número más grande usando Math.max y el spread.', pistas: ['Math.max(...lista)'],
+        { id: 'js-46', nivel: 1, lenguaje: 'js', enunciado: 'Crea maximo(lista) que devuelva el número más grande usando Math.max y el spread.', pistas: ['Math.max recibe números sueltos, no una lista. Los tres puntos la reparten.'],
           comprobaciones: [{ tipo: 'test', llamada: 'maximo([4, 18, 7])', espera: 18 }, { tipo: 'usa', que: 'Math.max' }],
           ejemploProfesor: ['const minimo = (l) => Math.min(...l)'], teoriaIds: ['math', 'spread'] },
         { id: 'js-47', nivel: 2, lenguaje: 'js', enunciado: 'Crea cajasNecesarias(productos, porCaja) que diga cuántas cajas hacen falta (siempre hacia arriba).', pistas: ['Math.ceil'],
@@ -54,11 +54,11 @@ export const jsNativos: Modulo = {
         { id: 'js-48', nivel: 2, lenguaje: 'js', enunciado: 'Crea formatearFecha(fecha) que devuelva "día/mes/año". Para new Date(2026, 11, 7) debe dar "7/12/2026".', pistas: ['getDate, getMonth + 1 y getFullYear.', 'Ojo: getDay no es el día del mes.'],
           comprobaciones: [{ tipo: 'test', llamada: 'formatearFecha(new Date(2026, 11, 7))', espera: '7/12/2026' }, { tipo: 'test', llamada: 'formatearFecha(new Date(2025, 0, 31))', espera: '31/1/2025' }, { tipo: 'noUsa', que: 'getDay', mal: 'getDay da el día de la semana. Para el día del mes usa getDate.' }],
           ejemploProfesor: ['const soloAnio = (f) => `Año ${f.getFullYear()}`', 'const mesHumano = (f) => f.getMonth() + 1'], teoriaIds: ['date'], origen: 'main_oscar.js (corrige el fallo de getDay)' },
-        { id: 'js-49', nivel: 2, lenguaje: 'js', enunciado: 'Crea formatearHora(fecha) que devuelva "HH:MM" con dos cifras. Para las 9:05 debe dar "09:05".', pistas: ['padStart(2, "0")'],
+        { id: 'js-49', nivel: 2, lenguaje: 'js', enunciado: 'Crea formatearHora(fecha) que devuelva "HH:MM" con dos cifras. Para las 9:05 debe dar "09:05".', pistas: ['Convierte la hora en texto con String().', 'padStart rellena por delante hasta tener dos cifras.'],
           comprobaciones: [{ tipo: 'test', llamada: 'formatearHora(new Date(2026, 0, 1, 9, 5))', espera: '09:05' }, { tipo: 'test', llamada: 'formatearHora(new Date(2026, 0, 1, 18, 30))', espera: '18:30' }],
           ejemploProfesor: ['const dosCifras = (n) => String(n).padStart(2, "0")', 'dosCifras(7) // "07"'], teoriaIds: ['horas'], origen: 'main_oscar.js' },
-        { id: 'js-50', nivel: 2, lenguaje: 'js', enunciado: 'Crea euros(cantidad) que devuelva la cantidad en formato de euros de España con Intl.', pistas: ['new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" })'],
-          comprobaciones: [{ tipo: 'test', llamada: 'euros(12500.5).replace(/\\s/g, " ")', espera: '12.500,50 €' }, { tipo: 'usa', que: 'Intl.NumberFormat' }],
+        { id: 'js-50', nivel: 2, lenguaje: 'js', enunciado: 'Crea euros(cantidad) que devuelva la cantidad en formato de euros de España con Intl.', pistas: ['Necesita el idioma "es-ES" y dos opciones: style y currency.', 'Al final se llama a .format con la cantidad.'],
+          comprobaciones: [{ tipo: 'test', llamada: 'euros(12500.5).replace(/\\s/g, " ")', espera: '12.500,50 €', objetivo: 'euros(12500.5) da "12.500,50 €"', mal: 'euros(12500.5) tiene que dar "12.500,50 €"' }, { tipo: 'usa', que: 'Intl.NumberFormat' }],
           ejemploProfesor: ['const dolares = (n) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n)', '// "$1,250.50"'], teoriaIds: ['intl'] },
       ],
     },

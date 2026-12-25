@@ -1,7 +1,7 @@
 import type { Modulo } from '../../types/temario'
 
 export const jsFunciones: Modulo = {
-  id: 'js-funciones', numero: '03', titulo: 'JS: funciones', emoji: '🧩',
+  id: 'js-funciones', numero: '03', titulo: 'Funciones', emoji: '🧩',
   descripcion: 'Declarar funciones, parámetros, return, arrow functions y funciones que usan otras.',
   temas: [
     {
@@ -21,8 +21,8 @@ export const jsFunciones: Modulo = {
         { id: 'js-24', nivel: 1, lenguaje: 'js', enunciado: 'Escribe doble otra vez, ahora como arrow function con valor por defecto 0.', pistas: ['const doble = (n = 0) => …'],
           comprobaciones: [{ tipo: 'usa', que: '=>' }, { tipo: 'test', llamada: 'doble(5)', espera: 10 }, { tipo: 'test', llamada: 'doble()', espera: 0 }],
           ejemploProfesor: ['const mitad = (n = 0) => n / 2'], teoriaIds: ['arrow', 'defecto'] },
-        { id: 'js-25', nivel: 2, lenguaje: 'js', enunciado: 'Crea areaRectangulo(base, altura) como arrow function.', pistas: ['base * altura'],
-          comprobaciones: [{ tipo: 'test', llamada: 'areaRectangulo(3, 4)', espera: 12 }, { tipo: 'test', llamada: 'areaRectangulo(10, 2)', espera: 20 }],
+        { id: 'js-25', nivel: 2, lenguaje: 'js', enunciado: 'Crea areaRectangulo(base, altura) como arrow function.', pistas: ['Una arrow corta devuelve sola lo que va detrás de =>'],
+          comprobaciones: [{ tipo: 'usa', que: '=>' }, { tipo: 'test', llamada: 'areaRectangulo(3, 4)', espera: 12 }, { tipo: 'test', llamada: 'areaRectangulo(10, 2)', espera: 20 }],
           ejemploProfesor: ['const areaTriangulo = (b, h) => (b * h) / 2'], teoriaIds: ['arrow'] },
         { id: 'js-26', nivel: 2, lenguaje: 'js', enunciado: 'Crea mayorYMenor(a, b) que devuelva un array [menor, mayor].', pistas: ['Math.min y Math.max, o un if.'],
           comprobaciones: [{ tipo: 'test', llamada: 'mayorYMenor(8, 3)', espera: [3, 8] }, { tipo: 'test', llamada: 'mayorYMenor(2, 9)', espera: [2, 9] }],
@@ -45,7 +45,7 @@ export const jsFunciones: Modulo = {
         { id: 'js-28', nivel: 2, lenguaje: 'js', enunciado: 'Crea esFijoValido(numero): 9 dígitos y empieza por 8 o 9.', pistas: ['Igual que el móvil, cambiando los primeros dígitos.'],
           comprobaciones: [{ tipo: 'test', llamada: 'esFijoValido("912345678")', espera: true }, { tipo: 'test', llamada: 'esFijoValido("812345678")', espera: true }, { tipo: 'test', llamada: 'esFijoValido("612345678")', espera: false }, { tipo: 'test', llamada: 'esFijoValido("9123")', espera: false }],
           ejemploProfesor: ['const esPin = (pin) => pin.length === 4 && /^\\d+$/.test(pin)'], teoriaIds: ['validar', 'starts'], origen: 'control de telefonos (comprobarfijo)' },
-        { id: 'js-29', nivel: 3, lenguaje: 'js', enunciado: 'Reto: crea revisarTelefonos(fijo, movil) que use las dos funciones anteriores y devuelva { fijo: true/false, movil: true/false }.', pistas: ['Llama a esFijoValido y esMovilValido dentro.'],
+        { id: 'js-29', nivel: 3, lenguaje: 'js', codigoInicial: 'const esFijoValido = (n) => /^[89]\\d{8}$/.test(n)\nconst esMovilValido = (n) => /^[67]\\d{8}$/.test(n)\n\n', enunciado: 'Reto: crea revisarTelefonos(fijo, movil) que use las dos funciones anteriores y devuelva { fijo: true/false, movil: true/false }.', pistas: ['Llama a esFijoValido y esMovilValido dentro.'],
           comprobaciones: [{ tipo: 'test', llamada: 'revisarTelefonos("912345678", "612345678")', espera: { fijo: true, movil: true } }, { tipo: 'test', llamada: 'revisarTelefonos("123", "912345678")', espera: { fijo: false, movil: false } }],
           ejemploProfesor: ['function revisarCuenta(email, pin) {', '  return { email: esEmail(email), pin: esPin(pin) }', '}'], teoriaIds: ['validar'], origen: 'control de telefonos (prueba)' },
       ],

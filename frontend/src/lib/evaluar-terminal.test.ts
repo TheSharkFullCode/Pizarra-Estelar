@@ -15,7 +15,7 @@ const tras = (lineas: string[], inicial: string[] = []) => {
 
 describe('evaluarTerminal', () => {
   it('señala el comando que escribió mal el archivo y avisa de las mayúsculas', () => {
-    const s = tras(['touch saludo.txt', 'echo "hola mundo"> saludo.txt', 'cat saludo.txt'])
+    const s = tras(['ni saludo.txt', 'echo "hola mundo"> saludo.txt', 'cat saludo.txt'])
     const [r] = evaluarTerminal(s, [{ tipo: 'contenido', ruta: 'saludo.txt', espera: 'Hola mundo' }])
     expect(r).toMatchObject({ ok: false, comando: 'echo "hola mundo"> saludo.txt' })
     expect(r?.texto).toMatch(/mayúsculas/)
@@ -45,7 +45,7 @@ describe('evaluarTerminal', () => {
     expect(r?.comando).toBeUndefined()
   })
   it('existe: busca desde la carpeta personal o desde la actual', () => {
-    const s = tras(['mkdir mi-web', 'cd mi-web', 'touch index.html'])
+    const s = tras(['mkdir mi-web', 'cd mi-web', 'ni index.html'])
     expect(evaluarTerminal(s, [{ tipo: 'existe', ruta: 'mi-web/index.html', es: 'archivo' }])[0]?.ok).toBe(true)
     expect(evaluarTerminal(s, [{ tipo: 'existe', ruta: 'index.html', es: 'archivo' }])[0]?.ok).toBe(true)
     expect(evaluarTerminal(s, [{ tipo: 'existe', ruta: 'mi-web', es: 'archivo' }])[0]?.ok).toBe(false)
@@ -53,7 +53,7 @@ describe('evaluarTerminal', () => {
   it('cwd, salida, contenido y noExiste', () => {
     const s = tras(['echo "Hola mundo" > saludo.txt', 'cat saludo.txt'])
     const r = evaluarTerminal(s, [
-      { tipo: 'cwd', ruta: '/home/oscar' },
+      { tipo: 'cwd', ruta: '~' },
       { tipo: 'salida', espera: 'Hola mundo' },
       { tipo: 'contenido', ruta: 'saludo.txt', espera: 'Hola mundo' },
       { tipo: 'noExiste', ruta: 'basura.txt' },
@@ -62,8 +62,8 @@ describe('evaluarTerminal', () => {
   })
   it('salida: vale aunque después se escriban otros comandos', () => {
     const s = tras(['pwd', 'ls'])
-    expect(evaluarTerminal(s, [{ tipo: 'salida', espera: '/home/oscar' }])[0]?.ok).toBe(true)
-    expect(evaluarTerminal(tras(['ls']), [{ tipo: 'salida', espera: '/home/oscar' }])[0]?.ok).toBe(false)
+    expect(evaluarTerminal(s, [{ tipo: 'salida', espera: 'C:\\Users\\Oscar' }])[0]?.ok).toBe(true)
+    expect(evaluarTerminal(tras(['ls']), [{ tipo: 'salida', espera: 'C:\\Users\\Oscar' }])[0]?.ok).toBe(false)
   })
   it('comando y usa miran el historial', () => {
     const s = tras(['cd Documentos', 'cd ..'])

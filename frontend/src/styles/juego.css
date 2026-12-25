@@ -1,57 +1,9 @@
-/* Modo Juego: HUD del jugador, vidas, celebraciones, confeti y las escenas animadas que envuelven el aula. */
-
-/* ───────── HUD del jugador ───────── */
-.barra-jugador {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.1rem;
-  padding: 0.85rem 1.2rem; border-radius: var(--radio-panel);
-  background: var(--panel); border: 1px solid var(--borde-chip); box-shadow: var(--sombra-panel);
-  backdrop-filter: blur(10px);
-}
-.jugador-emblema {
-  display: grid; place-items: center; width: 3.2rem; height: 3.2rem; font-size: 1.8rem; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--oro) 45%, transparent), color-mix(in srgb, var(--violeta) 35%, transparent));
-  box-shadow: 0 0 22px -4px var(--oro);
-  animation: flotar 3s ease-in-out infinite;
-}
-.jugador-xp {
-  background: linear-gradient(90deg, var(--oro), var(--magenta));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: pop 0.5s ease-out;
-}
-.jugador-barra { position: relative; height: 0.7rem; border-radius: 999px; overflow: hidden; background: var(--linea); }
-.jugador-relleno {
-  position: absolute; inset: 0 auto 0 0; border-radius: inherit;
-  background: linear-gradient(90deg, var(--oro), var(--magenta), var(--violeta), var(--cian));
-  background-size: 300% 100%;
-  animation: brillo-barra 4s linear infinite;
-  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.jugador-relleno::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.6) 50%, transparent 65%);
-  animation: barrido 2.4s ease-in-out infinite;
-}
-.jugador-chip {
-  display: inline-flex; align-items: center; min-height: 2.2rem; padding: 0.2rem 0.85rem; border-radius: 999px;
-  font-weight: 700; font-size: 0.85rem; color: var(--texto-suave); border: 1px solid var(--borde-chip);
-  animation: pop 0.45s ease-out;
-}
-.jugador-chip-racha { color: var(--oro); border-color: var(--oro); box-shadow: 0 0 16px -6px var(--oro); }
-.jugador-chip-combo { color: var(--cian); border-color: var(--cian); animation: pop 0.45s ease-out, latir 1.1s ease-in-out infinite 0.45s; }
+/* Modo juego: vidas, celebraciones, confeti y las escenas animadas del fondo del aula. */
 
 /* ───────── Vidas ───────── */
 .corazon { display: inline-block; font-size: 1.15rem; }
 .corazon-vivo { animation: latir 1.6s ease-in-out infinite; }
 .corazon-roto { animation: romper 0.7s ease-out both; }
-
-/* ───────── Selector de escena ───────── */
-.boton-escena {
-  display: inline-grid; place-items: center; min-height: 2.75rem; border-radius: 0.9rem; cursor: pointer;
-  background: var(--panel); border: 1px solid var(--borde-chip); color: var(--texto);
-  transition: transform var(--transicion), border-color var(--transicion), box-shadow var(--transicion);
-}
-.boton-escena:hover { transform: translateY(-2px) scale(1.06); border-color: var(--acento); box-shadow: var(--brillo-hover); }
-.boton-escena[aria-pressed='true'] { border: 2px solid var(--acento); box-shadow: 0 0 18px -6px var(--acento); }
 
 /* ───────── Celebraciones ───────── */
 .celebraciones { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
@@ -86,26 +38,14 @@
 .confeti-pieza { position: absolute; top: -20px; height: 12px; animation-name: caer; animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1); animation-fill-mode: both; }
 
 /* ───────── Contenedor de la escena ───────── */
-.escena {
-  position: relative; isolation: isolate; overflow: hidden;
-  border-radius: 30px; padding: clamp(2.75rem, 5.5vw, 3.75rem) clamp(1rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem);
-  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  transition: transform 0.3s;
-}
+.escena { position: relative; isolation: isolate; overflow: hidden; display: flex; flex: 1; min-height: 0; }
 .escena-fondo { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .escena-fondo > * { position: absolute; }
-.escena-contenido { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 1.25rem; }
+.escena-fondo > img { inset: 0; }
+.escena-contenido { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
 .escena-delante { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.escena-cristal { padding: 0.9rem 1rem; border-radius: 22px; background: var(--panel); border: 1px solid var(--borde-chip); }
-.escena-susto { animation: temblar 0.6s ease-in-out; }
-/* Lo que va suelto dentro de la escena (controles del Play, título del Taller) lleva fondo de panel para leerse en cualquier escena. */
-.escena .controles-play, .escena .titulo-taller { padding: 0.75rem 1rem; border-radius: 22px; background: var(--panel); border: 1px solid var(--borde-chip); }
-.escena .titulo-taller { align-self: flex-start; padding: 0.5rem 1rem; }
-/* Caja de los controles del Play: más alta y cómoda de pulsar. */
-.controles-play { min-height: 4.75rem; padding: 1rem 1.25rem; gap: 0.75rem; }
-.escena .controles-play { padding: 1rem 1.25rem; }
+.escena-susto .aula { animation: temblar 0.5s ease-in-out; }
 
-/* 🌌 Estrellas */
 .escena-estrellas { background: radial-gradient(ellipse at 20% 0%, #2a1b5e 0%, transparent 55%), radial-gradient(ellipse at 90% 100%, #0f3b62 0%, transparent 60%), #070b1f; }
 .esc-estrella { border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; animation: titilar 3s ease-in-out infinite; }
 .esc-fugaz { width: 140px; height: 2px; background: linear-gradient(90deg, #fff, transparent); border-radius: 2px; transform: rotate(-30deg); opacity: 0; animation: fugaz 7s ease-in infinite; }
@@ -179,8 +119,6 @@
 @keyframes pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
 @keyframes latir { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 @keyframes romper { 0% { transform: scale(1.4) rotate(0); } 40% { transform: scale(0.8) rotate(-18deg); } 100% { transform: scale(1) rotate(0); opacity: 0.55; } }
-@keyframes brillo-barra { to { background-position: 300% 0; } }
-@keyframes barrido { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 @keyframes subir-xp { 0% { opacity: 0; transform: translateY(40px) scale(0.6); } 15% { opacity: 1; transform: translateY(0) scale(1.1); } 25% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-60px); } }
 @keyframes combo-zoom { 0% { opacity: 0; transform: scale(3) rotate(-8deg); } 20% { opacity: 1; transform: scale(1) rotate(-4deg); } 30% { transform: scale(1.1) rotate(3deg); } 85% { opacity: 1; transform: scale(1) rotate(0); } 100% { opacity: 0; transform: scale(0.8); } }
 @keyframes rango-entra { 0% { opacity: 0; transform: scale(0.4); } 12% { opacity: 1; transform: scale(1.08); } 20% { transform: scale(1); } 88% { opacity: 1; } 100% { opacity: 0; transform: scale(0.95); } }
@@ -213,13 +151,3 @@
   .confeti { display: none; }
 }
 
-/* ───────── Reto relámpago ───────── */
-.reto-icono { font-size: 4rem; line-height: 1; animation: flotar 3s ease-in-out infinite; filter: drop-shadow(0 8px 20px rgba(251, 191, 36, 0.45)); }
-.reto-icono-pequeno { font-size: 2.4rem; line-height: 1; animation: latir 1.8s ease-in-out infinite; }
-.reto-tarjeta { border: 1px solid var(--oro); box-shadow: 0 0 30px -14px var(--oro); }
-.reto-marcador { display: flex; align-items: center; gap: 0.45rem; }
-.reto-punto { width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--linea); border: 1px solid var(--borde-chip); }
-.reto-punto-hecho { background: var(--oro); border-color: var(--oro); }
-.reto-punto-actual { background: var(--acento); border-color: var(--acento); animation: latir 1.2s ease-in-out infinite; }
-.reto-marcador-texto { margin-left: 0.4rem; font-size: 0.85rem; font-weight: 700; color: var(--texto-suave); }
-@media (prefers-reduced-motion: reduce) { .reto-icono, .reto-icono-pequeno, .reto-punto-actual { animation: none; } }

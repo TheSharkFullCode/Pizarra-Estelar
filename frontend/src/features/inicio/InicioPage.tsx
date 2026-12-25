@@ -1,53 +1,47 @@
-// Inicio (puente de mando): bienvenida, continuar, repaso del día y selector de lenguaje.
+// Mapa: la siguiente misión y los cinco mundos unidos por un camino.
 import { Link } from 'react-router'
-import { BarraProgreso } from '../../components/BarraProgreso'
-import { Hud } from '../../components/Hud'
-import { LogoSeccion } from '../../components/LogoSeccion'
+import { EstrellasLogro } from '../../components/EstrellasLogro'
+import { Ilustracion } from '../../components/Ilustracion'
+import { Nova } from '../../components/Nova'
+import { Planeta } from '../../components/Planeta'
 import { secciones } from '../../data/secciones'
-import { TEXTOS } from '../../data/textos'
-import { porcentaje, primerPendiente } from '../../lib/progreso'
-import { idsCorregibles, idsDeSeccion, repasosDeHoy } from '../../lib/temario'
-import { useProgreso } from '../../store/progresoStore'
+import { primerPendiente, resumir } from '../../lib/partida'
+import { buscarEjercicio, idsDeSeccion, idsDeTodo, tituloDe } from '../../lib/temario'
+import { usePartida } from '../../store/partidaStore'
 
 export default function InicioPage() {
-  const progreso = useProgreso((s) => s.progreso)
-  const repasos = repasosDeHoy(progreso, new Date()).length
-  const continuar = primerPendiente(idsCorregibles(), progreso)
-
+  const partida = usePartida((s) => s.partida)
+  const id = primerPendiente(partida, idsDeTodo())
+  const siguiente = id ? buscarEjercicio(id) : undefined
+  const total = resumir(partida, idsDeTodo())
   return (
     <div className="flex flex-col gap-8">
-      <Hud className="flex flex-col gap-4 px-6 py-10 sm:px-10">
-        <p className="m-0 text-xs font-semibold tracking-hud-max text-acento">{TEXTOS.heroAntetitulo}</p>
-        <h1 className="m-0 max-w-3xl font-titulo text-3xl leading-tight font-extrabold text-fuerte sm:text-5xl">{TEXTOS.heroTitulo}</h1>
-        <p className="m-0 max-w-2xl text-lg leading-relaxed text-suave">{TEXTOS.heroTexto}</p>
-        <div className="flex flex-wrap gap-3">
-          {continuar ? <Link to={`/aula/${continuar}`} className="boton-neon px-7 py-3.5 text-base font-bold no-underline"><span aria-hidden="true">▶</span> Continuar donde lo dejé <span className="flecha" aria-hidden="true">→</span></Link> : null}
-          <Link to={repasos ? '/repaso' : '/reto'} className="boton-contorno border border-acento-2 px-6 py-3.5 font-semibold text-acento-2 no-underline hover:text-acento-2">
-            {repasos ? `🔁 Repaso del día · ${repasos}` : '⚔️ Reto: pon a prueba lo que sabes'}
-          </Link>
+      <section className="portada">
+        <Ilustracion nombre="portada-inicio" className="portada-fondo" sustituto={<span className="portada-nova"><Nova animo="saluda" tamano={150} /></span>} />
+        <div className="portada-texto">
+          <h1>{total.hechos ? 'Tu siguiente misión' : 'Empieza por una misión pequeña'}</h1>
+          {siguiente ? <>
+            <p><b>{tituloDe(siguiente.ejercicio)}</b><br />{siguiente.seccion.titulo} · {siguiente.titulo}</p>
+            <Link to={`/aula/${siguiente.ejercicio.id}`} className="boton-neon px-7 py-3 font-bold no-underline">▶ {total.hechos ? 'Seguir' : 'Empezar'}</Link>
+          </> : <><p>Has completado todas las misiones. Ahora, a por las tres estrellas en todas.</p><Link to="/reto" className="boton-neon px-7 py-3 font-bold no-underline">⚔️ Ir al reto</Link></>}
+          <p className="portada-cifras"><span>{total.hechos} de {total.total} misiones</span><span className="inline-flex items-center gap-1.5">{total.estrellas} <EstrellaSuelta /> de {total.estrellasTotal}</span></p>
         </div>
-      </Hud>
-
-      <section aria-labelledby="titulo-lenguajes" className="flex flex-col gap-4">
-        <h2 id="titulo-lenguajes" className="m-0 font-titulo text-xl font-semibold text-fuerte">¿Qué quieres practicar hoy?</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {secciones.map((s) => {
-            const valor = porcentaje(idsDeSeccion(s.id), progreso)
-            return (
-              <Link key={s.id} to={`/temario/${s.id}`} className="no-underline">
-                <Hud className="tarjeta-lenguaje relative flex h-full flex-col gap-3 overflow-hidden p-5">
-                  <LogoSeccion id={s.id} tamano={170} className="logo-marca-agua" />
-                  <LogoSeccion id={s.id} tamano={58} className="logo-tarjeta" />
-                  <span className="font-titulo text-lg font-semibold text-fuerte">{s.titulo}</span>
-                  <span className="flex-1 text-sm leading-normal text-suave">{s.descripcion}</span>
-                  <BarraProgreso valor={valor} etiqueta={`Progreso de ${s.titulo}`} />
-                  <span className="text-xs text-suave">{valor}% completado</span>
-                </Hud>
-              </Link>
-            )
-          })}
-        </div>
+      </section>
+      <section aria-label="Mundos" className="mapa">
+        {secciones.map((s) => {
+          const r = resumir(partida, idsDeSeccion(s.id))
+          const actual = siguiente?.seccion.id === s.id
+          return (
+            <Link key={s.id} to={`/temario/${s.id}`} className={`mapa-mundo ${actual ? 'mapa-actual' : ''}`}>
+              <Planeta mundo={s.id} porcentaje={r.porcentaje} />
+              <b>{s.titulo}</b>
+              <span>{r.hechos} de {r.total}{partida.jefes[s.id] ? ' · 🏆' : ''}</span>
+            </Link>
+          )
+        })}
       </section>
     </div>
   )
 }
+
+const EstrellaSuelta = () => <span className="estrella-suelta"><EstrellasLogro ganadas={3} tamano={15} /></span>

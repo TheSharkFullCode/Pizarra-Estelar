@@ -21,13 +21,18 @@ export type AccionDom =
  * Cómo corrige el profesor. `ok` y `mal` son opcionales: si faltan, el evaluador
  * genera un mensaje por defecto. Nunca se corrige con IA: todo es determinista.
  */
-export type Comprobacion =
+export type Comprobacion = ReglaComprobacion & {
+  /** Lo que se lee en la lista de objetivos. Si falta, sale de la propia comprobación (lib/objetivos.ts). */
+  objetivo?: string
+}
+
+type ReglaComprobacion =
   // ---- JavaScript ----
   | { tipo: 'existeFuncion'; nombre: string; ok?: string; mal?: string }
   | { tipo: 'existeVariable'; nombre: string; declaradaCon?: 'const' | 'let'; ok?: string; mal?: string }
   | { tipo: 'usa'; que: string; ok?: string; mal?: string }          // texto/sintaxis que DEBE aparecer
   | { tipo: 'noUsa'; que: string; mal: string }                       // texto/sintaxis prohibida
-  | { tipo: 'test'; llamada: string; espera: unknown }                // igualdad profunda
+  | { tipo: 'test'; llamada: string; espera: unknown; mal?: string }                // igualdad profunda
   | { tipo: 'rango'; llamada: string; min: number; max: number; veces: number } // aleatorios
   | { tipo: 'valor'; variable: string; espera: unknown }              // valor final de una variable
   | { tipo: 'consola'; espera: string[] }                             // líneas exactas de console.log
@@ -38,6 +43,8 @@ export type Comprobacion =
   | { tipo: 'contenido'; ruta: string; espera: string }
   | { tipo: 'salida'; espera: string }                                // algo que la terminal ha mostrado en la sesión (contiene)
   | { tipo: 'comando'; patron: string; ok?: string; mal?: string }    // regex sobre el historial de comandos
+  | { tipo: 'abiertoEnCode'; ruta: string }                            // carpeta que se ha abierto con code .
+  | { tipo: 'noComando'; patron: string; ok: string; mal: string }     // comando que esta vez no se puede usar
   /**
    * Revisa el nombre usado en `npm create vite@latest <nombre>`:
    *  - `relacionadoCon`: el nombre debe contener AL MENOS una de estas raíces (sin tildes, sin mayúsculas).
@@ -48,6 +55,10 @@ export type Comprobacion =
   // ---- HTML / CSS (se pinta en un iframe sandbox) ----
   | { tipo: 'html'; selector: string; cantidad?: number; atributo?: string; valor?: string; texto?: string; ok?: string; mal?: string }
   | { tipo: 'css'; selector: string; propiedad: string; espera: string; ok?: string; mal?: string }
+  | { tipo: 'cssCentrado'; selector: string }                          // márgenes laterales iguales y mayores que 0
+  | { tipo: 'etiquetaDe'; selector: string }                           // el campo tiene un <label> que lo nombra (con for o envolviéndolo)
+  | { tipo: 'botonDice'; selector: string; texto: string }             // dentro de ese elemento, un botón (button o input submit) con ese texto
+  | { tipo: 'htmlContiene'; selector: string; textos: string[] }       // el texto de ese elemento contiene todos esos trozos
   // ---- DOM (htmlBase + JS del alumno + acciones) ----
   | { tipo: 'dom'; acciones: AccionDom[]; selector: string; texto?: string; valor?: string; ok?: string; mal?: string }
   // ---- React ----
@@ -72,21 +83,26 @@ export interface TarjetaTeoria {
   que: string             // máx. 3 frases
   sintaxis: string        // máx. 8 líneas
   errorTipico?: string    // 1 línea
+  fuente?: string         // página oficial de la que sale la definición
 }
 
 export interface Ejercicio {
   id: string
+  /** Nombre corto de la misión. */
+  titulo?: string
+  /** Cómo se hace, en frases cortas. */
+  pasos?: string[]
+  /** hueco = completar el ___ · error = arreglar un código que falla. Si falta, se escribe desde cero. */
+  modo?: 'hueco' | 'error'
   nivel: 1 | 2 | 3        // 1 = muy fácil, 3 = mini-reto
   lenguaje: Lenguaje
   enunciado: string       // 1–2 frases. Si se corrige por texto exacto, el enunciado lo dice.
   htmlBase?: string       // solo para 'dom' y 'css'
-  /** Solo React y proyectos: código que ya está escrito cuando empieza el ejercicio. */
+  /** Código que ya está escrito cuando empieza el ejercicio. */
   codigoInicial?: string
-  /** Solo React y proyectos: archivo en el que escribe el alumno (por defecto src/App.jsx). */
+  /** Solo React y proyectos: archivo en el que escribe el alumno (si falta, sale del lenguaje). */
   archivo?: string
-  /** Solo Modo Taller (React): pasos que el alumno marca. Si faltan, salen de las comprobaciones. */
-  pasosTaller?: string[]
-  /** Solo terminal: rutas que ya existen en /home/oscar al empezar (acaban en / si son carpetas). */
+  /** Solo terminal: rutas que ya existen en C:\\Users\\Oscar al empezar (acaban en / si son carpetas). */
   vfsInicial?: string[]
   pistas: string[]        // se muestran de una en una tras cada fallo
   comprobaciones: Comprobacion[]

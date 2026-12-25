@@ -31,12 +31,19 @@ function medir(iframe: HTMLIFrameElement, comprobaciones: Comprobacion[]): Resul
   const doc = iframe.contentDocument
   const vista = iframe.contentWindow
   return comprobaciones.map((c): ResultadoComprobacion => {
+    if (c.tipo === 'cssCentrado') {
+      const caja = doc?.querySelector(c.selector)
+      const estilo = caja && vista ? vista.getComputedStyle(caja) : null
+      const izquierda = parseFloat(estilo?.marginLeft ?? '0')
+      const ok = izquierda > 0 && Math.abs(izquierda - parseFloat(estilo?.marginRight ?? '0')) < 1
+      return { ok, texto: ok ? `${c.selector} está en el centro de la página` : `${c.selector} no está centrada en la página: revisa sus márgenes de los lados` }
+    }
     if (c.tipo !== 'css') return { ok: false, texto: `Comprobación ${c.tipo} no disponible en CSS` }
     const elemento = doc?.querySelector(c.selector)
     if (!elemento || !vista) return { ok: false, texto: `No encuentro ${c.selector}` }
     const actual = vista.getComputedStyle(elemento).getPropertyValue(c.propiedad).trim()
     return actual === c.espera
-      ? { ok: true, texto: c.ok ?? `${c.selector} → ${c.propiedad}: ${c.espera}` }
-      : { ok: false, texto: c.mal ?? `${c.selector} debería tener ${c.propiedad}: ${c.espera} (ahora: ${actual || 'nada'})` }
+      ? { ok: true, texto: c.ok ?? c.objetivo ?? `${c.propiedad} correcto en ${c.selector}` }
+      : { ok: false, texto: c.mal ?? `En ${c.selector}, ${c.propiedad} vale ahora «${actual || 'nada'}» y no es lo que se pide` }
   })
 }

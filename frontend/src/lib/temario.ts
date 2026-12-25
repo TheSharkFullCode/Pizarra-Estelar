@@ -1,9 +1,8 @@
 // Consultas sobre el temario: buscar ejercicios, su contexto, el siguiente y las tarjetas de teoría.
 import { secciones } from '../data/secciones'
-import type { Progreso } from '../types/progreso'
+import type { Partida } from '../types/partida'
 import type { Ejercicio, Seccion, TarjetaTeoria, Tema } from '../types/temario'
-import { debidosHoy } from './progreso'
-import { esTaller } from './taller'
+import { repasosPendientes } from './partida'
 
 export interface UbicacionEjercicio {
   ejercicio: Ejercicio
@@ -11,7 +10,6 @@ export interface UbicacionEjercicio {
   titulo: string         // tema o proyecto al que pertenece
   temaId?: string
   proyectoId?: string
-  paso?: { titulo: string; objetivo: string }
 }
 
 function indexar(): UbicacionEjercicio[] {
@@ -21,7 +19,7 @@ function indexar(): UbicacionEjercicio[] {
       for (const ejercicio of tema.ejercicios) lista.push({ ejercicio, seccion, titulo: tema.titulo, temaId: tema.id })
     }
     for (const proyecto of seccion.proyectos) for (const paso of proyecto.pasos) {
-      lista.push({ ejercicio: paso, seccion, titulo: proyecto.titulo, proyectoId: proyecto.id, paso: { titulo: paso.titulo, objetivo: paso.objetivo } })
+      lista.push({ ejercicio: paso, seccion, titulo: proyecto.titulo, proyectoId: proyecto.id })
     }
   }
   return lista
@@ -60,15 +58,14 @@ export function anteriorEjercicio(id: string): string | undefined {
   return i <= 0 ? undefined : ubicaciones[i - 1]?.ejercicio.id
 }
 
-/** Lenguajes que el profesor ya sabe corregir en la pizarra. React va en Modo Taller; DOM, en la siguiente fase. */
-const CORREGIBLES = new Set<Ejercicio['lenguaje']>(['terminal', 'html', 'css', 'js'])
-export const esCorregible = (e: Ejercicio): boolean => CORREGIBLES.has(e.lenguaje)
+/** Repasos de hoy que siguen existiendo en el temario. */
+export const repasosDeHoy = (p: Partida, ahora: Date): string[] => repasosPendientes(p, ahora).filter((id) => porId.has(id))
 
-/** Ejercicios del repaso de hoy que siguen existiendo en el temario. */
-export const repasosDeHoy = (p: Progreso, ahora: Date): string[] => debidosHoy(p, ahora).filter((id) => porId.has(id))
-
-/** Ids que se pueden hacer ya (pizarra corregida o Modo Taller), en orden, para "Continuar donde lo dejé". */
-export const idsCorregibles = (): string[] => ubicaciones.filter((u) => esCorregible(u.ejercicio) || esTaller(u.ejercicio)).map((u) => u.ejercicio.id)
-
+export const idsDeTodo = (): string[] => ubicaciones.map((u) => u.ejercicio.id)
 export const idsDeSeccion = (seccionId: string): string[] => ubicaciones.filter((u) => u.seccion.id === seccionId).map((u) => u.ejercicio.id)
 export const idsDeTema = (tema: Tema): string[] => tema.ejercicios.map((e) => e.id)
+/** Los ejercicios que van junto a este: su tema o su proyecto. */
+export const hermanosDe = (u: UbicacionEjercicio): string[] =>
+  ubicaciones.filter((x) => (u.temaId ? x.temaId === u.temaId : x.proyectoId === u.proyectoId)).map((x) => x.ejercicio.id)
+
+export const tituloDe = (e: Ejercicio): string => e.titulo ?? e.enunciado

@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { crearVfs, obtener, resolver, rutaTexto, HOME } from './vfs'
 
 describe('vfs', () => {
-  it('empieza en /home/oscar con las carpetas de siempre', () => {
+  it('empieza en C:\\Users\\Oscar con las carpetas de siempre', () => {
     const vfs = crearVfs()
-    expect(rutaTexto(vfs.cwd)).toBe('/home/oscar')
+    expect(rutaTexto(vfs.cwd)).toBe('C:\\Users\\Oscar')
     expect(obtener(vfs, [...HOME, 'Documentos'])?.tipo).toBe('carpeta')
   })
   it('crea las rutas iniciales del ejercicio, carpetas y archivos', () => {
@@ -13,9 +13,9 @@ describe('vfs', () => {
     expect(obtener(vfs, [...HOME, 'web', 'index.html'])?.tipo).toBe('archivo')
   })
   it('resuelve .., ~ y rutas absolutas', () => {
-    expect(resolver(HOME, '..')).toEqual(['home'])
-    expect(resolver(['tmp'], '~')).toEqual(HOME)
-    expect(resolver(HOME, '/etc/x')).toEqual(['etc', 'x'])
+    expect(resolver(HOME, '..')).toEqual(['C:', 'Users'])
+    expect(resolver(['C:', 'tmp'], '~')).toEqual(HOME)
+    expect(resolver(HOME, 'C:\\web\\x')).toEqual(['C:', 'web', 'x'])
     expect(resolver(HOME, './a/../b')).toEqual([...HOME, 'b'])
   })
 })

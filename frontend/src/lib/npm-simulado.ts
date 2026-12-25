@@ -2,26 +2,25 @@
 import { archivosPlantillaVite, FRAMEWORKS_VITE, PUERTO_VITE, VARIANTES_REACT } from '../data/plantilla-vite'
 import type { EstadoTerminal } from './terminal'
 import { sugerirNombre as aPaquete } from './nombre-proyecto'
-import { crearCarpeta, escribirArchivo, obtener, resolver } from './vfs'
+import { crearCarpeta, escribirArchivo, obtener, resolver, rutaTexto } from './vfs'
 
 export interface PreguntaVite { paso: 'framework' | 'variante'; nombre: string }
 
 export const VERSION_NPM = '10.9.0'
 const PAQUETES_INSTALADOS = 152
 
-
 function crearProyecto(estado: EstadoTerminal, nombre: string, conTypeScript: boolean): string[] {
   const carpeta = resolver(estado.vfs.cwd, nombre)
   if (obtener(estado.vfs, carpeta)) return [`La carpeta '${nombre}' ya existe.`]
-  crearCarpeta(estado.vfs, carpeta, true)
+  crearCarpeta(estado.vfs, carpeta, 'vale')
   for (const [ruta, contenido] of Object.entries(archivosPlantillaVite(aPaquete(nombre), conTypeScript))) {
     const partes = [...carpeta, ...ruta.split('/')]
-    crearCarpeta(estado.vfs, partes.slice(0, -1), true)
+    crearCarpeta(estado.vfs, partes.slice(0, -1), 'vale')
     escribirArchivo(estado.vfs, partes, contenido, 'reemplazar')
   }
   estado.proyectosCreados.push(nombre)
   const aviso = aPaquete(nombre) !== nombre ? [`◇ Package name: ${aPaquete(nombre)}  (npm solo acepta minúsculas y guiones)`] : []
-  return [...aviso, `Scaffolding project in /${carpeta.join('/')}...`, 'Done. Now run:', `  cd ${nombre}`, '  npm install', '  npm run dev']
+  return [...aviso, `Scaffolding project in ${rutaTexto(carpeta)}...`, 'Done. Now run:', `  cd ${nombre}`, '  npm install', '  npm run dev']
 }
 
 function crearConVite(estado: EstadoTerminal, args: string[]): string[] {
@@ -63,15 +62,15 @@ export function ejecutarNpm(estado: EstadoTerminal, args: string[]): string[] {
   if (orden === 'create' && (resto[0] ?? '').startsWith('vite')) return crearConVite(estado, resto)
   if (orden === 'install' || orden === 'i') {
     if (!enProyecto(estado)) return SIN_PACKAGE
-    crearCarpeta(estado.vfs, [...estado.vfs.cwd, 'node_modules'])
+    crearCarpeta(estado.vfs, [...estado.vfs.cwd, 'node_modules'], 'vale')
     return [`added ${PAQUETES_INSTALADOS} packages in 3s`]
   }
   if (orden === 'run') {
     if (!enProyecto(estado)) return SIN_PACKAGE
-    if (!obtener(estado.vfs, [...estado.vfs.cwd, 'node_modules'])) return ['sh: vite: not found', 'Te falta instalar los paquetes: npm install']
+    if (!obtener(estado.vfs, [...estado.vfs.cwd, 'node_modules'])) return ["'vite' no se reconoce como un comando interno o externo.", 'Te falta instalar los paquetes: npm install']
     if (resto[0] === 'dev') return ['VITE v8.4.1  ready in 412 ms', `➜  Local:   http://localhost:${PUERTO_VITE}/`]
     if (resto[0] === 'build') {
-      crearCarpeta(estado.vfs, [...estado.vfs.cwd, 'dist'])
+      crearCarpeta(estado.vfs, [...estado.vfs.cwd, 'dist'], 'vale')
       return ['vite v8.4.1 building for production...', '✓ built in 1.2s']
     }
     return [`npm error Missing script: "${resto[0] ?? ''}"`]

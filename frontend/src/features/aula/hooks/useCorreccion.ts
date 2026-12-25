@@ -1,65 +1,65 @@
-// Intentos, corrección y Modo Profesor de un ejercicio, y su efecto en el progreso.
+// Corrección de una misión: fallos, resultados, pistas, clase del profesor y lo que se apunta en la partida.
 import { useState } from 'react'
 import { MAX_INTENTOS, TEXTOS } from '../../../data/textos'
-import { esCorregible } from '../../../lib/temario'
-import { useJuego } from '../../../store/juegoStore'
-import { useProgreso } from '../../../store/progresoStore'
+import { usePartida } from '../../../store/partidaStore'
 import type { ResultadoComprobacion } from '../../../types/evaluacion'
+import type { Estrellas } from '../../../types/partida'
 import type { Ejercicio } from '../../../types/temario'
+import { estrellasDe } from '../../../lib/partida'
 import { evaluarEjercicio, type EntregaAlumno } from '../../evaluador/services/evaluarEjercicio'
 
 export type Fase = 'escribiendo' | 'corrigiendo' | 'aprobado'
 
-export function useCorreccion(ejercicio: Ejercicio) {
-  const acertar = useProgreso((s) => s.acertar)
-  const pedirAyuda = useProgreso((s) => s.pedirAyuda)
-  const registrarJuego = useJuego((s) => s.registrar)
-  const fallarJuego = useJuego((s) => s.fallar)
-  const [intentos, setIntentos] = useState(0)
-  const [resultados, setResultados] = useState<ResultadoComprobacion[]>([])
+interface Ayudas { fallos: number; pistas: number; ayuda: boolean }
+
+export function useCorreccion(ejercicio: Ejercicio, previas: Ayudas, alFallar?: () => void) {
+  const acertar = usePartida((s) => s.acertar)
+  const fallarPartida = usePartida((s) => s.fallar)
   const [fase, setFase] = useState<Fase>('escribiendo')
-  const [modoProfesor, setModoProfesor] = useState(false)
-  const [usoAyuda, setUsoAyuda] = useState(false)
-  const corregible = esCorregible(ejercicio)
+  const [resultados, setResultados] = useState<ResultadoComprobacion[]>([])
+  const [fallos, setFallos] = useState(previas.fallos)
+  const [pistas, setPistas] = useState(previas.pistas)
+  const [ayuda, setAyuda] = useState(previas.ayuda)
+  const [clase, setClase] = useState(false)
+  const [estrellas, setEstrellas] = useState<Estrellas | null>(null)
 
-  const abrirProfesor = () => {
-    setModoProfesor(true)
-    setUsoAyuda(true)
-    if (corregible) pedirAyuda(ejercicio.id)
-  }
+  const abrirClase = () => { setClase(true); setAyuda(true) }
 
-  const registrarFallo = () => {
-    setFase('escribiendo')
-    setIntentos(intentos + 1)
-    fallarJuego()
-    if (intentos + 1 >= MAX_INTENTOS) abrirProfesor()
-  }
-
-  const entregar = async (entrega: EntregaAlumno, pistasPedidas = 0) => {
-    if (fase !== 'escribiendo' || !corregible) return
+  const comprobar = async (entrega: EntregaAlumno) => {
+    if (fase !== 'escribiendo') return
     setFase('corrigiendo')
     try {
       const r = await evaluarEjercicio(ejercicio, entrega)
       setResultados(r)
+      // Dejar un hueco sin rellenar o no escribir nada no es un fallo: solo se avisa.
+      if (r.some((x) => x.aviso)) return setFase('escribiendo')
       if (r.length > 0 && r.every((x) => x.ok)) {
-        // Se lee ANTES de acertar: después ya no estaría en el repaso.
-        const esRepaso = useProgreso.getState().progreso.ejercicios[ejercicio.id]?.estado === 'repaso'
+        const resultado = { id: ejercicio.id, nivel: ejercicio.nivel, fallos, pistas, ayuda }
+        setEstrellas(estrellasDe(resultado))
         setFase('aprobado')
-        acertar(ejercicio.id, !usoAyuda)
-        registrarJuego({ id: ejercicio.id, nivel: ejercicio.nivel, intentos, pistas: pistasPedidas, ayuda: usoAyuda, esRepaso })
-      } else registrarFallo()
+        return acertar(resultado)
+      }
+      setFase('escribiendo')
+      setFallos(fallos + 1)
+      fallarPartida()
+      alFallar?.()
+      if ((fallos + 1) % MAX_INTENTOS === 0 && !alFallar) abrirClase()
     } catch {
-      // Un fallo del corrector no cuenta como intento del alumno.
-      setResultados([{ ok: false, texto: TEXTOS.errorCorrector }])
+      setResultados([{ ok: false, texto: TEXTOS.errorCorrector, general: true }])
       setFase('escribiendo')
     }
   }
 
-  const volverAIntentar = () => {
-    setModoProfesor(false)
-    setIntentos(0)
-    setResultados([])
+  const repetir = () => {
+    setFase('escribiendo'); setResultados([]); setFallos(0); setPistas(0); setAyuda(false); setEstrellas(null)
   }
 
-  return { intentos, resultados, fase, modoProfesor, usoAyuda, corregible, entregar, abrirProfesor, volverAIntentar }
+  return {
+    fase, resultados, fallos, pistas, ayuda, clase, estrellas, comprobar, abrirClase, repetir,
+    cerrarClase: () => setClase(false),
+    limpiarMarcas: () => setResultados((r) => (r.length ? [] : r)),
+    pistasVistas: ejercicio.pistas.slice(0, pistas),
+    quedanPistas: pistas < ejercicio.pistas.length,
+    pedirPista: () => setPistas((n) => Math.min(n + 1, ejercicio.pistas.length)),
+  }
 }

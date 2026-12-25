@@ -6,8 +6,11 @@
   --radio: 12px;
   --radio-panel: 22px;
   --transicion: 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  --ancho-max: 1360px;
-  --tamano-pizarra: 1.0625rem;
+  --ancho-max: 1080px;
+  --tamano-codigo: 0.9375rem;
+  --alto-cabecera: 3.5rem;
+  --linea-activa: color-mix(in srgb, var(--acento) 7%, transparent);
+  --seleccion: color-mix(in srgb, var(--acento) 26%, transparent);
   --tamano-mensaje: 0.9375rem;
   --tamano-pequeno: 0.6875rem;
   --espaciado-letras: 0.04em;
@@ -23,6 +26,9 @@
   --espacio-7: 48px;
 
   /* Colores fijos de la marca (iguales en los dos modos) */
+  --ilustracion-fondo: #070b1f; /* las ilustraciones son oscuras en los dos modos */
+  --ilustracion-texto: #ffffff;
+  --ilustracion-suave: #d3dcf5;
   --cian: #38e1ff;
   --azul: #3b82f6;
   --violeta: #8b5cf6;
@@ -41,6 +47,9 @@
 }
 
 [data-modo='noche'] {
+  --fondo-menu: #0d1533;
+  --fondo-panel-aula: rgba(10, 16, 40, 0.97);
+  --oro-borde: #f59e0b;
   --texto-sobre-neon: #050816;
   --texto-boton: #050816;
   --degradado-boton: linear-gradient(90deg, var(--cian), var(--azul) 50%, var(--violeta));
@@ -96,6 +105,9 @@
 }
 
 [data-modo='dia'] {
+  --fondo-menu: #ffffff;
+  --fondo-panel-aula: rgba(255, 255, 255, 0.98);
+  --oro-borde: #b45309;
   /* Modo día "cuaderno": fondo casi blanco, cuadrícula muy suave y textos oscuros con buen contraste. */
   --texto: #1f2340;
   --texto-fuerte: #1e1b4b;
