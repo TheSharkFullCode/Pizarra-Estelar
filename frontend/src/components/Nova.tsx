@@ -1,4 +1,5 @@
 // Nova, el robot profesor. Cambia de cara según lo que pasa. Usa su ilustración si está; si no, este dibujo.
+import { IMAGENES_LISTAS } from '../data/imagenes'
 import { Ilustracion } from './Ilustracion'
 
 export type AnimoNova = 'saluda' | 'explica' | 'pista' | 'animo' | 'celebra' | 'duerme'
@@ -14,7 +15,7 @@ const BOCA: Record<AnimoNova, string> = {
 export function Nova({ animo, tamano = 64 }: { animo: AnimoNova; tamano?: number }) {
   return (
     <span className={`nova nova-${animo}`} style={{ width: tamano, height: tamano }} aria-hidden="true">
-      <Ilustracion nombre={`profesor-${animo}`} className="h-full w-full object-contain" sustituto={
+      <Ilustracion nombre={IMAGENES_LISTAS.has(`profesor-${animo}`) ? `profesor-${animo}` : 'profesor-saluda'} className="h-full w-full object-contain" sustituto={
         <svg viewBox="0 0 64 64" width="100%" height="100%" fill="none">
           <path d="M32 14V7" stroke="var(--violeta)" strokeWidth="3" strokeLinecap="round" />
           <circle cx="32" cy="5.5" r="4" fill="var(--oro)" />

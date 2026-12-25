@@ -41,6 +41,7 @@
 .escena { position: relative; isolation: isolate; overflow: hidden; display: flex; flex: 1; min-height: 0; }
 .escena-fondo { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .escena-fondo > * { position: absolute; }
+.escena-fondo > img { inset: 0; }
 .escena-contenido { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
 .escena-delante { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .escena-susto .aula { animation: temblar 0.5s ease-in-out; }

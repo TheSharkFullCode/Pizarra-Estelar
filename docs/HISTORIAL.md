@@ -35,3 +35,4 @@
 | 2026-12-08 | V2 | 🚀 v2 Modo Juego fusionada en main |
 | 2026-12-25 | T-27 | 🚀 v3: mapa de cinco mundos, aula tipo VS Code (editor, terminal PowerShell, consola y página en vivo), 138 enunciados reescritos como misiones y 69 nuevas, DOM y React corregidos de verdad, estrellas, jefes y una sola partida en Supabase. Corregido: term-05, term-06 y js-29 no se podían aprobar; respuestas buenas que suspendían y malas que aprobaban; el código se borraba al tercer fallo; la XP no subía a la nube |
 | 2026-12-25 | T-10, T-11, T-12 | ✅ Cerrados con la v3: racha y XP a la vista, código aislado de la red y corrector de DOM |
+| 2026-12-25 | T-28 | 🎨 70 ilustraciones colocadas (mundos, temas, fondos, rangos, jefes, Nova y pantallas), sin fondo verde y en .webp. Test: cada nombre apuntado tiene su archivo |

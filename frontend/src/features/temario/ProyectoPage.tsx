@@ -21,7 +21,7 @@ export default function ProyectoPage() {
         <div className="flex min-w-0 flex-1 flex-col gap-1"><Link to="/temario/react" className="volver-tema">← React</Link><h1>{proyecto.emoji} {proyecto.titulo}</h1></div>
         {siguiente ? <Link to={`/aula/${siguiente}`} className="boton-neon px-6 py-2.5 font-bold no-underline">▶ Jugar</Link> : null}
       </header>
-      <div className="nova-caja"><Nova animo="explica" tamano={60} /><p>{proyecto.sugerenciaProfesor}</p></div>
+      <div className="nova-caja"><Nova animo="explica" tamano={90} /><p>{proyecto.sugerenciaProfesor}</p></div>
       <ListaMisiones ejercicios={proyecto.pasos} />
     </div>
   )
