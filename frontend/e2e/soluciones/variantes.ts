@@ -1,5 +1,8 @@
 // Otras respuestas correctas que tienen que aprobar y respuestas incorrectas que no.
 export const TAMBIEN_VALEN: [string, string, string][] = [
+  ["html-13", "el pie, antes de la imagen", "<figure>\n<figcaption>Mi profesor</figcaption>\n<img alt=\"Nova\" src=\"./nova.webp\">\n</figure>"],
+  ["html-20", "el select dentro del label", "<label>Ciudad <select name='ciudad'><option>Madrid<option>León<option>Managua</select></label>"],
+  ["html-24", "con source", "<video width=\"400\" controls=\"controls\"><source src=\"viaje.mp4\"></video>"],
   [
     "js-37",
     "llaves pegadas y al revés",
@@ -43,6 +46,12 @@ export const TAMBIEN_VALEN: [string, string, string][] = [
 ]
 
 export const NO_VALEN: [string, string, string][] = [
+  ["html-08", "lista numerada", "<ol>\n<li>Pan</li>\n<li>Leche</li>\n<li>Huevos</li>\n</ol>"],
+  ["html-10", "la segunda lista, fuera del li", "<ul>\n<li>Fruta</li>\n<ul>\n<li>Manzana</li>\n<li>Pera</li>\n</ul>\n</ul>"],
+  ["html-12", "con px", "<img src=\"planeta.webp\" alt=\"Un planeta\" width=\"200px\" height=\"200px\">"],
+  ["html-16", "sin thead", "<table>\n<tbody>\n<tr><th>Carrera</th><th>Euros</th></tr>\n</tbody>\n<tbody>\n<tr><td>Atocha</td><td>12</td></tr>\n<tr><td>Barajas</td><td>30</td></tr>\n</tbody>\n</table>"],
+  ["html-21", "cada radio con su name", "<input type=\"radio\" name=\"turno\" value=\"manana\"> Mañana\n<input type=\"radio\" name=\"turno2\" value=\"tarde\"> Tarde"],
+  ["html-25", "sin tipo", "<video controls>\n<source src=\"viaje.webm\">\n<source src=\"viaje.mp4\" type=\"video/mp4\">\n</video>"],
   [
     "css-05",
     "sin display flex",

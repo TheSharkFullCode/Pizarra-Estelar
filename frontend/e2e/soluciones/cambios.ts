@@ -34,6 +34,12 @@ export const CAMBIOS: Record<string, [string, string][]> = {
       "useState(() => JSON.parse(localStorage.getItem(\"tareas\")) ?? [\n    { id: 1, texto: \"Comprar pan\", hecha: false },\n    { id: 2, texto: \"Estudiar React\", hecha: false },\n  ])\n  useEffect(() => {\n    localStorage.setItem(\"tareas\", JSON.stringify(tareas))\n  }, [tareas])"
     ]
   ],
+  "e-html-4": [["<ul>", "<ol>"], ["</ul>", "</ol>"]],
+  "e-html-5": [["atl", "alt"]],
+  "e-html-6": [["<p>2 €</p>", "<td>2 €</td>"]],
+  "e-html-7": [["<main>\n  <p>León, 2026</p>\n</main>", "<footer>\n  <p>León, 2026</p>\n</footer>"]],
+  "e-html-8": [["<input id=\"mensaje\" name=\"mensaje\">", "<textarea id=\"mensaje\" name=\"mensaje\"></textarea>"]],
+  "e-html-9": [["scr", "src"]],
   "e-html-1": [
     [
       "Recetas",
@@ -254,6 +260,12 @@ export const CAMBIOS: Record<string, [string, string][]> = {
 
 export const HUECOS: Record<string, string> = {
   "h-html-1": "body",
+  "h-html-4": "li",
+  "h-html-5": "src",
+  "h-html-6": "th",
+  "h-html-7": "header",
+  "h-html-8": "option",
+  "h-html-9": "controls",
   "h-html-2": "href",
   "h-html-3": "calle",
   "h-css-1": ".aviso",

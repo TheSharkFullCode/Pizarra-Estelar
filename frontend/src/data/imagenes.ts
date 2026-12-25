@@ -2,11 +2,15 @@
 // Mientras una no esté, su sitio lo ocupa un dibujo propio.
 export const IMAGENES_LISTAS = new Set<string>([
   'error-perdido',
+  'escena-aurora',
   'escena-bosque',
+  'escena-cumbres',
   'escena-estrellas',
+  'escena-lunas',
   'escena-oceano',
   'escena-ojos',
   'escena-playa',
+  'escena-tunel',
   'jefe-html',
   'jefe-terminal',
   'mundo-css',

@@ -1,9 +1,11 @@
 // Pinta la página mientras se escribe. HTML y CSS, sin scripts; DOM y React, en el iframe aislado.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { enEspanol } from '../../../lib/errores-es'
+import { ponerFotos } from '../../../lib/fotos-previa'
 import { prepararParaMarco } from '../../../lib/proteger-bucles'
 import type { Ejercicio } from '../../../types/temario'
 import { paginaDelMarco, PERMISOS_MARCO } from '../../evaluador/services/marco'
+import { useFotos } from '../hooks/useFotos'
 
 const ESPERA_MS = 450
 
@@ -19,7 +21,8 @@ function useConRetraso(valor: string): string {
 const base = (cabeza: string, cuerpo: string) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><style>body{font:15px/1.5 system-ui,sans-serif}</style>${cabeza}</head><body>${cuerpo}</body></html>`
 
 function Estatica({ ejercicio, codigo }: { ejercicio: Ejercicio; codigo: string }) {
-  const pagina = ejercicio.lenguaje === 'css' ? base(`<style>${codigo.replace(/<\/style/gi, '')}</style>`, ejercicio.htmlBase ?? '') : base('', codigo)
+  const fotos = useFotos(codigo)
+  const pagina = ejercicio.lenguaje === 'css' ? base(`<style>${codigo.replace(/<\/style/gi, '')}</style>`, ejercicio.htmlBase ?? '') : base('', ponerFotos(codigo, fotos))
   return <iframe title="Vista previa" sandbox="" srcDoc={pagina} className="marco-previa" />
 }
 

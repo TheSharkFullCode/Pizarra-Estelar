@@ -6,6 +6,7 @@
 import type { Ejercicio, Modulo, Proyecto, Seccion } from '../types/temario'
 import { calentar, type Calentamientos } from './calentamientos/calentar'
 import { calentamientosCss, calentamientosHtml } from './calentamientos/html-css'
+import { calentamientosHtmlContenido } from './calentamientos/html-contenido'
 import { calentamientosDom, calentamientosJs } from './calentamientos/js'
 import { calentamientosReact } from './calentamientos/react'
 import { misionesJs } from './misiones/js'
@@ -15,6 +16,8 @@ import { misionesTerminalHtmlCss } from './misiones/terminal-html-css'
 import { terminalBasico } from './terminal/01-moverse-y-crear'
 import { terminalVite } from './terminal/02-proyectos-vite'
 import { htmlBasico } from './html/01-html'
+import { htmlContenido } from './html/02-contenido'
+import { htmlPagina } from './html/03-pagina'
 import { cssBasico } from './css/01-css'
 import { jsFundamentos } from './js/01-fundamentos'
 import { jsControl } from './js/02-control'
@@ -59,8 +62,8 @@ export const secciones: Seccion[] = [
   },
   {
     id: 'html', titulo: 'HTML', emoji: '🧱',
-    descripcion: 'La estructura de una página: textos, enlaces y formularios.',
-    modulos: preparar([htmlBasico], calentamientosHtml),
+    descripcion: 'La estructura de una página: textos, listas, imágenes, tablas, formularios y vídeo.',
+    modulos: preparar([htmlBasico, htmlContenido, htmlPagina], { ...calentamientosHtml, ...calentamientosHtmlContenido }),
     proyectos: [],
   },
   {
