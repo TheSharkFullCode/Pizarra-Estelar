@@ -1,8 +1,8 @@
-# 🎨 Imágenes que faltan en Pizarra Estelar
+# 🎨 Imágenes propias para Pizarra Estelar (opcional)
 
 <p align="center">🚀 &nbsp; 🤖 &nbsp; 🪐 &nbsp; 🏆 &nbsp; 👾 &nbsp; ✨</p>
 
-**70 de 84 ya están colocadas** en `frontend/public/img/`, más 4 fondos de Oscar. Faltan **14**. Mientras, su sitio lo ocupa un dibujo propio.
+**La web está completa: ningún hueco vacío.** Estos 14 sitios usan una imagen repetida, un cambio de color o un dibujo. Si algún día quieres una propia para cada uno, aquí está el encargo.
 
 ## ▶️ Oscar: solo esto
 
@@ -37,7 +37,7 @@ Cuando termine, dile a NEXUS: **«imágenes listas»**.
 
 ---
 
-## 🖼️ Las 14 que faltan
+## 🖼️ Las 14 que se pueden cambiar
 
 | Archivo | Formato | Qué muestra |
 |---|---|---|
@@ -54,6 +54,6 @@ Cuando termine, dile a NEXUS: **«imágenes listas»**.
 | `tema-html-multimedia.png` | 🖼️ | Cabina de cine espacial: una pantalla con un planeta, un altavoz que suelta ondas de luz y botones de reproducir y pausa |
 | `jefe-css.png` | ✂️ | Monstruo de pintura magenta y azul, con brochas en lugar de brazos |
 | `jefe-js.png` | ✂️ | Robot dorado con engranajes sueltos y rayos, atrapado en su propio bucle |
-| `jefe-react.png` | ✂️ | Hidra cian de varias cabezas idénticas, formada por módulos hexagonales |
+| `jefe-react.png` | ✂️ | Kraken turquesa de muchos tentáculos, formado por módulos hexagonales |
 
 <p align="center">Hecho por <b>Oscar Rodríguez</b></p>

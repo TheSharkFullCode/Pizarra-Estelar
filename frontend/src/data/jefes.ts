@@ -6,5 +6,5 @@ export const JEFES: Record<Seccion['id'], { nombre: string; emoji: string }> = {
   html: { nombre: 'El gólem mal encajado', emoji: '🗿' },
   css: { nombre: 'El monstruo de la pintura', emoji: '👹' },
   js: { nombre: 'El robot atrapado en su bucle', emoji: '🤖' },
-  react: { nombre: 'La hidra de los componentes', emoji: '🐉' },
+  react: { nombre: 'El kraken de los componentes', emoji: '🦑' },
 }
