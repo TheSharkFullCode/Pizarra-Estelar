@@ -201,8 +201,13 @@ body {
 .tarjeta-login .nova { align-self: center; }
 
 @media (max-width: 900px) {
-  .cabecera { flex-wrap: wrap; gap: 0.4rem 0.75rem; padding: 0.5rem 0.9rem; }
-  .cabecera nav { order: 3; width: 100%; }
+  .cabecera { flex-wrap: wrap; gap: 0.4rem; padding: 0.5rem 0.9rem; }
+  /* Dos líneas: marca, rango y ajustes arriba; secciones, racha y combo abajo. */
+  .jugador { display: contents; }
+  .jugador-emblema { margin-left: auto; }
+  .cabecera > :last-child { order: 1; }
+  .cabecera nav { order: 2; flex: 1 0 60%; }
+  .cabecera .jugador-chip { order: 3; font-size: 0.8125rem; padding-inline: 0.45rem; }
   .jugador-rango { min-width: 0; }
   .jugador-barra, .jugador-rango b { display: none; }
 }

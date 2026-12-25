@@ -9,3 +9,4 @@ playwright-report
 *.tgz
 desktop.ini
 imagenes-nuevas/
+frontend/public/new-img/

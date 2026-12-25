@@ -75,7 +75,7 @@ export function PanelMision({ ubicacion, mision, sinAyudas = false }: PanelProps
       ) : null}
       <Objetivos mision={mision} />
       <div className="nova-caja">
-        <Nova animo={nova.animo} tamano={52} />
+        <Nova animo={nova.animo} tamano={78} />
         <p role="status">{nova.texto}</p>
       </div>
       {sinAyudas || mision.fase === 'aprobado' ? null : (

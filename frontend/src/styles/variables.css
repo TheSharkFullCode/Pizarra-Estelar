@@ -26,6 +26,9 @@
   --espacio-7: 48px;
 
   /* Colores fijos de la marca (iguales en los dos modos) */
+  --ilustracion-fondo: #070b1f; /* las ilustraciones son oscuras en los dos modos */
+  --ilustracion-texto: #ffffff;
+  --ilustracion-suave: #d3dcf5;
   --cian: #38e1ff;
   --azul: #3b82f6;
   --violeta: #8b5cf6;

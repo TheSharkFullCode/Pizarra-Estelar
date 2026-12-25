@@ -17,7 +17,7 @@ export function ClaseProfesor({ ejercicio, alCerrar }: { ejercicio: Ejercicio; a
   return (
     <dialog ref={ventana} onClose={alCerrar} className="clase" aria-label="Clase de Nova">
       <div className="flex items-center gap-3">
-        <Nova animo="explica" tamano={56} />
+        <Nova animo="explica" tamano={84} />
         <div className="flex-1"><h2 className="m-0 font-titulo text-lg font-bold text-fuerte">{tarjeta ? 'Un repaso rápido' : 'Mira cómo lo hago yo'}</h2>
           <p className="m-0 text-sm text-suave">{tarjeta ? `Parte ${paso + 1} de ${total}` : 'Se parece a tu misión, pero no es la solución.'}</p></div>
         <button type="button" onClick={() => ventana.current?.close()} className="boton-mini" aria-label="Cerrar la clase">✕</button>

@@ -1,6 +1,7 @@
 // Pantalla de entrada: email y contraseña (login cerrado, sin registro).
 import { useState, type FormEvent } from 'react'
 import { Boton } from '../../components/Boton'
+import { Ilustracion } from '../../components/Ilustracion'
 import { Nova } from '../../components/Nova'
 import { TEXTOS } from '../../data/textos'
 import { iniciarSesion } from './services/auth'
@@ -24,7 +25,7 @@ export function LoginPage() {
   return (
     <div className="mx-auto mt-6 w-full max-w-md">
       <div className="tarjeta-login">
-        <Nova animo="saluda" tamano={88} />
+        <Ilustracion nombre="portada-login" className="w-full rounded-2xl" sustituto={<Nova animo="saluda" tamano={88} />} />
         <h1 className="m-0 font-titulo text-2xl text-fuerte">{TEXTOS.loginTitulo}</h1>
         <p className="m-0 text-suave">{TEXTOS.loginTexto}</p>
         <form onSubmit={(e) => void entrar(e)} noValidate className="flex flex-col gap-4">
