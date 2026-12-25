@@ -6,7 +6,7 @@
 
 ## ✨ Qué tiene
 - 🗺️ **Un mapa con cinco mundos:** Terminal, HTML, CSS, JavaScript y React.
-- 🎯 **207 misiones**, de menos a más, y dos proyectos completos.
+- 🎯 **237 misiones**, de menos a más, y dos proyectos completos.
 - 🧑‍💻 **Un aula como VS Code:** editor de verdad, terminal PowerShell y la página en vivo.
 - ⭐ **Estrellas, XP, rangos, racha y combos.**
 - 👾 **Un jefe al final de cada mundo** y un reto relámpago.

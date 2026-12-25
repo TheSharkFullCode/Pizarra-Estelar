@@ -199,5 +199,5 @@ test('dos pestañas: lo que haces en una no borra lo de la otra', async ({ conte
   await escribirComandos(otra, ['cd Documentos'])
   expect((await comprobar(otra)).aprobado).toBe(true)
   await otra.goto('/')
-  await expect(otra.locator('.portada-cifras')).toContainText('2 de 207')
+  await expect(otra.locator('.portada-cifras')).toContainText('2 de 237')
 })

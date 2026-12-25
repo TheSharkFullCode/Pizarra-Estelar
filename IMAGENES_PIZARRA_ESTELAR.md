@@ -2,13 +2,13 @@
 
 <p align="center">🚀 &nbsp; 🤖 &nbsp; 🪐 &nbsp; 🏆 &nbsp; 👾 &nbsp; ✨</p>
 
-**70 de 78 ya están colocadas** en `frontend/public/img/`. Faltan **8**. Mientras, su sitio lo ocupa un dibujo propio.
+**70 de 84 ya están colocadas** en `frontend/public/img/`, más 4 fondos de Oscar. Faltan **14**. Mientras, su sitio lo ocupa un dibujo propio.
 
 ## ▶️ Oscar: solo esto
 
 Abre la carpeta `Pizarra-Estelar` en Antigravity y pega este mensaje:
 
-> Lee `IMAGENES_PIZARRA_ESTELAR.md` y genera con Nano Banana las 8 imágenes, de un tirón. Guarda cada una como PNG en `imagenes-nuevas/`, con el nombre exacto de la tabla. No toques código, no hagas commits y no pares a preguntarme.
+> Lee `IMAGENES_PIZARRA_ESTELAR.md` y genera con Nano Banana las 14 imágenes, de un tirón. Guarda cada una como PNG en `imagenes-nuevas/`, con el nombre exacto de la tabla. No toques código, no hagas commits y no pares a preguntarme.
 
 Cuando termine, dile a NEXUS: **«imágenes listas»**.
 
@@ -37,7 +37,7 @@ Cuando termine, dile a NEXUS: **«imágenes listas»**.
 
 ---
 
-## 🖼️ Las 8 que faltan
+## 🖼️ Las 14 que faltan
 
 | Archivo | Formato | Qué muestra |
 |---|---|---|
@@ -46,6 +46,12 @@ Cuando termine, dile a NEXUS: **«imágenes listas»**.
 | `rango-domador-css.png` | ✂️ | Medalla redonda de metal, con el motivo en relieve. Marco de plata con esmalte magenta. Dragón pequeño hecho de pintura de colores |
 | `rango-mago-js.png` | ✂️ | Medalla redonda de metal, con el motivo en relieve. Marco de oro. Sombrero de mago con un rayo dorado |
 | `tema-terminal-moverse.png` | 🖼️ | Edificio-carpeta visto en corte, con habitaciones dentro de habitaciones; una luz marca la habitación donde está Nova y una escalera sube a la de arriba |
+| `tema-html-listas.png` | 🖼️ | Tablón holográfico con cápsulas de luz colgadas en fila, unas con un punto y otras en escalera; Nova coloca la última |
+| `tema-html-imagenes.png` | 🖼️ | Nova cuelga un cuadro luminoso con un paisaje de planetas en la pared de una galería espacial |
+| `tema-html-tablas.png` | 🖼️ | Estantería de casillas iguales en filas y columnas, cada una con una gema; la fila de arriba brilla más |
+| `tema-html-partes.png` | 🖼️ | Nave vista de frente en corte: tejado con antena, panel de botones, sala grande en el centro y base con motores, cada parte de un color |
+| `tema-html-campos.png` | 🖼️ | Panel de mandos con un desplegable abierto, dos botones redondos (uno encendido), un calendario y una hoja grande |
+| `tema-html-multimedia.png` | 🖼️ | Cabina de cine espacial: una pantalla con un planeta, un altavoz que suelta ondas de luz y botones de reproducir y pausa |
 | `jefe-css.png` | ✂️ | Monstruo de pintura magenta y azul, con brochas en lugar de brazos |
 | `jefe-js.png` | ✂️ | Robot dorado con engranajes sueltos y rayos, atrapado en su propio bucle |
 | `jefe-react.png` | ✂️ | Hidra cian de varias cabezas idénticas, formada por módulos hexagonales |

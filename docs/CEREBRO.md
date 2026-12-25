@@ -2,7 +2,7 @@
 <p align="center">🚀   🎓   🐸👑   🪝   🏆   ✨</p>
 
 ## 📍 Estado
-v3.0 (25/12/2026), rama `v3-juego`: mapa de cinco mundos, aula tipo VS Code, terminal PowerShell, 207 misiones con pasos y objetivos, DOM y React corregidos en un iframe aislado, estrellas, jefes y una sola partida en Supabase (`pizarra_partida`). 70 de las 78 ilustraciones están colocadas; las 8 que faltan llevan un dibujo propio.
+v3.0 (25/12/2026), rama `v3-juego`: mapa de cinco mundos, aula tipo VS Code, terminal PowerShell, 237 misiones con pasos y objetivos, DOM y React corregidos en un iframe aislado, estrellas, jefes y una sola partida en Supabase (`pizarra_partida`). 70 de las 84 ilustraciones están colocadas; las 14 que faltan llevan un dibujo propio.
 
 ## ✨ Qué es
 Juego para aprender a escribir código con misiones pequeñas: rellenar un hueco, arreglar un fallo o escribir desde cero. Nova, el robot profesor, da pistas y clases cortas.
@@ -84,7 +84,7 @@ Rutas relativas a `frontend/src/`.
 | 2026-12-07 | Rutas: `/aula/:ejercicioId` con id único (no módulo/tema/ejercicio) | Más corto y no cambia si se reordena el temario |
 
 ## 🎫 Tickets abiertos
-- T-28 · 🎨 · Colocar las 8 ilustraciones que faltan (`IMAGENES_PIZARRA_ESTELAR.md`) · public/img · data/imagenes.ts · todas las pantallas · 🛠️ · cada una en su sitio y en .webp
+- T-28 · 🎨 · Colocar las 14 ilustraciones que faltan (`IMAGENES_PIZARRA_ESTELAR.md`) · public/img · data/imagenes.ts · todas las pantallas · 🛠️ · cada una en su sitio y en .webp
 - T-29 · 📝 · Fuente oficial en todas las tarjetas de teoría (ahora solo Terminal) · data/** · Tema y clase · 🛠️
 - T-14 · 🔐 · Backend Node con cookies httpOnly para la sesión (opcional, ver ADR-004) · backend/ · 🛠️
 

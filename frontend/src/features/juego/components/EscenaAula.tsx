@@ -13,7 +13,8 @@ import { Oceano } from '../escenas/Oceano'
 import { Ojos } from '../escenas/Ojos'
 import { Playa } from '../escenas/Playa'
 
-const FONDOS: Record<EscenaId, () => ReactNode> = {
+/** Dibujo de cada escena si falta su ilustración. Sin dibujo propio, las estrellas. */
+const FONDOS: Partial<Record<EscenaId, () => ReactNode>> = {
   estrellas: Estrellas, playa: Playa, ojos: Ojos, manos: MarcoManos, oceano: Oceano, bosque: Bosque,
 }
 
@@ -29,7 +30,7 @@ export function EscenaAula({ temaClave, fiesta = false, fallos = 0, children }: 
   const eleccion = useAjustes((s) => s.escena)
   const completados = usePartida((s) => Object.keys(s.partida.logros).length)
   const id = elegirEscena(eleccion, temaClave, completados)
-  const Fondo = FONDOS[id]
+  const Fondo = FONDOS[id] ?? Estrellas
   const nombre = ESCENAS.find((e) => e.id === id)?.nombre ?? id
   const ref = useRef<HTMLElement>(null)
 

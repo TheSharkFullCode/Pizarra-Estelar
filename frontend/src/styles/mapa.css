@@ -46,9 +46,9 @@
 /* Camino con curvas: cada parada se desvía un poco de la anterior. */
 .camino { display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem; margin: 0; padding: 0.25rem 0 0.25rem 5.5rem; list-style: none; }
 .camino li { position: relative; transform: translateX(var(--desvio)); }
-.camino li:not(:last-child)::after { content: ''; position: absolute; left: 2.7rem; top: 6.1rem; height: 1.1rem; border-left: 4px dotted var(--borde-chip); }
+.camino li:not(:last-child)::after { content: ''; position: absolute; left: 59px; top: 130px; height: 1.1rem; border-left: 4px dotted var(--borde-chip); }
 .parada { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--texto); }
-.parada-boton { display: grid; place-items: center; flex-shrink: 0; width: 5.6rem; height: 5.6rem; overflow: hidden; border-radius: 50%; font-size: 1.6rem; color: var(--texto-suave); background: linear-gradient(var(--fondo-menu), var(--fondo-menu)) padding-box, conic-gradient(var(--oro) var(--hecho), var(--borde-chip) 0) border-box; border: 5px solid transparent; transition: transform var(--transicion); }
+.parada-boton { display: grid; place-items: center; flex-shrink: 0; width: 122px; height: 122px; overflow: hidden; border-radius: 50%; font-size: 1.6rem; color: var(--texto-suave); background: linear-gradient(var(--fondo-menu), var(--fondo-menu)) padding-box, conic-gradient(var(--oro) var(--hecho), var(--borde-chip) 0) border-box; border: 5px solid transparent; transition: transform var(--transicion); }
 .parada:hover .parada-boton { transform: scale(1.07); }
 .parada-completa .parada-boton { color: #422006; background: linear-gradient(var(--oro), var(--oro)) padding-box, linear-gradient(var(--oro-borde), var(--oro-borde)) border-box; }
 .parada-actual .parada-boton { color: var(--texto-sobre-neon); background: linear-gradient(var(--acento), var(--acento)) padding-box, conic-gradient(var(--oro) var(--hecho), color-mix(in srgb, var(--acento) 40%, transparent) 0) border-box; box-shadow: 0 0 26px -4px var(--acento); }
@@ -88,5 +88,6 @@
   .mapa-mundo:nth-child(even) { margin-top: 0; }
   .camino { padding-left: 0.25rem; }
   .camino li { --hueco: max(0px, calc(var(--desvio) / 2)); align-self: stretch; padding-left: var(--hueco); transform: none; }
-  .camino li:not(:last-child)::after { left: calc(2.7rem + var(--hueco)); }
+  .camino li:not(:last-child)::after { left: calc(2.7rem + var(--hueco)); top: 6.1rem; }
+  .parada-boton { width: 5.6rem; height: 5.6rem; }
 }
