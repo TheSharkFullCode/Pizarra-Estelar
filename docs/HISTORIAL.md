@@ -38,3 +38,4 @@
 | 2026-12-25 | T-28 | 🎨 70 ilustraciones colocadas (mundos, temas, fondos, rangos, jefes, Nova y pantallas), sin fondo verde y en .webp. Test: cada nombre apuntado tiene su archivo |
 | 2026-12-25 | T-30 | 🧱 HTML pasa de 13 a 43 misiones: listas, imágenes, tablas, partes de la página, más campos, audio y vídeo. Teoría con enlace a MDN. Las imágenes de ejemplo se ven en la vista previa |
 | 2026-12-25 | T-31 | 🖼️ Círculos de los temas más grandes (112 px) y con copias a su medida (`img/mini/`), y 4 fondos de aula nuevos |
+| 2026-12-25 | T-32 | 🖼️ Sin huecos: 7 temas, 3 jefes, 2 rangos y Nova explicando usan ilustraciones repetidas o con otro color. El jefe de React pasa a ser un kraken |
