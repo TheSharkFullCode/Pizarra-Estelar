@@ -1,4 +1,5 @@
 // Corrige ejercicios de JavaScript: primero lo estático y luego ejecutando el código aislado.
+import { enEspanol } from '../../../lib/errores-es'
 import { analizarJs, evaluarEstatico } from '../../../lib/evaluar-estatico'
 import type { Pedido, ResultadoPedido } from '../../../lib/ejecutar-codigo'
 import { mostrarValor } from '../../../lib/formato'
@@ -20,15 +21,15 @@ function juzgar(c: Comprobacion, r: ResultadoPedido | undefined, consola: string
   const valor = r && 'valor' in r ? r.valor : undefined
   switch (c.tipo) {
     case 'test':
-      if (error) return { ok: false, texto: `${c.llamada} da error: ${error}` }
+      if (error) return { ok: false, texto: `${c.objetivo ? 'Tu código' : c.llamada} da error: ${enEspanol(error)}` }
       return sonIguales(valor, c.espera)
-        ? { ok: true, texto: `${c.llamada} da ${mostrarValor(c.espera)}` }
-        : { ok: false, texto: `${c.llamada} debería dar ${mostrarValor(c.espera)} y da ${mostrarValor(valor)}` }
+        ? { ok: true, texto: c.objetivo ?? `${c.llamada} da ${mostrarValor(c.espera)}` }
+        : { ok: false, texto: c.mal ?? `${c.llamada} tiene que dar ${mostrarValor(c.espera)} y da ${mostrarValor(valor)}` }
     case 'valor':
       if (error) return { ok: false, texto: `No encuentro ${c.variable}` }
       return sonIguales(valor, c.espera)
         ? { ok: true, texto: `${c.variable} vale ${mostrarValor(c.espera)}` }
-        : { ok: false, texto: `${c.variable} debería valer ${mostrarValor(c.espera)} y vale ${mostrarValor(valor)}` }
+        : { ok: false, texto: `${c.variable} tiene que valer ${mostrarValor(c.espera)} y vale ${mostrarValor(valor)}` }
     case 'existeFuncion':
       return valor === true ? { ok: true, texto: c.ok ?? `Has creado la función ${c.nombre}` } : { ok: false, texto: c.mal ?? `No encuentro la función ${c.nombre}. ¿Se llama exactamente así?` }
     case 'rango': {
@@ -39,7 +40,7 @@ function juzgar(c: Comprobacion, r: ResultadoPedido | undefined, consola: string
     case 'consola':
       return sonIguales(consola, c.espera)
         ? { ok: true, texto: 'La consola muestra lo esperado' }
-        : { ok: false, texto: `La consola debería mostrar: ${c.espera.join(' · ')} y muestra: ${consola.join(' · ') || 'nada'}` }
+        : { ok: false, texto: `La consola tiene que mostrar: ${c.espera.join(' · ')} — y muestra: ${consola.join(' · ') || 'nada'}` }
     default:
       return { ok: false, texto: `Comprobación ${c.tipo} no disponible en JavaScript` }
   }
@@ -47,7 +48,7 @@ function juzgar(c: Comprobacion, r: ResultadoPedido | undefined, consola: string
 
 export async function evaluarJs(codigo: string, comprobaciones: Comprobacion[]): Promise<ResultadoComprobacion[]> {
   const sintaxis = analizarJs(codigo).error
-  if (sintaxis) return [{ ok: false, texto: `Error de escritura${sintaxis.linea ? ` en la línea ${sintaxis.linea}` : ''}: ${sintaxis.mensaje}`, ...(sintaxis.linea ? { linea: sintaxis.linea } : {}) }]
+  if (sintaxis) return [{ ok: false, texto: sintaxis.linea ? `Línea ${sintaxis.linea}: ${sintaxis.mensaje}` : sintaxis.mensaje, ...(sintaxis.linea ? { linea: sintaxis.linea } : {}), general: true }]
   const estaticos = evaluarEstatico(codigo, comprobaciones)
   const pedidos = comprobaciones.map(pedidoDe)
   const ejecucion = await ejecutarAislado(codigo, pedidos.filter((p): p is Pedido => p !== null))
@@ -58,7 +59,7 @@ export async function evaluarJs(codigo: string, comprobaciones: Comprobacion[]):
     const r = pedidos[i] ? ejecucion.resultados[indice++] : undefined
     return juzgar(c, r, ejecucion.consola)
   })
-  // Si el programa entero falla, se avisa una sola vez y se muestran solo las comprobaciones de lectura.
-  if (ejecucion.error) return [{ ok: false, texto: `Tu código da un error al ejecutarse: ${ejecucion.error}` }, ...estaticos.filter((r): r is ResultadoComprobacion => r !== null)]
+  // Si el programa entero falla, se dice una sola vez.
+  if (ejecucion.error) return [{ ok: false, texto: `Tu código se para con un error: ${enEspanol(ejecucion.error)}`, general: true }]
   return resultados
 }

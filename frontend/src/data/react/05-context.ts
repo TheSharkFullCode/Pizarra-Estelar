@@ -1,6 +1,37 @@
 import type { Modulo } from '../../types/temario'
 
-// Módulo en Modo Taller: el profesor enseña y el alumno lo construye en su propio proyecto.
+const conContexto = `import { createContext, useContext, useState } from "react"
+
+const TemaContext = createContext({ tema: "claro", alternar: () => {} })
+`
+
+const proveedor = `
+function TemaProvider({ children }) {
+  const [tema, setTema] = useState("claro")
+  const alternar = () => setTema(tema === "claro" ? "oscuro" : "claro")
+  return <TemaContext.Provider value={{ tema, alternar }}>{children}</TemaContext.Provider>
+}
+`
+
+const cartel = `
+function Cartel() {
+  const { tema, alternar } = useContext(TemaContext)
+  return (
+    <div>
+      <p>Tema: {tema}</p>
+      <button onClick={alternar}>Cambiar</button>
+    </div>
+  )
+}
+
+export default function App() {
+  return (
+    <TemaProvider>
+      <Cartel />
+    </TemaProvider>
+  )
+}
+`
 
 export const reactContext: Modulo = {
   id: 'react-context', numero: '05', titulo: 'useContext: compartir datos sin pasar props', emoji: '🌐',
@@ -27,30 +58,58 @@ export const reactContext: Modulo = {
         { id: 'context-hook', titulo: '¿Por qué un hook propio useTema?', que: 'Esconde el useContext y el nombre del contexto. Los componentes solo llaman a useTema() y es más fácil de cambiar.', sintaxis: 'export function useTema() {\n  return useContext(TemaContext)\n}' },
       ],
       ejercicios: [
-        { id: 'ctx-01', nivel: 1, lenguaje: 'react', archivo: 'src/context/TemaContext.jsx',
-          enunciado: 'Crea el contexto TemaContext con el valor por defecto "claro" y expórtalo.',
-          pasosTaller: ['Crea la carpeta src/context y el archivo TemaContext.jsx', 'Importa createContext de "react"', 'Crea TemaContext con el valor por defecto "claro"', 'Expórtalo con export'],
-          pistas: ['createContext("claro")'],
-          comprobaciones: [{ tipo: 'usa', que: 'createContext' }],
+        { id: 'ctx-01', nivel: 1, lenguaje: 'react', archivo: 'src/context/TemaContext.jsx', enunciado: 'Crea el contexto TemaContext con el valor por defecto "claro" y expórtalo.', pistas: ['Lo que va entre los paréntesis de createContext es el valor por defecto.'],
+          comprobaciones: [{ tipo: 'existeVariable', nombre: 'TemaContext', objetivo: 'Existe TemaContext' }, { tipo: 'usa', que: 'createContext("claro")', objetivo: 'Es un contexto y su valor por defecto es "claro"', mal: 'TemaContext tiene que salir de createContext con "claro" como valor por defecto' }, { tipo: 'usa', que: 'export const TemaContext', objetivo: 'Está exportado', mal: 'Falta exportar TemaContext' }],
           ejemploProfesor: ['import { createContext } from "react"', '', 'export const IdiomaContext = createContext("es")'], teoriaIds: ['context-que'] },
-        { id: 'ctx-02', nivel: 2, lenguaje: 'react', archivo: 'src/context/TemaContext.jsx',
-          enunciado: 'Crea TemaProvider: guarda el tema en un useState, una función alternar para cambiarlo y reparte { tema, alternar } con el Provider. Envuelve App con él en main.jsx.',
-          pasosTaller: ['TemaProvider recibe children', 'Dentro, useState("claro") para el tema', 'Una función alternar que cambia entre "claro" y "oscuro"', 'Devuelve <TemaContext.Provider value={{ tema, alternar }}>{children}</TemaContext.Provider>', 'En main.jsx, <App /> va dentro de <TemaProvider>'],
-          pistas: ['setTema((t) => (t === "claro" ? "oscuro" : "claro"))'],
-          comprobaciones: [{ tipo: 'usa', que: 'Provider' }],
+        { id: 'ctx-02', nivel: 2, lenguaje: 'react', archivo: 'src/App.jsx', enunciado: 'Completa TemaProvider para que reparta { tema, alternar }.', codigoInicial: conContexto + `
+function TemaProvider({ children }) {
+  return children
+}
+` + cartel,
+          pistas: ['Un useState para el tema y una función que lo cambie.', 'Devuelve el Provider con value={{ … }} y children dentro.'],
+          comprobaciones: [{ tipo: 'react', selector: 'p', texto: 'Tema: claro' }, { tipo: 'react', acciones: [{ click: 'button' }], selector: 'p', texto: 'Tema: oscuro' }, { tipo: 'react', acciones: [{ click: 'button' }, { click: 'button' }], selector: 'p', texto: 'Tema: claro' }],
           ejemploProfesor: ['export function IdiomaProvider({ children }) {', '  const [idioma, setIdioma] = useState("es")', '  const cambiar = () => setIdioma((i) => (i === "es" ? "en" : "es"))', '  return (', '    <IdiomaContext.Provider value={{ idioma, cambiar }}>', '      {children}', '    </IdiomaContext.Provider>', '  )', '}'], teoriaIds: ['context-que', 'usestate', 'children'] },
-        { id: 'ctx-03', nivel: 2, lenguaje: 'react', archivo: 'src/components/BotonTema.jsx',
-          enunciado: 'Crea el hook useTema y úsalo en BotonTema: un botón que muestra el tema actual y lo alterna al pulsarlo, sin recibir props.',
-          pasosTaller: ['En TemaContext.jsx exporta function useTema() { return useContext(TemaContext) }', 'Crea BotonTema.jsx', 'Dentro, const { tema, alternar } = useTema()', 'El botón muestra «Tema: claro» u «oscuro» y llama a alternar', 'Pon <BotonTema /> en App y comprueba que cambia al pulsarlo'],
-          pistas: ['BotonTema no recibe nada por props: todo sale de useTema().'],
-          comprobaciones: [{ tipo: 'usa', que: 'useContext' }],
+        { id: 'ctx-03', nivel: 2, lenguaje: 'react', archivo: 'src/App.jsx', enunciado: 'Crea el hook useTema y el componente BotonTema, sin props.', codigoInicial: conContexto + proveedor + `
+
+export default function App() {
+  return (
+    <TemaProvider>
+      <BotonTema />
+    </TemaProvider>
+  )
+}
+`,
+          pistas: ['Un hook propio es una función que empieza por use y devuelve algo.', 'BotonTema saca tema y alternar de useTema().'],
+          comprobaciones: [{ tipo: 'existeVariable', nombre: 'useTema', objetivo: 'Existe el hook useTema', mal: 'Falta el hook useTema' }, { tipo: 'react', selector: 'button', texto: 'Tema: claro' }, { tipo: 'react', acciones: [{ click: 'button' }], selector: 'button', texto: 'Tema: oscuro' }],
           ejemploProfesor: ['function SelectorIdioma() {', '  const { idioma, cambiar } = useIdioma()', '  return <button onClick={cambiar}>Idioma: {idioma}</button>', '}'], teoriaIds: ['context-hook', 'onclick'] },
-        { id: 'ctx-04', nivel: 3, lenguaje: 'react', archivo: 'src/App.jsx',
-          enunciado: 'Reto: que toda la página cambie de colores con el tema. Usa el tema del contexto en App para poner la clase "claro" u "oscuro" en el main y dale estilos en App.css.',
-          pasosTaller: ['En App, lee el tema con useTema()', '<main className={tema}>', 'En App.css, .claro y .oscuro con su fondo y color de texto', 'Pulsa BotonTema y toda la página cambia'],
-          pistas: ['className={tema} pone directamente "claro" u "oscuro".'],
-          comprobaciones: [{ tipo: 'usa', que: 'className' }],
-          ejemploProfesor: ['const { idioma } = useIdioma()', 'return <main lang={idioma} className={`pagina-${idioma}`}>…</main>'], teoriaIds: ['context-hook', 'clase-dinamica'] },
+        { id: 'ctx-04', nivel: 3, lenguaje: 'react', archivo: 'src/App.jsx', enunciado: 'Reto: que toda la página cambie de colores con el tema.', codigoInicial: conContexto + proveedor + `
+const useTema = () => useContext(TemaContext)
+
+function BotonTema() {
+  const { tema, alternar } = useTema()
+  return <button onClick={alternar}>Tema: {tema}</button>
+}
+
+function Pagina() {
+  return (
+    <main>
+      <h1>Mi web</h1>
+      <BotonTema />
+    </main>
+  )
+}
+
+export default function App() {
+  return (
+    <TemaProvider>
+      <Pagina />
+    </TemaProvider>
+  )
+}
+`,
+          pistas: ['Los estilos de .claro y .oscuro ya están puestos: solo falta la clase.', 'className también acepta una variable entre llaves.'],
+          comprobaciones: [{ tipo: 'react', selector: 'main', clase: 'claro' }, { tipo: 'react', acciones: [{ click: 'button' }], selector: 'main', clase: 'oscuro' }],
+          ejemploProfesor: ['const { idioma } = useIdioma()', 'return <article lang={idioma}>…</article>'], teoriaIds: ['context-hook', 'clase-dinamica'] },
       ],
     },
   ],

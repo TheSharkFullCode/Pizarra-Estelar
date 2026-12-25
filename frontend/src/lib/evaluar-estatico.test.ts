@@ -18,8 +18,8 @@ describe('evaluarEstatico', () => {
   it('usa, noUsa, existeVariable y existeComponente', () => {
     const codigo = 'const nombre = "Oscar"\nfunction Titulo() { return <h1>x</h1> }'
     const r = evaluarEstatico(codigo, [
-      { tipo: 'usa', que: 'const' },
-      { tipo: 'noUsa', que: 'var ', mal: 'Usa const' },
+      { tipo: 'usa', que: 'return' },
+      { tipo: 'noUsa', que: 'var', mal: 'Usa const' },
       { tipo: 'existeVariable', nombre: 'nombre', declaradaCon: 'const' },
       { tipo: 'existeVariable', nombre: 'nombre', declaradaCon: 'let' },
       { tipo: 'existeComponente', nombre: 'Titulo' },

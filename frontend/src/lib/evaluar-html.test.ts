@@ -2,6 +2,14 @@
 import { describe, expect, it } from 'vitest'
 import { evaluarHtml } from './evaluar-html'
 
+import { it as prueba } from 'vitest'
+prueba('un texto partido en dos líneas vale igual, y el botón tiene que decir lo que se pide', () => {
+  expect(evaluarHtml('<h2>Sobre\n  mí</h2>', [{ tipo: 'html', selector: 'h2', texto: 'Sobre mí' }])[0]?.ok).toBe(true)
+  const boton = [{ tipo: 'botonDice' as const, selector: 'form', texto: 'Enviar' }]
+  expect(evaluarHtml('<form><button>Cancelar</button></form>', boton)[0]?.ok).toBe(false)
+  expect(evaluarHtml('<form><input type="submit" value="Enviar"></form>', boton)[0]?.ok).toBe(true)
+})
+
 describe('evaluarHtml', () => {
   const codigo = '<!DOCTYPE html><html><head><title>Mi primera web</title></head><body><h1> Hola </h1><p>a</p><p>b</p><a href="x" target="_blank">MDN</a></body></html>'
   it('texto, cantidad y atributos', () => {

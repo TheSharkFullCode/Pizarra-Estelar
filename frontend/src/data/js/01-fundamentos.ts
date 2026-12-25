@@ -1,7 +1,7 @@
 import type { Modulo } from '../../types/temario'
 
 export const jsFundamentos: Modulo = {
-  id: 'js-fundamentos', numero: '01', titulo: 'JS: variables, tipos y operadores', emoji: '⚙️',
+  id: 'js-fundamentos', numero: '01', titulo: 'Variables, tipos y operadores', emoji: '⚙️',
   descripcion: 'const, let, tipos de datos, template literals, operaciones y comparaciones.',
   temas: [
     {
@@ -15,13 +15,13 @@ export const jsFundamentos: Modulo = {
       ],
       ejercicios: [
         { id: 'js-01', nivel: 1, lenguaje: 'js', enunciado: 'Crea una constante nombre con tu nombre.', pistas: ['const + nombre + = + texto entre comillas.'],
-          comprobaciones: [{ tipo: 'existeVariable', nombre: 'nombre', declaradaCon: 'const' }, { tipo: 'noUsa', que: 'var ', mal: 'Usa const, no var.' }],
+          comprobaciones: [{ tipo: 'existeVariable', nombre: 'nombre', declaradaCon: 'const' }, { tipo: 'test', llamada: 'typeof nombre === "string" && nombre.trim().length > 0', espera: true, objetivo: 'Guarda un texto que no está vacío' }, { tipo: 'noUsa', que: 'var', mal: 'Usa const, no var.' }],
           ejemploProfesor: ['const ciudad = "Managua"'], teoriaIds: ['const-let'] },
         { id: 'js-02', nivel: 1, lenguaje: 'js', enunciado: 'Crea let contador = 0 y súmale 1 dos veces. Debe acabar valiendo 2.', pistas: ['contador++ o contador += 1.'],
-          comprobaciones: [{ tipo: 'existeVariable', nombre: 'contador', declaradaCon: 'let' }, { tipo: 'valor', variable: 'contador', espera: 2 }],
+          comprobaciones: [{ tipo: 'existeVariable', nombre: 'contador', declaradaCon: 'let' }, { tipo: 'valor', variable: 'contador', espera: 2 }, { tipo: 'usa', que: 'sumar', objetivo: 'Llegas a 2 sumando', mal: 'Empieza en 0 y súmale 1 dos veces' }],
           ejemploProfesor: ['let vidas = 3', 'vidas--', '// vidas vale 2'], teoriaIds: ['const-let'] },
         { id: 'js-03', nivel: 2, lenguaje: 'js', enunciado: 'Crea let saldo = 100, súmale 50 con += y muéstralo con console.log.', pistas: ['saldo += 50'],
-          comprobaciones: [{ tipo: 'valor', variable: 'saldo', espera: 150 }, { tipo: 'consola', espera: ['150'] }],
+          comprobaciones: [{ tipo: 'usa', que: '+=' }, { tipo: 'valor', variable: 'saldo', espera: 150 }, { tipo: 'consola', espera: ['150'] }],
           ejemploProfesor: ['let gasolina = 40', 'gasolina -= 15', 'console.log(gasolina) // 25'], teoriaIds: ['const-let'] },
       ],
     },
@@ -56,7 +56,7 @@ export const jsFundamentos: Modulo = {
         { id: 'nullish', titulo: '¿Qué son ?? y ?.', que: '`??` pone un valor por defecto si algo es null o undefined. `?.` evita el error si un objeto no existe.', sintaxis: 'usuario?.perfil?.nombre ?? "Invitado"' },
       ],
       ejercicios: [
-        { id: 'js-07', nivel: 1, lenguaje: 'js', enunciado: 'Crea una función resto(a, b) que devuelva el resto de dividir a entre b.', pistas: ['El operador %.'],
+        { id: 'js-07', nivel: 1, lenguaje: 'js', enunciado: 'Crea una función resto(a, b) que devuelva el resto de dividir a entre b.', pistas: ['No es /. Es el operador que da el resto.'],
           comprobaciones: [{ tipo: 'existeFuncion', nombre: 'resto' }, { tipo: 'test', llamada: 'resto(5, 2)', espera: 1 }, { tipo: 'test', llamada: 'resto(10, 5)', espera: 0 }],
           ejemploProfesor: ['function potencia(a, b) {', '  return a ** b', '}'], teoriaIds: ['aritmeticos'], origen: 'Ejemplo de divisiones' },
         { id: 'js-08', nivel: 2, lenguaje: 'js', enunciado: 'Crea calcular(a, b) que devuelva un objeto con suma, resta, producto y division.', pistas: ['return { suma: a + b, … }'],
@@ -80,7 +80,7 @@ export const jsFundamentos: Modulo = {
         { id: 'isnan', titulo: '¿Qué es NaN?', que: 'Significa "no es un número". Sale cuando conviertes algo que no es numérico. Se comprueba con `Number.isNaN()`.', sintaxis: 'Number.isNaN(Number("abc")) // true' },
       ],
       ejercicios: [
-        { id: 'js-11', nivel: 1, lenguaje: 'js', enunciado: 'Crea aNumero(texto) que convierta el texto en número.', pistas: ['Number(texto)'],
+        { id: 'js-11', nivel: 1, lenguaje: 'js', enunciado: 'Crea aNumero(texto) que convierta el texto en número.', pistas: ['Hay una función que se llama igual que lo que buscas: número, en inglés.'],
           comprobaciones: [{ tipo: 'test', llamada: 'aNumero("42.5")', espera: 42.5 }, { tipo: 'test', llamada: 'aNumero("7")', espera: 7 }],
           ejemploProfesor: ['const aTexto = (n) => String(n)'], teoriaIds: ['number-conv'], origen: 'Ejemplos basicos (parseFloat)' },
         { id: 'js-12', nivel: 2, lenguaje: 'js', enunciado: 'Crea dosDecimales(n) que devuelva el número redondeado a 2 decimales (como número, no texto).', pistas: ['Multiplica por 100, redondea y divide entre 100.'],
@@ -89,7 +89,7 @@ export const jsFundamentos: Modulo = {
         { id: 'js-13', nivel: 2, lenguaje: 'js', enunciado: 'Crea leerImporte(texto) que acepte coma o punto decimal: leerImporte("12,5") debe dar 12.5.', pistas: ['replace(",", ".") y luego Number().'],
           comprobaciones: [{ tipo: 'test', llamada: 'leerImporte("12,5")', espera: 12.5 }, { tipo: 'test', llamada: 'leerImporte("8.25")', espera: 8.25 }],
           ejemploProfesor: ['const limpiar = (t) => t.replace("€", "").trim()'], teoriaIds: ['number-conv'], origen: 'Ejemplos de calculos faciles' },
-        { id: 'js-14', nivel: 2, lenguaje: 'js', enunciado: 'Crea esNumeroValido(texto) que devuelva true si el texto se puede convertir en número y false si no.', pistas: ['!Number.isNaN(Number(texto))'],
+        { id: 'js-14', nivel: 2, lenguaje: 'js', enunciado: 'Crea esNumeroValido(texto) que devuelva true si el texto se puede convertir en número y false si no.', pistas: ['Primero conviértelo con Number().', 'Number.isNaN te dice si el resultado NO es un número. Tú necesitas lo contrario.'],
           comprobaciones: [{ tipo: 'test', llamada: 'esNumeroValido("123")', espera: true }, { tipo: 'test', llamada: 'esNumeroValido("hola")', espera: false }],
           ejemploProfesor: ['const esTexto = (x) => typeof x === "string"'], teoriaIds: ['isnan'] },
       ],

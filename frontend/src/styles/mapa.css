@@ -1,0 +1,79 @@
+/* Mapa de mundos, caminos de temas y listas de misiones. */
+.portada { position: relative; display: flex; align-items: center; min-height: 15rem; overflow: hidden; border-radius: 26px; border: 1px solid var(--borde-chip); background: radial-gradient(ellipse at 85% 40%, color-mix(in srgb, var(--violeta) 38%, transparent), transparent 60%), var(--panel); }
+.portada-fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.portada-nova { position: absolute; right: clamp(1rem, 7vw, 5rem); top: 50%; transform: translateY(-50%); }
+.portada-texto { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem; max-width: 30rem; padding: 1.75rem 2rem; }
+.portada-texto h1 { margin: 0; font-family: var(--fuente-titulo); font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 700; line-height: 1.15; color: var(--texto-fuerte); text-wrap: balance; }
+.portada-texto p { margin: 0; }
+.portada-cifras { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.875rem; color: var(--texto-suave); }
+.portada-pagina { width: 100%; max-height: 14rem; object-fit: cover; border-radius: 22px; }
+
+.mapa { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; padding: 0.5rem 0 1.5rem; background: radial-gradient(circle, var(--acento) 1.6px, transparent 2px) 0 5.2rem / 18px 5px repeat-x; }
+.mapa-mundo { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; text-decoration: none; color: var(--texto-suave); font-size: 0.875rem; transition: transform var(--transicion); }
+.mapa-mundo:nth-child(even) { margin-top: 2rem; }
+.mapa-mundo b { margin-top: 0.4rem; font-size: 1.05rem; color: var(--texto-fuerte); }
+.mapa-mundo:hover { transform: translateY(-6px); }
+.mapa-actual .planeta { filter: drop-shadow(0 0 22px var(--acento)); }
+
+.planeta { position: relative; display: inline-grid; place-items: center; flex-shrink: 0; --a: #334155; --b: #0f172a; }
+.planeta-terminal { --a: #3b6fb6; --b: #10203f; }
+.planeta-html { --a: #fb923c; --b: #9a3412; }
+.planeta-css { --a: #60a5fa; --b: #a21caf; }
+.planeta-js { --a: #fde047; --b: #b45309; }
+.planeta-react { --a: #67e8f9; --b: #155e75; }
+.planeta-cuerpo { position: relative; display: grid; place-items: center; width: 80%; height: 80%; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 32% 28%, var(--a), var(--b) 78%); box-shadow: inset -10px -12px 26px rgba(0, 0, 0, 0.45); }
+.planeta-franja { position: absolute; left: -10%; top: 24%; width: 120%; height: 12%; background: rgba(255, 255, 255, 0.16); transform: rotate(-14deg); }
+.planeta-franja-2 { top: 68%; height: 8%; }
+.planeta-anillo { position: absolute; inset: 0; transform: rotate(-90deg); }
+.planeta-anillo circle { fill: none; stroke: var(--linea); stroke-width: 4; }
+.planeta-anillo .planeta-anillo-hecho { stroke: var(--oro); stroke-linecap: butt; transition: stroke-dasharray 0.8s; }
+
+.mundo-cabecera, .tema-cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+.mundo-cabecera > div { flex: 1; min-width: 14rem; }
+.mundo-cabecera h1, .tema-cabecera h1 { margin: 0; font-family: var(--fuente-titulo); font-size: 1.75rem; font-weight: 700; line-height: 1.2; color: var(--texto-fuerte); }
+.mundo-cabecera p { margin: 0.2rem 0 0; }
+.mundo-cifras { font-size: 0.875rem; color: var(--texto-suave); }
+.tema-imagen { width: 11rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; }
+.modulo-titulo { margin: 0 0 0.75rem; font-family: var(--fuente-titulo); font-size: 1.1rem; font-weight: 700; color: var(--texto-fuerte); }
+
+/* Camino con curvas: cada parada se desvía un poco de la anterior. */
+.camino { display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem; margin: 0; padding: 0.25rem 0 0.25rem 5.5rem; list-style: none; }
+.camino li { position: relative; transform: translateX(var(--desvio)); }
+.camino li:not(:last-child)::after { content: ''; position: absolute; left: 2.1rem; top: 4.9rem; height: 1.1rem; border-left: 4px dotted var(--borde-chip); }
+.parada { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--texto); }
+.parada-boton { display: grid; place-items: center; flex-shrink: 0; width: 4.4rem; height: 4.4rem; overflow: hidden; border-radius: 50%; font-size: 1.6rem; color: var(--texto-suave); background: linear-gradient(var(--fondo-menu), var(--fondo-menu)) padding-box, conic-gradient(var(--oro) var(--hecho), var(--borde-chip) 0) border-box; border: 5px solid transparent; transition: transform var(--transicion); }
+.parada:hover .parada-boton { transform: scale(1.07); }
+.parada-completa .parada-boton { color: #422006; background: linear-gradient(var(--oro), var(--oro)) padding-box, linear-gradient(var(--oro-borde), var(--oro-borde)) border-box; }
+.parada-actual .parada-boton { color: var(--texto-sobre-neon); background: linear-gradient(var(--acento), var(--acento)) padding-box, conic-gradient(var(--oro) var(--hecho), color-mix(in srgb, var(--acento) 40%, transparent) 0) border-box; box-shadow: 0 0 26px -4px var(--acento); }
+.parada-texto { display: flex; flex-direction: column; line-height: 1.35; }
+.parada-texto b { color: var(--texto-fuerte); }
+.parada-texto small { font-size: 0.8125rem; color: var(--texto-suave); }
+
+.misiones { display: flex; flex-direction: column; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.mision { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.55rem 0.9rem; border-radius: 14px; border: 1px solid transparent; background: var(--panel); color: var(--texto); font: inherit; font-size: 0.9375rem; text-decoration: none; cursor: pointer; transition: transform var(--transicion), border-color var(--transicion); }
+.mision:hover { transform: translateX(4px); border-color: var(--acento); color: var(--texto-fuerte); }
+.mision-numero { display: grid; place-items: center; flex-shrink: 0; width: 1.75rem; height: 1.75rem; border-radius: 50%; font-size: 0.8125rem; font-weight: 700; background: var(--fondo-enlace-hover); }
+.mision-hecha .mision-numero { background: var(--oro); color: #422006; }
+.mision-siguiente { border-color: var(--acento); }
+
+.teoria { display: flex; flex-direction: column; gap: 0.6rem; }
+.teoria-pestanas { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.teoria-pestanas button { padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid var(--borde-chip); background: transparent; color: var(--texto); font: inherit; font-size: 0.8125rem; cursor: pointer; }
+.teoria-pestanas button[aria-selected='true'] { background: var(--acento); border-color: transparent; color: var(--texto-sobre-neon); font-weight: 700; }
+
+.jefe-puerta { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-radius: 20px; border: 2px solid var(--rojo-intento); background: var(--panel); color: var(--texto); text-decoration: none; }
+.jefe-puerta b { color: var(--texto-fuerte); }
+.jefe-puerta small { font-size: 0.875rem; color: var(--texto-suave); }
+.jefe-retrato { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; font-size: 3rem; line-height: 1; }
+.jefe-cerrado { border: 2px dashed var(--borde-chip); }
+.jefe-cerrado .jefe-retrato { filter: grayscale(1) brightness(0.45); }
+.vacio { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; padding: 2.5rem 1rem; text-align: center; }
+.vacio p { margin: 0; }
+
+@media (max-width: 720px) {
+  .portada-nova { display: none; }
+  .mapa { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0.5rem; background: none; }
+  .mapa-mundo:nth-child(even) { margin-top: 0; }
+  .camino { padding-left: 0.25rem; }
+  .camino li { transform: translateX(max(0px, calc(var(--desvio) / 2))); }
+}

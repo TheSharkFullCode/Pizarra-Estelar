@@ -1,7 +1,7 @@
 import type { Modulo } from '../../types/temario'
 
 export const jsArraysObjetos: Modulo = {
-  id: 'js-arrays', numero: '04', titulo: 'JS: arrays y objetos', emoji: '📦',
+  id: 'js-arrays', numero: '04', titulo: 'Arrays y objetos', emoji: '📦',
   descripcion: 'Listas y fichas de datos: recorrer, transformar, ordenar, desestructurar.',
   temas: [
     {
@@ -20,7 +20,7 @@ export const jsArraysObjetos: Modulo = {
         { id: 'js-31', nivel: 1, lenguaje: 'js', enunciado: 'Crea alReves(lista) que devuelva un array nuevo con los elementos en orden inverso, recorriéndolo desde el final.', pistas: ['for desde lista.length - 1 hasta 0.'],
           comprobaciones: [{ tipo: 'test', llamada: 'alReves([1, 2, 3])', espera: [3, 2, 1] }, { tipo: 'noUsa', que: '.reverse', mal: 'Hazlo con un bucle, sin reverse().' }],
           ejemploProfesor: ['const lista = ["a", "b", "c"]', 'for (let i = lista.length - 1; i >= 0; i--) {', '  console.log(i, lista[i])', '}'], teoriaIds: ['push'], origen: 'Ejemplo de Array' },
-        { id: 'js-32', nivel: 2, lenguaje: 'js', enunciado: 'Crea elementos(lista, a, b) que devuelva un texto con los elementos de las posiciones a y b separados por un espacio.', pistas: ['`${lista[a]} ${lista[b]}`'],
+        { id: 'js-32', nivel: 2, lenguaje: 'js', enunciado: 'Crea elementos(lista, a, b) que devuelva un texto con los elementos de las posiciones a y b separados por un espacio.', pistas: ['lista[2] es lo que hay en la posición 2.', 'Júntalos con un template literal y un espacio en medio.'],
           comprobaciones: [{ tipo: 'test', llamada: 'elementos([10, 20, 30, 40, 50], 2, 4)', espera: '30 50' }],
           ejemploProfesor: ['const extremos = (l) => `${l[0]} … ${l[l.length - 1]}`'], teoriaIds: ['array'], origen: 'Ejemplo de Array' },
       ],
@@ -39,7 +39,7 @@ export const jsArraysObjetos: Modulo = {
           comprobaciones: [{ tipo: 'test', llamada: 'ordenarDesc([5, 24, 3, 67, 86, 2, 10, 12, 27, 42])', espera: [86, 67, 42, 27, 24, 12, 10, 5, 3, 2] }, { tipo: 'noUsa', que: 'sort', mal: 'Aquí toca hacerlo a mano, sin sort ni toSorted.' }],
           ejemploProfesor: ['// Burbuja de menor a mayor', 'let cambio', 'do {', '  cambio = false', '  for (let i = 0; i < l.length - 1; i++) {', '    if (l[i] > l[i + 1]) { [l[i], l[i + 1]] = [l[i + 1], l[i]]; cambio = true }', '  }', '} while (cambio)'], teoriaIds: ['burbuja', 'intercambio'], origen: 'Ordenacion de Arrays' },
         { id: 'js-34', nivel: 1, lenguaje: 'js', enunciado: 'Ahora con toSorted: crea ordenarAsc(lista) de menor a mayor sin cambiar el original.', pistas: ['(a, b) => a - b'],
-          comprobaciones: [{ tipo: 'test', llamada: 'ordenarAsc([10, 9, 1])', espera: [1, 9, 10] }, { tipo: 'test', llamada: '(() => { const l = [3, 1]; ordenarAsc(l); return l })()', espera: [3, 1] }],
+          comprobaciones: [{ tipo: 'test', llamada: 'ordenarAsc([10, 9, 1])', espera: [1, 9, 10] }, { tipo: 'test', llamada: '(() => { const l = [3, 1]; ordenarAsc(l); return l })()', espera: [3, 1], objetivo: 'La lista original no cambia', mal: 'La lista original ha cambiado' }],
           ejemploProfesor: ['const porLongitud = (p) => p.toSorted((a, b) => a.length - b.length)'], teoriaIds: ['sort'] },
         { id: 'js-35', nivel: 3, lenguaje: 'js', enunciado: 'Reto: crea ranking(nombres, puntos) que devuelva los nombres ordenados por puntos de mayor a menor. Cada nombre va con los puntos de su misma posición.', pistas: ['Junta cada nombre con sus puntos en un objeto.', 'Ordena los objetos y quédate con los nombres.'],
           comprobaciones: [{ tipo: 'test', llamada: 'ranking(["A", "B", "C", "D"], [5, 24, 3, 67])', espera: ['D', 'B', 'A', 'C'] }],
@@ -58,11 +58,11 @@ export const jsArraysObjetos: Modulo = {
       ejercicios: [
         { id: 'js-36', nivel: 1, lenguaje: 'js', enunciado: 'Crea una constante coche con marca "Toyota" y km 120000.', pistas: ['{ marca: …, km: … }'],
           comprobaciones: [{ tipo: 'valor', variable: 'coche', espera: { marca: 'Toyota', km: 120000 } }], ejemploProfesor: ['const movil = { modelo: "Pixel", gb: 128 }'], teoriaIds: ['objeto'] },
-        { id: 'js-37', nivel: 2, lenguaje: 'js', enunciado: 'Crea resumen(ordenador) que saque marca y ram con desestructuración y devuelva "HP con 64 GB".', pistas: ['const { marca, ram } = ordenador'],
-          comprobaciones: [{ tipo: 'test', llamada: 'resumen({ marca: "HP", ram: 64 })', espera: 'HP con 64 GB' }, { tipo: 'usa', que: '{ marca' }],
+        { id: 'js-37', nivel: 2, lenguaje: 'js', enunciado: 'Crea resumen(ordenador) que saque marca y ram con desestructuración y devuelva "HP con 64 GB".', pistas: ['Llaves a la izquierda del igual y el objeto a la derecha.'],
+          comprobaciones: [{ tipo: 'test', llamada: 'resumen({ marca: "HP", ram: 64 })', espera: 'HP con 64 GB' }, { tipo: 'usa', que: 'desestructurar', objetivo: 'Sacas los datos desestructurando', mal: 'Saca marca y ram en una línea: const { … } = ordenador' }],
           ejemploProfesor: ['function ficha(persona) {', '  const { nombre, edad } = persona', '  return `${nombre} (${edad})`', '}'], teoriaIds: ['desestructurar'] },
-        { id: 'js-38', nivel: 2, lenguaje: 'js', enunciado: 'Crea conDisco(ordenador) que devuelva una copia con disco: "1TB", sin cambiar el original.', pistas: ['{ ...ordenador, disco: "1TB" }'],
-          comprobaciones: [{ tipo: 'test', llamada: 'conDisco({ marca: "HP" })', espera: { marca: 'HP', disco: '1TB' } }, { tipo: 'usa', que: '...' }],
+        { id: 'js-38', nivel: 2, lenguaje: 'js', enunciado: 'Crea conDisco(ordenador) que devuelva una copia con disco: "1TB", sin cambiar el original.', pistas: ['Los tres puntos copian el objeto entero dentro de otro.', 'Después de copiar, añade la propiedad nueva.'],
+          comprobaciones: [{ tipo: 'test', llamada: 'conDisco({ marca: "HP" })', espera: { marca: 'HP', disco: '1TB' } }, { tipo: 'test', llamada: '(() => { const o = { marca: "HP" }; conDisco(o); return o })()', espera: { marca: 'HP' }, objetivo: 'El original no cambia', mal: 'Has cambiado el objeto original' }],
           ejemploProfesor: ['const conColor = (coche) => ({ ...coche, color: "rojo" })'], teoriaIds: ['spread'] },
       ],
     },
@@ -83,8 +83,8 @@ export const jsArraysObjetos: Modulo = {
         { id: 'js-40', nivel: 1, lenguaje: 'js', enunciado: 'Crea soloGastos(movimientos) que devuelva solo los de tipo "expense" con filter.', pistas: ['m.tipo === "expense"'],
           comprobaciones: [{ tipo: 'test', llamada: 'soloGastos([{ tipo: "expense", amount: 20 }, { tipo: "income", amount: 100 }])', espera: [{ tipo: 'expense', amount: 20 }] }, { tipo: 'usa', que: '.filter' }],
           ejemploProfesor: ['const aprobados = (notas) => notas.filter((n) => n >= 5)'], teoriaIds: ['filter'] },
-        { id: 'js-41', nivel: 2, lenguaje: 'js', enunciado: 'Crea totalGastos(movimientos) que sume los amount de los gastos usando filter, map y reduce encadenados.', pistas: ['.filter(…).map(…).reduce((acc, n) => acc + n, 0)'],
-          comprobaciones: [{ tipo: 'test', llamada: 'totalGastos([{ tipo: "expense", amount: 20 }, { tipo: "income", amount: 100 }, { tipo: "expense", amount: 30 }])', espera: 50 }, { tipo: 'test', llamada: 'totalGastos([])', espera: 0 }, { tipo: 'usa', que: '.reduce' }],
+        { id: 'js-41', nivel: 2, lenguaje: 'js', enunciado: 'Crea totalGastos(movimientos) que sume los amount de los gastos usando filter, map y reduce encadenados.', pistas: ['Encadena las tres: .filter(…).map(…).reduce(…)', 'reduce necesita un segundo dato: el valor con el que empieza la suma.'],
+          comprobaciones: [{ tipo: 'test', llamada: 'totalGastos([{ tipo: "expense", amount: 20 }, { tipo: "income", amount: 100 }, { tipo: "expense", amount: 30 }])', espera: 50 }, { tipo: 'test', llamada: 'totalGastos([])', espera: 0 }, { tipo: 'usa', que: '.filter' }, { tipo: 'usa', que: '.map' }, { tipo: 'usa', que: '.reduce' }],
           ejemploProfesor: ['const totalIngresos = (movs) => movs', '  .filter((m) => m.tipo === "income")', '  .reduce((acc, m) => acc + m.amount, 0)'], teoriaIds: ['filter', 'map', 'reduce'] },
         { id: 'js-42', nivel: 2, lenguaje: 'js', enunciado: 'Crea hayNegativos(lista) que devuelva true si algún número es negativo, con some.', pistas: ['lista.some((n) => …)'],
           comprobaciones: [{ tipo: 'test', llamada: 'hayNegativos([3, -1, 5])', espera: true }, { tipo: 'test', llamada: 'hayNegativos([3, 5])', espera: false }, { tipo: 'usa', que: '.some' }],

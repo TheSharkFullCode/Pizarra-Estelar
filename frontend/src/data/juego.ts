@@ -1,22 +1,22 @@
-// Reglas del juego: XP por nivel, bonus, rangos y cada cuántos ejercicios cambia el fondo.
-
+// Reglas del juego: XP por nivel y estrellas, combos, rachas, retos y rangos.
 export const XP_POR_NIVEL = { 1: 10, 2: 20, 3: 40 } as const
-export const MULT_A_LA_PRIMERA = 2          // sin fallos, sin pistas y sin profesor
-export const MULT_CON_PROFESOR = 0.5
-export const PENALIZA_FALLO = 0.15          // -15 % por cada fallo
-export const PENALIZA_PISTA = 0.1           // -10 % por cada pista pedida
-export const MULT_MINIMO = 0.5
-export const XP_REPASO = 8                  // acertar un repaso: premio a la memoria
-export const XP_COMBO_POR_PASO = 2          // bonus = combo × 2, hasta COMBO_TOPE
+export const MULT_ESTRELLAS = { 1: 0.5, 2: 1, 3: 2 } as const
+export const XP_REPASO = 8
+export const XP_COMBO_POR_PASO = 2
 export const COMBO_TOPE = 5
 export const HITOS_COMBO = [3, 5, 10, 15, 20]
 export const HITOS_RACHA = [3, 7, 14, 30, 60, 100]
-export const XP_RELAMPAGO_ACIERTO = 15
-export const XP_RELAMPAGO_RAPIDO = 5        // si contesta con más de 10 s de sobra
-export const SEGUNDOS_RELAMPAGO = 15
-export const XP_JEFE = 100
-export const EJERCICIOS_POR_FONDO = 6       // cada 6 ejercicios nuevos, escena nueva
 export const MAX_DIAS_GUARDADOS = 400
+
+/** Reto relámpago y jefes: misiones ya hechas, desde cero. */
+export const MINIMO_PARA_RETO = 3
+export const PREGUNTAS_RETO = 5
+export const XP_ACIERTO_RETO = 5
+export const GOLPES_JEFE = 5
+export const VIDAS_JEFE = 3
+export const XP_JEFE = 100
+/** Parte del mundo que hay que tener hecha para que aparezca su jefe. */
+export const HECHO_PARA_JEFE = 0.6
 
 export interface Rango { id: string; nombre: string; emoji: string; desde: number }
 

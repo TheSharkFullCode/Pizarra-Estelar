@@ -1,9 +1,8 @@
 // Comprobaciones que se hacen leyendo el código sin ejecutarlo (usa, noUsa, variables, componentes).
-import { parse } from 'acorn'
-import { transform } from 'sucrase'
 import type { Comprobacion } from '../types/temario'
 import type { ResultadoComprobacion } from '../types/evaluacion'
-import { resaltar } from './resaltar'
+import { enEspanol } from './errores-es'
+import { leerPrograma, recorrer, sinJsx, usaEnCodigo, type Nodo } from './estructura-js'
 
 type Declaracion = 'const' | 'let' | 'var' | 'function' | 'class'
 export interface AnalisisJs { error?: { mensaje: string; linea: number }; declaraciones: Record<string, Declaracion> }
@@ -19,34 +18,30 @@ function registrar(nodo: NodoAcorn, decl: Record<string, Declaracion>) {
 
 export function analizarJs(codigo: string): AnalisisJs {
   try {
-    const sinJsx = transform(codigo, { transforms: ['jsx'], production: true }).code
-    const programa = parse(sinJsx, { ecmaVersion: 'latest', sourceType: 'module', locations: true }) as unknown as { body: NodoAcorn[] }
+    const programa = leerPrograma(sinJsx(codigo))
+    let pideRed = false
+    recorrer(programa, (n: Nodo) => { pideRed = pideRed || n.type === 'ImportExpression' })
+    if (pideRed) return { error: { mensaje: 'import() no está disponible en el aula', linea: 0 }, declaraciones: {} }
     const declaraciones: Record<string, Declaracion> = {}
-    for (const nodo of programa.body) registrar(nodo, declaraciones)
+    for (const nodo of (programa as unknown as { body: NodoAcorn[] }).body) registrar(nodo, declaraciones)
     return { declaraciones }
   } catch (error) {
     const texto = error instanceof Error ? error.message : String(error)
-    const linea = Number(/\((\d+):\d+\)/.exec(texto)?.[1] ?? 0)
-    return { error: { mensaje: texto.replace(/\s*\(\d+:\d+\)$/, ''), linea }, declaraciones: {} }
+    return { error: { mensaje: enEspanol(texto), linea: Number(/\((\d+):\d+\)/.exec(texto)?.[1] ?? 0) }, declaraciones: {} }
   }
 }
-
-/** Quita los comentarios de // para que "usa return" no apruebe con un comentario. */
-const sinComentarios = (codigo: string) =>
-  codigo.split('\n').map((l) => resaltar(l).filter((t) => t.clase !== 'comentario').map((t) => t.texto).join('')).join('\n')
 
 const res = (ok: boolean, bien: string, mal: string): ResultadoComprobacion => ({ ok, texto: ok ? bien : mal })
 
 /** Resuelve las comprobaciones estáticas; devuelve null en las que necesitan ejecutar el código. */
 export function evaluarEstatico(codigo: string, comprobaciones: Comprobacion[]): (ResultadoComprobacion | null)[] {
   const { declaraciones } = analizarJs(codigo)
-  const limpio = sinComentarios(codigo)
   return comprobaciones.map((c) => {
     switch (c.tipo) {
       case 'usa':
-        return res(limpio.includes(c.que), c.ok ?? `Usas ${c.que}`, c.mal ?? `Te falta usar ${c.que}`)
+        return res(usaEnCodigo(codigo, c.que), c.ok ?? `Usas ${c.que}`, c.mal ?? `Te falta usar ${c.que}`)
       case 'noUsa':
-        return res(!limpio.includes(c.que), `No usas ${c.que.trim()}`, c.mal)
+        return res(!usaEnCodigo(codigo, c.que), `No usas ${c.que.trim()}`, c.mal)
       case 'existeVariable': {
         const tipo = declaraciones[c.nombre]
         const ok = tipo !== undefined && (!c.declaradaCon || tipo === c.declaradaCon)

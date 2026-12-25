@@ -12,11 +12,11 @@ describe('evaluarJs con ejercicios reales del temario', () => {
   it('js-23 doble: sin return lo dice y no da la solución', async () => {
     const r = await evaluarJs('function doble(n) {\n  n * 2\n}', comprobacionesDe('js-23'))
     expect(r.find((x) => x.texto.includes('return'))?.ok).toBe(false)
-    expect(r.some((x) => x.texto.includes('doble(4) debería dar 8 y da undefined'))).toBe(true)
+    expect(r.some((x) => x.texto.includes('doble(4) tiene que dar 8 y da undefined'))).toBe(true)
   })
   it('error de sintaxis con su línea', async () => {
     const r = await evaluarJs('function doble(n) {\n  return n *\n', comprobacionesDe('js-23'))
-    expect(r[0]?.texto).toContain('línea')
+    expect(r[0]?.texto).toContain('Línea')
     expect(r[0]?.linea).toBeGreaterThan(0)
   })
   it('js-26 arrays: compara en profundidad', async () => {
@@ -33,7 +33,7 @@ describe('evaluarJs con ejercicios reales del temario', () => {
   })
   it('error al ejecutar se avisa arriba', async () => {
     const r = await evaluarJs('noExiste()', comprobacionesDe('js-23'))
-    expect(r[0]?.texto).toContain('error al ejecutarse')
+    expect(r[0]?.texto).toContain('se para con un error')
     expect(r.filter((x) => x.texto.includes('noExiste'))).toHaveLength(1)
   })
 })

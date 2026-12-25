@@ -1,9 +1,10 @@
-// Escena animada que envuelve la pizarra del aula. Reacciona: fiesta al acertar y susto al fallar.
+// Escena animada de fondo del aula. Reacciona: fiesta al acertar y susto al fallar.
 import { useEffect, useRef, type PointerEvent, type ReactNode } from 'react'
 import { ESCENAS } from '../../../data/escenas'
 import { elegirEscena } from '../../../lib/escenas'
 import { useAjustes } from '../../../store/ajustesStore'
-import { useProgreso } from '../../../store/progresoStore'
+import { usePartida } from '../../../store/partidaStore'
+import { Ilustracion } from '../../../components/Ilustracion'
 import type { EscenaId } from '../../../types/ajustes'
 import { Bosque } from '../escenas/Bosque'
 import { Estrellas } from '../escenas/Estrellas'
@@ -26,7 +27,7 @@ interface EscenaAulaProps {
 
 export function EscenaAula({ temaClave, fiesta = false, fallos = 0, children }: EscenaAulaProps) {
   const eleccion = useAjustes((s) => s.escena)
-  const completados = useProgreso((s) => Object.values(s.progreso.ejercicios).filter((e) => e.estado === 'completado').length)
+  const completados = usePartida((s) => Object.keys(s.partida.logros).length)
   const id = elegirEscena(eleccion, temaClave, completados)
   const Fondo = FONDOS[id]
   const nombre = ESCENAS.find((e) => e.id === id)?.nombre ?? id
@@ -67,7 +68,7 @@ export function EscenaAula({ temaClave, fiesta = false, fallos = 0, children }: 
   return (
     <section ref={ref} aria-label={`Escena: ${nombre}`} data-escena={id} onPointerMove={id === 'ojos' ? mover : undefined}
       className={`escena escena-${id} ${fiesta ? 'escena-fiesta' : ''}`}>
-      <div ref={fondo} className="escena-fondo" aria-hidden="true"><Fondo /></div>
+      <div ref={fondo} className="escena-fondo" aria-hidden="true"><Ilustracion nombre={`escena-${id}`} className="h-full w-full object-cover" sustituto={<Fondo />} /></div>
       <div className="escena-contenido">{children}</div>
       {id === 'manos' ? <div className="escena-delante" aria-hidden="true"><ManosDelante /></div> : null}
     </section>

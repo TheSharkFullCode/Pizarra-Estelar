@@ -1,11 +1,12 @@
 // Muestra uno a uno lo que hay que celebrar (XP, combo, racha, rango) sin quitar el foco del input.
 import { useEffect } from 'react'
 import { RANGOS } from '../../../data/juego'
-import { useJuego } from '../../../store/juegoStore'
-import type { EventoJuego } from '../../../types/juego'
+import { usePartida } from '../../../store/partidaStore'
+import { Ilustracion } from '../../../components/Ilustracion'
+import type { EventoJuego } from '../../../types/partida'
 import { Confeti } from './Confeti'
 
-const DURACION: Record<EventoJuego['tipo'], number> = { xp: 1900, combo: 1900, racha: 2600, rango: 4200, medalla: 3000 }
+const DURACION: Record<EventoJuego['tipo'], number> = { xp: 1900, combo: 1900, racha: 2600, rango: 4200 }
 
 function Contenido({ e }: { e: EventoJuego }) {
   switch (e.tipo) {
@@ -13,7 +14,7 @@ function Contenido({ e }: { e: EventoJuego }) {
       return (
         <div className="celebra-xp">
           <span className="celebra-xp-cifra">+{e.cantidad} XP</span>
-          <span className="celebra-xp-motivo">{e.motivo}{e.multiplicador > 1 ? ` · x${e.multiplicador}` : ''}</span>
+          <span className="celebra-xp-motivo">{e.motivo}</span>
         </div>
       )
     case 'combo':
@@ -25,23 +26,21 @@ function Contenido({ e }: { e: EventoJuego }) {
       return (
         <div className="celebra-rango">
           <span className="celebra-rango-titulo">¡SUBES DE RANGO!</span>
-          <span className="celebra-rango-emoji">{r?.emoji}</span>
+          <span className="celebra-rango-emoji"><Ilustracion nombre={`rango-${r?.id ?? ''}`} className="h-40 w-40" sustituto={r?.emoji} /></span>
           <span className="celebra-rango-nombre">{r?.nombre}</span>
         </div>
       )
     }
-    default:
-      return null
   }
 }
 
 const texto = (e: EventoJuego) =>
-  e.tipo === 'xp' ? `Ganas ${e.cantidad} XP. ${e.motivo}` : e.tipo === 'combo' ? `Combo de ${e.valor}` : e.tipo === 'racha' ? `${e.dias} días seguidos` : e.tipo === 'rango' ? 'Subes de rango' : ''
+  e.tipo === 'xp' ? `Ganas ${e.cantidad} XP. ${e.motivo}` : e.tipo === 'combo' ? `Combo de ${e.valor}` : e.tipo === 'racha' ? `${e.dias} días seguidos` : 'Subes de rango'
 
 export function Celebraciones() {
-  const siguiente = useJuego((s) => s.celebrar[0])
-  const sacar = useJuego((s) => s.sacarCelebracion)
-  const vaciar = useJuego((s) => s.vaciarCelebraciones)
+  const siguiente = usePartida((s) => s.celebrar[0])
+  const sacar = usePartida((s) => s.sacarCelebracion)
+  const vaciar = usePartida((s) => s.vaciarCelebraciones)
   const actual = siguiente?.e
   useEffect(() => {
     if (!siguiente) return

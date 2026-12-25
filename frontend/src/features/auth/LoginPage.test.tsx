@@ -9,7 +9,7 @@ vi.mock('./services/auth', () => ({ iniciarSesion: (e: string, c: string) => ini
 describe('LoginPage', () => {
   it('no llama al servidor si faltan datos', async () => {
     render(<LoginPage />)
-    fireEvent.click(screen.getByRole('button', { name: 'ENTRAR' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Escribe tu email y tu contraseña.')
     expect(iniciarSesion).not.toHaveBeenCalled()
   })
@@ -18,7 +18,7 @@ describe('LoginPage', () => {
     render(<LoginPage />)
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'oscar@correo.es' } })
     fireEvent.change(screen.getByLabelText('Contraseña'), { target: { value: 'mal' } })
-    fireEvent.click(screen.getByRole('button', { name: 'ENTRAR' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Email o contraseña incorrectos.')
     expect(iniciarSesion).toHaveBeenCalledWith('oscar@correo.es', 'mal')
   })

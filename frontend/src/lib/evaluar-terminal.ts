@@ -28,6 +28,12 @@ function buscar(estado: EstadoTerminal, ruta: string) {
   return null
 }
 
+/** El comando se busca en la línea entera y en cada orden suelta (cd a; code .). */
+const escrito = (estado: EstadoTerminal, patron: RegExp) => estado.historial.find((l) => patron.test(l)) ?? estado.ordenes.find((o) => patron.test(o))
+
+const enCarpeta = (estado: EstadoTerminal, ruta: string) =>
+  rutaTexto(estado.vfs.cwd).toLowerCase() === rutaTexto(resolver(HOME, ruta)).toLowerCase()
+
 /** Si se pedía un .jsx/.js y solo hay su versión TypeScript, se eligió la variante equivocada. */
 function revisarExiste(estado: EstadoTerminal, ruta: string, es: 'archivo' | 'carpeta'): ResultadoComprobacion {
   const nodo = buscar(estado, ruta)
@@ -45,7 +51,7 @@ function revisarNombre(estado: EstadoTerminal, relacionadoCon: string[]): Result
   const nombre = estado.proyectosCreados.at(-1)
   if (!nombre) return { ok: false, texto: 'Todavía no has creado ningún proyecto con npm create vite@latest' }
   const { relacionado, formatoValido } = revisarNombreProyecto(nombre, relacionadoCon)
-  if (!formatoValido) return { ok: false, texto: `"${nombre}" no vale para npm: solo minúsculas, números y guiones (ej. ${sugerirNombre(nombre)})` }
+  if (!formatoValido) return { ok: false, texto: `"${nombre}" no vale para npm: solo minúsculas, números y guiones (por ejemplo, ${sugerirNombre(nombre)})` }
   return res(relacionado, `Buen nombre: "${nombre}" dice de qué va el proyecto`, `"${nombre}" no recuerda al encargo. Piensa un nombre que diga de qué va`)
 }
 
@@ -78,14 +84,24 @@ export function evaluarTerminal(sesion: SesionTerminal, comprobaciones: Comproba
         // Aquí no se mira dentro de otros proyectos: solo donde el alumno pudo borrar.
         return res(!(obtener(estado.vfs, resolver(HOME, c.ruta)) ?? obtener(estado.vfs, resolver(estado.vfs.cwd, c.ruta))), `${c.ruta} ya no está`, `${c.ruta} sigue ahí`)
       case 'cwd':
-        return res(rutaTexto(estado.vfs.cwd) === c.ruta, `Estás en ${c.ruta}`, `Estás en ${rutaTexto(estado.vfs.cwd)} y tienes que acabar en ${c.ruta}`)
+        return res(enCarpeta(estado, c.ruta), `Estás en ${rutaTexto(estado.vfs.cwd)}`, `Estás en ${rutaTexto(estado.vfs.cwd)} y tienes que acabar en ${rutaTexto(resolver(HOME, c.ruta))}`)
       case 'contenido':
         return revisarContenido(estado, c.ruta, c.espera)
       case 'salida':
         return res(salidas.join('\n').includes(c.espera), `La terminal ha mostrado ${c.espera}`, `La terminal todavía no ha mostrado ${c.espera}: escribe el comando que lo enseña`)
       case 'comando': {
-        const patron = new RegExp(c.patron)
-        return res(estado.historial.some((linea) => patron.test(linea)), c.ok ?? 'Has usado el comando correcto', c.mal ?? 'Te falta un comando: mira el enunciado')
+        const patron = new RegExp(c.patron, 'i')
+        return res(escrito(estado, patron) !== undefined, c.ok ?? 'Has usado el comando correcto', c.mal ?? 'Te falta un comando: mira el enunciado')
+      }
+      case 'abiertoEnCode': {
+        const pedida = rutaTexto(resolver(HOME, c.ruta))
+        const abierta = estado.abiertoEnCode
+        return res(abierta?.toLowerCase() === pedida.toLowerCase(), `VS Code ha abierto ${pedida}`, abierta ? `VS Code ha abierto ${abierta}, y tenía que abrir ${pedida}` : 'Todavía no has abierto VS Code')
+      }
+      case 'noComando': {
+        const patron = new RegExp(c.patron, 'i')
+        const comando = escrito(estado, patron)
+        return comando ? { ok: false, texto: c.mal, comando } : { ok: true, texto: c.ok }
       }
       case 'usa':
         return res(estado.historial.some((l) => l.includes(c.que)), c.ok ?? `Usas ${c.que}`, c.mal ?? `Te falta usar ${c.que}`)
